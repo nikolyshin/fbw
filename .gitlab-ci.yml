@@ -25,7 +25,6 @@ build-job:       # This job runs in the build stage, which runs first.
   script:
       - npm install --progress=false
       - npm run build
-  after_script:
       - sshpass -p "$PASSWORD_ROOT" scp -r build $USER_TW@$IP_TW:/root
   only:
     - main
