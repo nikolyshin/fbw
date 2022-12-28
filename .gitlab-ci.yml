@@ -26,7 +26,6 @@ build-job:       # This job runs in the build stage, which runs first.
       - unset CI
       - npm i
       - npm run build
-      - cp build/* /root/build
-      #- sshpass -p "$PASSWORD_ROOT" scp -r build $USER_TW@$IP_TW:/root
+      - sshpass -p "$PASSWORD_ROOT" scp -r build $USER_TW@$IP_TW:/root
   only:
     - main
