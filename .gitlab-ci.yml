@@ -23,6 +23,9 @@ build-job:       # This job runs in the build stage, which runs first.
   image: node:latest
   stage: build
   script:
+      - echo "$SSH_TW"
+      - echo "$USER_TW"
+      - echo "$IP_TW"
       - npm install --progress=false
       - npm run build
   after_script:
