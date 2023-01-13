@@ -14,7 +14,7 @@ import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './Delivery.module.scss';
-import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import ModalSuccess from '../ModalSuccess';
 const { Option } = Select;
 
 const paginationSave = 'deliveryPagination';

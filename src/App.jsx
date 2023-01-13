@@ -9,15 +9,15 @@ import { useCookies } from 'react-cookie';
 import moment from 'moment';
 import Auth from './components/auth/Auth';
 
-import Stats from './components/Stats';
-import Delivery from './components/Delivery';
-import GoodList from './components/GoodList';
+import PageNotFound from './components/PageNotFound/PageNotFound';
 
-import 'moment/locale/ru';
+import Stats from './components/StatsPage/Stats';
+import Delivery from './components/DeliveryPage/Delivery';
+import GoodList from './components/GoodListPage/GoodList';
+import DashBoard from './components/DashBoardPage/DashBoard';
 
 import './App.scss';
-import PageNotFound from './components/PageNotFound/PageNotFound';
-import DashBoard from './components/DashBoardPage/DashBoard';
+import 'moment/locale/ru';
 moment.locale('ru');
 
 const App = () => {

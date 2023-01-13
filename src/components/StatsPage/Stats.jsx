@@ -8,7 +8,7 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import React, { useEffect, useRef, useState } from 'react';
-import { Table, InputNumber } from 'antd';
+import { Table, InputNumber, Button } from 'antd';
 import moment from 'moment';
 import { resize } from '../resize';
 import ResizableTitle from '../ResizableTitle';
@@ -16,8 +16,7 @@ import style from './Stats.module.scss';
 import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
-import ModalSuccess from '../ModalSuccess/ModalSuccess';
-import Button from '../Button/Button';
+import ModalSuccess from '../ModalSuccess';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
@@ -512,11 +511,9 @@ const Stats = ({
     <>
       <div className={style.titleWrapper}>
         <h1>Планирование</h1>
-        <Button
-          type="primary"
-          text="Создать отгрузку"
-          onClick={createIncomes}
-        />
+        <Button type="primary" onClick={createIncomes}>
+          Создать отгрузку
+        </Button>
       </div>
 
       <PageHeader
