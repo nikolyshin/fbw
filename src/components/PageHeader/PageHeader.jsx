@@ -1,0 +1,243 @@
+import moment from 'moment';
+import { Button, DatePicker, Form, InputNumber, Popover, Select } from 'antd';
+import { forwardRef, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import {
+  fetchGetCompaniesLimits,
+  fetchGetDataImportStatus,
+  fetchSetCompaniesLimits
+} from '../../api';
+import { dateFormatReverse, dateTimeFormat } from '../helpers';
+import style from './PageHeader.module.scss';
+import SelectColumns from '../SelectColumns';
+import { useRef } from 'react';
+
+const { Option } = Select;
+
+const PageHeader = ({
+  date,
+  setDate,
+  wbKeys = [],
+  currentWbKey,
+  setCurrentWbKey,
+  loadingColumns,
+  columnsAll,
+  columnsSelect,
+  setColumnsSelect,
+  columnsAll2 = null,
+  columnsSelect2,
+  setColumnsSelect2
+}) => {
+  const import_statuses = {
+    '/': 'SALES_IMPORT',
+    '/goodlist': 'GOODS_IMPORT',
+    '/stats': 'ORDERS_IMPORT',
+    '/delivery': 'INCOMES_IMPORT'
+  };
+
+  const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
+  let router = useLocation();
+  const inputRef = useRef(null);
+  const [error, setError] = useState(null);
+  const [companies, setCompanies] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState([]);
+
+  useEffect(() => {
+    getStatus({ type: import_statuses[router.pathname || '/'] });
+  }, [router, currentWbKey]);
+
+  const getStatus = async ({ type }) => {
+    try {
+      setLoading(true);
+      const res = await fetchGetDataImportStatus({
+        type,
+        wb_keys: currentWbKey
+      });
+      if (res.status === 200) {
+        setStatus(res.data);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getCompanies = async () => {
+    try {
+      setLoading(true);
+      const res = await fetchGetCompaniesLimits();
+      if (res.status === 200) {
+        setCompanies(res.data);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const sendCompanies = async (data) => {
+    try {
+      setLoading(true);
+      const res = await fetchSetCompaniesLimits(data);
+      if (res.status === 200) {
+        setCompanies((prev) => {
+          return { ...prev, ...res.data };
+        });
+      } else {
+        setError(res?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getCompanies();
+  }, []);
+
+  const InputPicker = forwardRef(({ value, onClick }, ref) => (
+    <button className={style.input} onClick={onClick} ref={ref}>
+      {value}
+    </button>
+  ));
+
+  return (
+    <div className={style.container}>
+      <div className={style.left}>
+        <div className={style.wrapper}>
+          <span className={style.elementTitle}>Последнее обновление</span>{' '}
+          <div className={style.wrapperLastUpdate}>
+            {moment(status.run_dt).format(dateTimeFormat)}
+          </div>
+        </div>
+        <div className={style.wrapper}>
+          <span className={style.elementTitle}>Период анализа</span>
+
+          <DatePicker
+            // defaultValue={[
+            //   date ? moment(date[0], dateFormatReverse) : null,
+            //   date ? moment(date[1], dateFormatReverse) : null
+            // ]}
+            // separator={<Arrow className="asdgsd" />}
+            // size="small"
+            style={{ width: '220px', zIndex: 100 }}
+            format={dateFormatReverse}
+            onChange={setDate}
+            startDate={date[0]}
+            endDate={date[1]}
+            selectsRange
+            placeholder={['Дата старта', 'Дата конца']}
+            customInput={<InputPicker />}
+          />
+        </div>
+        {companies && (
+          <div className={style.wrapper}>
+            <span className={style.elementTitle}>Остатки на складе</span>
+            <div className={style.progressWrapper}>
+              {limits.map((item, i) => (
+                <Popover
+                  className={style.customPopover}
+                  key={i}
+                  title="Изменение лимита"
+                  content={
+                    <Form
+                      className={style.boxLimits}
+                      onFinish={(data) => {
+                        sendCompanies({ [item]: data.input });
+                      }}
+                    >
+                      <Form.Item
+                        name="input"
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Введите значение!'
+                          }
+                        ]}
+                      >
+                        <InputNumber
+                          type="number"
+                          min={0}
+                          defaultValue={companies[item]}
+                        />
+                      </Form.Item>
+
+                      <Form.Item>
+                        <Button type="primary" text="Ок" />
+                      </Form.Item>
+                    </Form>
+                  }
+                >
+                  <div
+                    style={{ backgroundColor: companies[`${item}_color`] }}
+                    className={style.progress}
+                  >
+                    {companies[item]}
+                  </div>
+                </Popover>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className={style.wrapper}>
+          <span className={style.elementTitle}>Список поставщиков</span>
+          <Select
+            mode="multiple"
+            showArrow
+            bordered={false}
+            className="customSelect"
+            defaultOpen={true}
+            defaultValue={currentWbKey}
+            placeholder="Поставщиĸ"
+            // style={{
+            //   width: 300
+            // }}
+            onChange={setCurrentWbKey}
+          >
+            {wbKeys.map((item) => (
+              <Option key={item.id} value={item.id}>
+                {item.name}
+              </Option>
+            ))}
+          </Select>
+        </div>
+      </div>
+
+      <div className={style.right}>
+        <div className={style.wrapper}>
+          <span className={style.elementTitle}>Фильтр столбцов</span>
+          <SelectColumns
+            loading={loadingColumns}
+            columnsAll={columnsAll}
+            columnsSelect={columnsSelect}
+            setColumnsSelect={setColumnsSelect}
+          />
+        </div>
+        <div className={style.wrapper}>
+          {columnsAll2 && (
+            <>
+              <span className={style.elementTitle}>Выбрать склад</span>
+              <SelectColumns
+                loading={loadingColumns}
+                columnsAll={columnsAll2}
+                columnsSelect={columnsSelect2}
+                setColumnsSelect={setColumnsSelect2}
+              />
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PageHeader;

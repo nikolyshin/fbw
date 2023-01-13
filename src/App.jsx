@@ -12,12 +12,12 @@ import Auth from './components/auth/Auth';
 import Stats from './components/Stats';
 import Delivery from './components/Delivery';
 import GoodList from './components/GoodList';
-import DashBoard from './components/DashBoard';
 
 import 'moment/locale/ru';
 
 import './App.scss';
 import PageNotFound from './components/PageNotFound/PageNotFound';
+import DashBoard from './components/DashBoardPage/DashBoard';
 moment.locale('ru');
 
 const App = () => {
