@@ -11,7 +11,6 @@
   top: 0;
 }
 
-
 .layout {
   display: flex;
   flex-direction: column;
@@ -33,10 +32,6 @@
   color: #ffffff;
 }
 
-.customDropdown {
-  background-color: red;
-}
-
 .customSelect {
   height: 46px;
   background: #ffffff;
@@ -45,35 +40,30 @@
     height: 46px;
   }
 }
-.wrapper {
-  justify-content: space-between !important;
-}
-
-.site-layout .site-layout-background .company {
-  background: #fff;
-}
 
 .ant-btn {
   height: 46px;
+  border-radius: 5px;
 }
 
 .ant-btn-primary {
   background: #48566a;
-  border-radius: 5px;
+  color: #ffffff;
+  border: none;
   &:hover {
+    border: none;
     background: #25364e;
   }
 }
 
-.ant-layout-header {
-  position: fixed;
-  z-index: 10;
-  display: flex;
-  height: auto;
-  padding: 0;
-  line-height: normal !important;
-  background-color: #d9d9d9;
-  width: calc(100% - 200px);
+.ant-btn-default {
+  border: 2px solid #48566a;
+  color: #48566a;
+  &:hover {
+    opacity: 0.2;
+    border: 2px solid #48566a;
+    color: #48566a;
+  }
 }
 
 .company {
@@ -84,6 +74,10 @@
 .ant-table {
   font-size: 12px !important;
   color: black;
+}
+
+.ant-form-item {
+  margin-bottom: 0;
 }
 
 .ant-picker-range-separator {

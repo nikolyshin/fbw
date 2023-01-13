@@ -1,0 +1,100 @@
+import { Button, Form, Input, Spin, Alert, Space } from 'antd';
+import React, { useState } from 'react';
+import { useCookies } from 'react-cookie';
+import { fetchToken } from '../../../api';
+import style from './Login.module.scss';
+
+const Login = ({ setStep }) => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [cookies, setCookie] = useCookies();
+
+  const onFinishFailed = (errorInfo) => {
+    console.log('Failed:', errorInfo);
+  };
+
+  const onFinish = async ({ email, password }) => {
+    try {
+      setLoading(true);
+      const res = await fetchToken({
+        email,
+        password
+      });
+      if (res.status === 200) {
+        setCookie('token', res.data?.access);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <h1 className={style.title}>Войдите в аккаунт</h1>
+      <div className={style.wrapper}>
+        <Spin spinning={loading}>
+          <Form
+            className={style.form}
+            name="login"
+            onFinish={onFinish}
+            onFinishFailed={onFinishFailed}
+            autoComplete="off"
+          >
+            <div className={style.contentWrapper}>
+              <div>
+                <span className={style.label}>Email</span>
+                <Form.Item
+                  name="email"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Введите Email!'
+                    }
+                  ]}
+                >
+                  <Input />
+                </Form.Item>
+              </div>
+
+              <div>
+                <span className={style.label}>Пароль</span>
+                <Form.Item
+                  name="password"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Введите пароль!'
+                    }
+                  ]}
+                >
+                  <Input.Password />
+                </Form.Item>
+              </div>
+            </div>
+
+            <Form.Item>
+              <div className={style.buttonsWrapper}>
+                <Button type="primary" htmlType="submit">
+                  Войти
+                </Button>
+                <Button
+                  htmlType="submit"
+                  onClick={() => setStep('registration')}
+                >
+                  Зарегестрироваться
+                </Button>
+              </div>
+            </Form.Item>
+          </Form>
+          {!!error && <Alert closable message={error} type="error" />}
+        </Spin>
+      </div>
+    </>
+  );
+};
+
+export default Login;
