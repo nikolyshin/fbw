@@ -12,6 +12,7 @@ import style from './PageHeader.module.scss';
 import SelectColumns from '../SelectColumns';
 import { useRef } from 'react';
 
+const { RangePicker } = DatePicker;
 const { Option } = Select;
 
 const PageHeader = ({
@@ -116,18 +117,15 @@ const PageHeader = ({
         <div className={style.wrapper}>
           <span className={style.elementTitle}>Период анализа</span>
 
-          <DatePicker
+          <RangePicker
             defaultValue={[
               date ? moment(date[0], dateFormatReverse) : null,
               date ? moment(date[1], dateFormatReverse) : null
             ]}
             // separator={<Arrow className="asdgsd" />}
-            style={{ width: '220px', zIndex: 100 }}
+            style={{ fontSize: '14px', width: '220px' }}
             format={dateFormatReverse}
             onChange={setDate}
-            startDate={date[0]}
-            endDate={date[1]}
-            selectsRange
             placeholder={['Дата старта', 'Дата конца']}
           />
         </div>
