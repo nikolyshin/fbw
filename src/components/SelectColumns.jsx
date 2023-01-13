@@ -11,15 +11,14 @@ const SelectColumns = ({
   return (
     <Select
       mode="multiple"
+      className="customSelect"
       loading={loading}
       allowClear
       showArrow
       value={columnsSelect.map((item) => item.dataIndex)}
       placeholder="Выбрать колонку"
       style={{
-        width: '100%',
-        fontSize: '13px',
-        marginBottom: '24px'
+        fontSize: '13px'
       }}
       onChange={(value) => {
         if (value.includes('all')) {

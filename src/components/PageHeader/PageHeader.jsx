@@ -104,12 +104,6 @@ const PageHeader = ({
     getCompanies();
   }, []);
 
-  const InputPicker = forwardRef(({ value, onClick }, ref) => (
-    <button className={style.input} onClick={onClick} ref={ref}>
-      {value}
-    </button>
-  ));
-
   return (
     <div className={style.container}>
       <div className={style.left}>
@@ -123,12 +117,11 @@ const PageHeader = ({
           <span className={style.elementTitle}>Период анализа</span>
 
           <DatePicker
-            // defaultValue={[
-            //   date ? moment(date[0], dateFormatReverse) : null,
-            //   date ? moment(date[1], dateFormatReverse) : null
-            // ]}
+            defaultValue={[
+              date ? moment(date[0], dateFormatReverse) : null,
+              date ? moment(date[1], dateFormatReverse) : null
+            ]}
             // separator={<Arrow className="asdgsd" />}
-            // size="small"
             style={{ width: '220px', zIndex: 100 }}
             format={dateFormatReverse}
             onChange={setDate}
@@ -136,7 +129,6 @@ const PageHeader = ({
             endDate={date[1]}
             selectsRange
             placeholder={['Дата старта', 'Дата конца']}
-            customInput={<InputPicker />}
           />
         </div>
         {companies && (
@@ -172,7 +164,7 @@ const PageHeader = ({
                       </Form.Item>
 
                       <Form.Item>
-                        <Button type="primary" text="Ок" />
+                        <Button type="primary">Ок</Button>
                       </Form.Item>
                     </Form>
                   }
