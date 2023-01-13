@@ -32,12 +32,84 @@
   color: #ffffff;
 }
 
-.customSelect {
+.ant-modal-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ant-modal-mask {
+  // background-color: transparent;
+}
+
+.ant-modal {
+  top: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  .ant-modal-title {
+    font-size: 24px;
+    line-height: 29px;
+    color: #1a1a1a;
+  }
+  .ant-modal-content {
+    border-radius: 5px;
+    box-shadow: 3px 20px 20px rgba(21, 21, 21, 0.1);
+  }
+  .ant-modal-header {
+    border: none;
+  }
+
+  .ant-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 24px;
+    right: 24px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #48566a;
+    svg {
+      fill: white;
+    }
+  }
+}
+
+.ant-select {
   height: 46px;
   background: #ffffff;
   border-radius: 5px !important;
+
   .ant-select-selector {
     height: 46px;
+  }
+}
+
+.rc-virtual-list {
+  .ant-select-item {
+    min-height: auto;
+  }
+
+  .ant-select-item-option-content {
+    padding: 3px 6px 5px 6px;
+    border-radius: 5px;
+    color: #000000;
+    opacity: 0.4;
+  }
+
+  .ant-select-item-option-selected {
+    background-color: transparent !important;
+    border-radius: 5px;
+    .ant-select-item-option-content {
+      background: #f2f2f2;
+      font-weight: 500;
+      color: #000000;
+      opacity: 1;
+    }
+  }
+
+  .ant-select-item-option-state {
+    display: none;
   }
 }
 
@@ -50,7 +122,8 @@
   background: #48566a;
   color: #ffffff;
   border: none;
-  &:hover {
+  &:hover,
+  &:focus {
     border: none;
     background: #25364e;
   }
@@ -59,7 +132,8 @@
 .ant-btn-default {
   border: 2px solid #48566a;
   color: #48566a;
-  &:hover {
+  &:hover,
+  &:focus {
     opacity: 0.2;
     border: 2px solid #48566a;
     color: #48566a;
@@ -124,7 +198,7 @@
       color: #151515;
       background: #f2f2f2;
       padding: 6px 15px !important;
-      border-color: rgba($color: rgba(0, 0, 0, 1), $alpha: 0.1);
+      border-color: rgba($color: rgba(32, 68, 88, 1), $alpha: 0.1);
     }
     .ant-table-cell-fix-left {
       background: white;

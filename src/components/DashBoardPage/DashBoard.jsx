@@ -7,7 +7,7 @@ import { resize } from '../resize';
 import { dateFormat, dateFormatReverse, names } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './DashBoard.module.scss';
-import ModalSuccess from '../ModalSuccess';
+import ModalSuccess from '../ModalSuccess/ModalSuccess';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';

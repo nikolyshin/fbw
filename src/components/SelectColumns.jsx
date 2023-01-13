@@ -17,6 +17,7 @@ const SelectColumns = ({
       allowClear
       showArrow
       showSearch={false}
+      bordered={false}
       value={columnsSelect.map((item) => item.dataIndex)}
       placeholder="Выбрать столбцы"
       style={{

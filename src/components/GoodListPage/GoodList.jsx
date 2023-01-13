@@ -12,7 +12,7 @@ import FilterRange from '../FilterRange';
 import { names } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './GoodList.module.scss';
-import ModalSuccess from '../ModalSuccess';
+import ModalSuccess from '../ModalSuccess/ModalSuccess';
 
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';

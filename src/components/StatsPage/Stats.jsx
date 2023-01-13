@@ -16,7 +16,7 @@ import style from './Stats.module.scss';
 import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
-import ModalSuccess from '../ModalSuccess';
+import ModalSuccess from '../ModalSuccess/ModalSuccess';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';

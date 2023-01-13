@@ -9,12 +9,13 @@ import { Table, Select, DatePicker, InputNumber } from 'antd';
 import moment from 'moment';
 import FilterRangeDate from '../FilterRangeDate';
 import { dateFormat, dateFormatReverse, names } from '../helpers';
-import ModalDeliveryDetail from '../ModalDeliveryDetail';
+import ModalDeliveryDetail from '../ModalDeliveryDetail/ModalDeliveryDetail';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './Delivery.module.scss';
-import ModalSuccess from '../ModalSuccess';
+import ModalSuccess from '../ModalSuccess/ModalSuccess';
+
 const { Option } = Select;
 
 const paginationSave = 'deliveryPagination';
