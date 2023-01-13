@@ -21,3 +21,21 @@
   flex-direction: column;
   gap: 20px;
 }
+
+.buttonsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.label {
+  margin-bottom: 8px;
+}
+
+.ant-input {
+  input {
+    background: rgba(72, 86, 106, 0.15);
+    border-radius: 5px;
+    height: 40px;
+  }
+}

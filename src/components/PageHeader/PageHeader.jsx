@@ -182,15 +182,17 @@ const PageHeader = ({
           <span className={style.elementTitle}>Список поставщиков</span>
           <Select
             mode="multiple"
+            maxTagCount="responsive"
             showArrow
+            showSearch={false}
             bordered={false}
             className="customSelect"
             defaultOpen={true}
             defaultValue={currentWbKey}
             placeholder="Поставщиĸ"
-            // style={{
-            //   width: 300
-            // }}
+            style={{
+              width: 200
+            }}
             onChange={setCurrentWbKey}
           >
             {wbKeys.map((item) => (

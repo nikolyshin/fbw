@@ -71,59 +71,105 @@
   padding: 24px;
 }
 
-.ant-table {
-  font-size: 12px !important;
-  color: black;
-}
-
 .ant-form-item {
   margin-bottom: 0;
 }
 
-.ant-picker-range-separator {
+.ant-pagination {
   display: flex;
-  padding: 0 2px 0 0;
+  align-items: center;
+  .ant-pagination-item {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #48566a;
+    font-size: 14px;
+    border: none;
+  }
+  .ant-pagination-item a {
+    color: #000000;
+  }
+
+  .ant-pagination-item-active a {
+    color: white;
+  }
+  .ant-pagination-options {
+    .ant-select {
+      height: 40px;
+      background: #ffffff;
+      border-radius: 5px !important;
+      .ant-select-selector {
+        height: 40px;
+      }
+    }
+  }
 }
 
-.ant-table-cell {
-  padding: 2px !important;
-  padding-left: 6px !important;
-  border-color: #e2e3e3 !important;
+.ant-table {
+  white-space: nowrap;
+  .ant-table-thead {
+    border-radius: 5px;
+    height: 46px;
+    background: white;
+    .ant-table-cell {
+      font-size: 12px;
+      color: #151515;
+      background: white;
+    }
+  }
+
+  .ant-table-tbody {
+    .ant-table-cell {
+      font-size: 10px;
+      color: #151515;
+      background: #f2f2f2;
+      padding: 6px 15px !important;
+      border-color: rgba($color: rgba(0, 0, 0, 1), $alpha: 0.1);
+    }
+    .ant-table-cell-fix-left {
+      background: white;
+    }
+  }
 }
 
-th.ant-table-cell {
-  padding: 6px !important;
-  border-color: #e2e3e3 !important;
-}
+// .ant-table-cell {
+//   padding: 6px 15px !important;
+//   padding-left: 6px !important;
+//   border: 1px solid #204458;
+// }
 
-.ant-table-thead > tr > th,
-.ant-table-thead th.ant-table-column-sort {
-  background: #609ff8;
-  font-weight: 700;
-  color: white;
-}
-.ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-left:hover,
-.ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-right:hover,
-.ant-table-thead th.ant-table-column-has-sorters:hover {
-  background: #78acf6;
-}
+// th.ant-table-cell {
+//   padding: 6px !important;
+//   border-color: #e2e3e3 !important;
+// }
 
-.ant-table-filter-trigger,
-.ant-table-column-sorter {
-  color: white;
-}
+// .ant-table-thead {
+//   background: white;
+//   font-weight: 700;
+//   color: white;
+// }
+// .ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-left:hover,
+// .ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-right:hover,
+// .ant-table-thead th.ant-table-column-has-sorters:hover {
+//   background: #78acf6;
+// }
 
-.ant-table-filter-trigger:hover,
-.ant-table-column-sorters:hover .ant-table-column-sorter {
-  color: rgba(0, 0, 0, 0.45);
-  background: rgba(0, 0, 0, 0.04);
-}
+// .ant-table-filter-trigger,
+// .ant-table-column-sorter {
+//   color: white;
+// }
 
-.ant-table-filter-trigger.active,
-.ant-table-column-sorter-up.active,
-.ant-table-column-sorter-down.active {
-  color: #0069ca;
-}
+// .ant-table-filter-trigger:hover,
+// .ant-table-column-sorters:hover .ant-table-column-sorter {
+//   color: rgba(0, 0, 0, 0.45);
+//   background: rgba(0, 0, 0, 0.04);
+// }
+
+// .ant-table-filter-trigger.active,
+// .ant-table-column-sorter-up.active,
+// .ant-table-column-sorter-down.active {
+//   color: #0069ca;
+// }
 
 .react-resizable {
   position: relative;

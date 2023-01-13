@@ -12,13 +12,16 @@ const SelectColumns = ({
     <Select
       mode="multiple"
       className="customSelect"
+      maxTagCount="responsive"
       loading={loading}
       allowClear
       showArrow
+      showSearch={false}
       value={columnsSelect.map((item) => item.dataIndex)}
-      placeholder="Выбрать колонку"
+      placeholder="Выбрать столбцы"
       style={{
-        fontSize: '13px'
+        fontSize: '13px',
+        width: '250px'
       }}
       onChange={(value) => {
         if (value.includes('all')) {
