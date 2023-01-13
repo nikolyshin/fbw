@@ -1,9 +1,21 @@
-.wrapper{
+.wrapper {
   justify-content: space-between !important;
 }
 
 .site-layout .site-layout-background .company {
   background: #fff;
+}
+
+.ant-btn {
+  height: 46px;
+}
+
+.ant-btn-primary {
+  background: #48566a;
+  border-radius: 5px;
+  &:hover {
+    background: #25364e;
+  }
 }
 
 .ant-layout-header {
@@ -44,30 +56,31 @@ th.ant-table-cell {
 }
 
 .ant-table-thead > tr > th,
-.ant-table-thead th.ant-table-column-sort{
-  background: #609FF8;
+.ant-table-thead th.ant-table-column-sort {
+  background: #609ff8;
   font-weight: 700;
   color: white;
 }
-.ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-left:hover, 
+.ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-left:hover,
 .ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-right:hover,
-.ant-table-thead th.ant-table-column-has-sorters:hover{
+.ant-table-thead th.ant-table-column-has-sorters:hover {
   background: #78acf6;
 }
 
 .ant-table-filter-trigger,
-.ant-table-column-sorter{
+.ant-table-column-sorter {
   color: white;
 }
 
 .ant-table-filter-trigger:hover,
 .ant-table-column-sorters:hover .ant-table-column-sorter {
-    color: rgba(0, 0, 0, 0.45);
-    background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .ant-table-filter-trigger.active,
-.ant-table-column-sorter-up.active, .ant-table-column-sorter-down.active{
+.ant-table-column-sorter-up.active,
+.ant-table-column-sorter-down.active {
   color: #0069ca;
 }
 

@@ -3,7 +3,7 @@ import { useNavigate, Route, Routes } from 'react-router-dom';
 import 'antd/dist/antd.css';
 import GoodList from './components/GoodList';
 import Stats from './components/Stats';
-import './App.css';
+import './App.scss';
 import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
