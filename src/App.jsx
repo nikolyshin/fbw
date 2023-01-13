@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import './App.scss';
+
 import 'antd/dist/antd.css';
 import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
@@ -16,6 +16,7 @@ import DashBoard from './components/DashBoard';
 
 import 'moment/locale/ru';
 import PageNotFound from './components/PageNotFound';
+import './App.scss';
 moment.locale('ru');
 
 const App = () => {

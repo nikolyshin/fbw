@@ -1,0 +1,29 @@
+.button {
+  background: transparent;
+  font-size: 16px;
+  line-height: 19px;
+  color: #ffffff;
+  padding: 6px 20px;
+  border-radius: 5px;
+  border: none;
+  opacity: 0.7;
+  &.active {
+    transition: all 0.3s;
+    opacity: 1;
+    cursor: pointer;
+    background: rgba(242, 242, 242, 0.2);
+  }
+  &:hover {
+    transition: all 0.3s;
+    opacity: 1;
+    cursor: pointer;
+    background: rgba(242, 242, 242, 0.2);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
