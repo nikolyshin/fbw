@@ -1,3 +1,50 @@
+.header {
+  position: sticky;
+  z-index: 10;
+  display: flex;
+  height: 100px;
+  padding: 15px 0;
+  line-height: normal !important;
+  box-sizing: border-box;
+  background-color: #48566a;
+  width: 100%;
+  top: 0;
+}
+
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 25px;
+  background-color: #48566a;
+  min-height: 100vh;
+}
+
+.content {
+  background: #f2f2f2;
+  border-radius: 10px;
+  padding: 32px 24px;
+  height: 100%;
+  flex: auto;
+}
+
+.user {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.customDropdown {
+  background-color: red;
+}
+
+.customSelect {
+  height: 46px;
+  background: #ffffff;
+  border-radius: 5px !important;
+  .ant-select-selector {
+    height: 46px;
+  }
+}
 .wrapper {
   justify-content: space-between !important;
 }

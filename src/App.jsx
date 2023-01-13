@@ -15,8 +15,9 @@ import GoodList from './components/GoodList';
 import DashBoard from './components/DashBoard';
 
 import 'moment/locale/ru';
-import PageNotFound from './components/PageNotFound';
+
 import './App.scss';
+import PageNotFound from './components/PageNotFound/PageNotFound';
 moment.locale('ru');
 
 const App = () => {
@@ -24,7 +25,7 @@ const App = () => {
   const [error, setError] = useState('');
   const [currentWbKey, setCurrentWbKey] = useState([]);
   const [changeIncome, setChangeIncome] = useState(false);
-  const [date, setDate] = useState([new Date(), new Date()]);
+  const [date, setDate] = useState([moment(), moment()]);
   const [user, setUser] = useState(null);
   const [cookie] = useCookies(['token']);
   const [isModalVisible, setIsModalVisible] = useState(false);
