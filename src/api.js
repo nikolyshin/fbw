@@ -29,7 +29,9 @@ client.interceptors.request.use(
 );
 
 export const fetchToken = (data) => {
-  return client.post(`/token/`, data).then((response) => response.data);
+  return client.post(`/token/`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchGoods = (data) => {
@@ -37,7 +39,9 @@ export const fetchGoods = (data) => {
     .get(`/goods/category/sales/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoodsFilters = (data) => {
@@ -45,7 +49,9 @@ export const fetchGoodsFilters = (data) => {
     .get(`/goods/category/sales/filters/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoodsList = (data) => {
@@ -53,7 +59,9 @@ export const fetchGoodsList = (data) => {
     .get(`/goods/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoodsListFilters = (data) => {
@@ -61,7 +69,9 @@ export const fetchGoodsListFilters = (data) => {
     .get(`/goods/filters/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchEditProduct = (id, data) => {
@@ -85,7 +95,9 @@ export const fetchUsers = (data) => {
     .get(`/users/me`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchWarehousesOrders = (data) => {
@@ -93,7 +105,9 @@ export const fetchWarehousesOrders = (data) => {
     .get(`/goods/warehouses/orders/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchOrdersFilters = (data) => {
@@ -101,7 +115,9 @@ export const fetchOrdersFilters = (data) => {
     .get(`/goods/warehouses/filters/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchWarehousesBackground = (data) => {
@@ -109,7 +125,9 @@ export const fetchWarehousesBackground = (data) => {
     .get(`/goods/warehouses/background/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchWarehouses = (data) => {
@@ -117,7 +135,9 @@ export const fetchWarehouses = (data) => {
     .get(`/goods/warehouses/wh_list`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoodsIncomes = (data) => {
@@ -125,7 +145,9 @@ export const fetchGoodsIncomes = (data) => {
     .get(`/goods/incomes/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoodsIncomesFilters = (data) => {
@@ -133,7 +155,9 @@ export const fetchGoodsIncomesFilters = (data) => {
     .get(`/goods/incomes/filters`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGetGoodsIncomes = (id, data) => {
@@ -141,7 +165,9 @@ export const fetchGetGoodsIncomes = (id, data) => {
     .get(`/goods/incomes/${id}/`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchSetStatus = (id, data) => {
@@ -161,13 +187,15 @@ export const fetchWarehousesCreateIncomes = (data) => {
 export const fetchWarehousesCreateIncomesBackup = (data) => {
   return client
     .post(`/goods/warehouses/create_incomes_backup/`, data)
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchRegistration = (data) => {
-  return client
-    .post(`/users/registration`, data)
-    .then((response) => response.data);
+  return client.post(`/users/registration`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchGetCompaniesLimits = (data) => {
@@ -175,13 +203,15 @@ export const fetchGetCompaniesLimits = (data) => {
     .get(`/companies/limits`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchSetCompaniesLimits = (data) => {
-  return client
-    .patch('/companies/limits', data)
-    .then((response) => response.data);
+  return client.patch('/companies/limits', data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchGetDataImportStatus = (data) => {
@@ -189,7 +219,9 @@ export const fetchGetDataImportStatus = (data) => {
     .get(`/wb_api/data_import_status`, {
       params: data
     })
-    .then((response) => response.data);
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGetCompaniesSurcharge = (data) => {
