@@ -419,34 +419,37 @@ const Stats = ({
               onCell: (record) => ({
                 style: {
                   background: record[`stock_color_${item.id}`],
-                  borderLeft: '4px solid'
+                  borderLeft: '2px solid #48566A'
                 }
               })
             },
             {
               title: 'Прод',
               dataIndex: `sales_${item.id}`,
-              width: 60
+              width: 50
             },
             {
               title: 'План',
               dataIndex: `plane_${item.id}`,
-              width: 60,
+              width: 50,
               onCell: () => ({
-                style: { background: '#fff3cc' }
+                style: { background: '#DAE2D7' }
               })
             },
             {
               title: 'Факт',
               dataIndex: `fact_${item.id}`,
               key: `fact_${item.id}`,
-              width: 70,
+              width: 50,
+              className: 'inputColumn',
               onCell: () => ({
-                style: { background: '#d9ead3' }
+                style: { background: 'rgba(231, 237, 165, 0.37)' }
               }),
               render: (_, record) => (
                 <InputNumber
                   type="number"
+                  // size="small"
+                  className={style.inputFact}
                   controls={false}
                   min={0}
                   value={
@@ -457,7 +460,6 @@ const Stats = ({
                     )[0]?.quantity
                   }
                   ref={(element) => inputRef.current.push(element)}
-                  bordered={false}
                   onChange={(value) => {
                     handlerCreateIncomes({ value, record, item });
                   }}
@@ -465,7 +467,7 @@ const Stats = ({
               )
             },
             {
-              title: 'На сборке',
+              title: 'Сбор',
               dataIndex: `on_build_goods_${item.id}`,
               width: 50
             },
@@ -579,7 +581,7 @@ const Stats = ({
       <Table
         loading={loading || loadingFilters || loadingWh}
         size="small"
-        bordered
+        // bordered
         // components={{
         //   header: {
         //     cell: ResizableTitle

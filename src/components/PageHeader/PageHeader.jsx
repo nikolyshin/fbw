@@ -1,6 +1,6 @@
 import moment from 'moment';
 import { Button, DatePicker, Form, InputNumber, Popover, Select } from 'antd';
-import { forwardRef, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   fetchGetCompaniesLimits,
@@ -122,8 +122,8 @@ const PageHeader = ({
               date ? moment(date[0], dateFormatReverse) : null,
               date ? moment(date[1], dateFormatReverse) : null
             ]}
-            // separator={<Arrow className="asdgsd" />}
-            style={{ fontSize: '14px', width: '220px' }}
+            separator={false}
+            style={{ fontSize: '14px' }}
             format={dateFormatReverse}
             onChange={setDate}
             placeholder={['Дата старта', 'Дата конца']}
@@ -187,7 +187,6 @@ const PageHeader = ({
             showSearch={false}
             bordered={false}
             className="customSelect"
-            defaultOpen={true}
             defaultValue={currentWbKey}
             placeholder="Поставщиĸ"
             style={{

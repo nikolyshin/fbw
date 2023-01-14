@@ -145,6 +145,18 @@
   padding: 24px;
 }
 
+.ant-picker {
+  height: 46px;
+  background: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 17px;
+  color: #000000;
+
+  opacity: 0.6;
+}
+
 .ant-form-item {
   margin-bottom: 0;
 }
@@ -167,40 +179,80 @@
   .ant-pagination-item-active a {
     color: white;
   }
+
   .ant-pagination-options {
     .ant-select {
+      display: flex;
+      border-color: none !important;
+      align-items: center;
       height: 40px;
-      background: #ffffff;
-      border-radius: 5px !important;
+      background: #d0d3d7;
+      border-radius: 5px;
+      border: none;
       .ant-select-selector {
-        height: 40px;
+        background-color: #d0d3d7;
       }
     }
   }
 }
 
+.inputLogin {
+  height: 40px;
+  background: rgba(72, 86, 106, 0.15);
+  border-radius: 5px;
+  input {
+    background: rgba(72, 86, 106, -0.15);
+  }
+}
+
+.ant-input-status-error {
+  background: rgba(215, 39, 28, 0.15) !important;
+  border: 1px solid rgba(215, 39, 28, 0.2) !important;
+  border-radius: 5px;
+}
+
 .ant-table {
   white-space: nowrap;
+  .ant-table-header {
+    border-radius: 5px;
+    //   height: 46px;
+  }
   .ant-table-thead {
     border-radius: 5px;
     height: 46px;
     background: white;
     .ant-table-cell {
+      overflow: hidden;
       font-size: 12px;
+      line-height: 12px;
       color: #151515;
       background: white;
+      &::before {
+        width: 3px !important;
+        background-color: #204458 !important;
+        border-radius: 5px;
+        height: 20px !important;
+        opacity: 0.1;
+      }
     }
   }
 
   .ant-table-tbody {
     .ant-table-cell {
+      height: 24px;
       font-size: 10px;
       color: #151515;
       background: #f2f2f2;
-      padding: 6px 15px !important;
-      border-color: rgba($color: rgba(32, 68, 88, 1), $alpha: 0.1);
+      padding: 0 15px !important;
+      border: 1px solid rgba($color: rgba(32, 68, 88, 1), $alpha: 0.1);
     }
+    .inputColumn {
+      padding: 4px 2px !important;
+    }
+
     .ant-table-cell-fix-left {
+      border-left: none;
+      border-right: none;
       background: white;
     }
   }

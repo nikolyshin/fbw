@@ -75,13 +75,13 @@ const Registration = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
               <div>
                 <span className={style.label}>username</span>
                 <Form.Item name="username">
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
               <div>
@@ -95,7 +95,7 @@ const Registration = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
               <div>
@@ -109,13 +109,13 @@ const Registration = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
               <div>
                 <span className={style.label}>Отчество</span>
                 <Form.Item name="middle_name">
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
 
@@ -130,7 +130,7 @@ const Registration = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input.Password />
+                  <Input.Password className="inputLogin" />
                 </Form.Item>
               </div>
             </div>

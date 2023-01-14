@@ -56,7 +56,7 @@ const Login = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input />
+                  <Input className="inputLogin" />
                 </Form.Item>
               </div>
 
@@ -71,7 +71,7 @@ const Login = ({ setStep }) => {
                     }
                   ]}
                 >
-                  <Input.Password />
+                  <Input.Password className="inputLogin" />
                 </Form.Item>
               </div>
             </div>
@@ -89,8 +89,8 @@ const Login = ({ setStep }) => {
                 </Button>
               </div>
             </Form.Item>
+            {!!error && <Alert closable message={error} type="error" />}
           </Form>
-          {!!error && <Alert closable message={error} type="error" />}
         </Spin>
       </div>
     </>
