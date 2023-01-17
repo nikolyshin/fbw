@@ -12,7 +12,10 @@ const SelectColumns = ({
     <Select
       mode="multiple"
       className="customSelect"
-      maxTagCount="responsive"
+      maxTagCount={0}
+      maxTagPlaceholder={(data) => {
+        return `Выбрано: ${data.length}`;
+      }}
       loading={loading}
       allowClear
       showArrow
@@ -22,7 +25,7 @@ const SelectColumns = ({
       placeholder="Выбрать столбцы"
       style={{
         fontSize: '13px',
-        width: '250px'
+        width: 180
       }}
       onChange={(value) => {
         if (value.includes('all')) {

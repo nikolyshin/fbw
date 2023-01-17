@@ -182,7 +182,10 @@ const PageHeader = ({
           <span className={style.elementTitle}>Список поставщиков</span>
           <Select
             mode="multiple"
-            maxTagCount="responsive"
+            maxTagCount={0}
+            maxTagPlaceholder={(data) => {
+              return `Выбрано: ${data.length}`;
+            }}
             showArrow
             showSearch={false}
             bordered={false}
