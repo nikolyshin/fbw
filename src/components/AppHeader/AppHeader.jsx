@@ -1,9 +1,10 @@
-import './AppHeader.scss';
 import { useState } from 'react';
 import { ReactComponent as DeliveryIcon } from './img/delivery.svg';
 import { ReactComponent as StatsIcon } from './img/stats.svg';
 import { ReactComponent as GoodListIcon } from './img/goodList.svg';
 import { ReactComponent as DashBoardIcon } from './img/dashBoard.svg';
+import { ReactComponent as LogoutIcon } from './img/logout.svg';
+import style from './AppHeader.module.scss';
 import ButtonHeader from '../ButtonHeader/ButtonHeader';
 import ModalLogout from '../ModalLogout';
 
@@ -40,14 +41,14 @@ const AppHeader = ({ user }) => {
   return (
     <>
       <ModalLogout show={isModalVisible} setShow={setIsModalVisible} />
-      <div className={'wrapper'}>
-        <div className="user">
+      <div className={style.wrapper}>
+        <div className={style.user}>
           <p>{user?.username}</p>
           {user?.companies.map((company, index) => (
             <p key={index}>{company.name}</p>
           ))}
         </div>
-        <div className="buttonsWrapper">
+        <div className={style.buttonsWrapper}>
           {menuItems.map((item) => (
             <ButtonHeader
               key={item.key}
@@ -58,12 +59,17 @@ const AppHeader = ({ user }) => {
           ))}
         </div>
 
-        <ButtonHeader
-          text="Выйти"
+        <button
+          className={style.buttonLogout}
           onClick={() => {
             setIsModalVisible(true);
           }}
-        />
+        >
+          <div className={style.content}>
+            <LogoutIcon />
+            <span> Выйти</span>
+          </div>
+        </button>
       </div>
     </>
   );

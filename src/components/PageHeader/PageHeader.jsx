@@ -122,8 +122,10 @@ const PageHeader = ({
               date ? moment(date[0], dateFormatReverse) : null,
               date ? moment(date[1], dateFormatReverse) : null
             ]}
-            separator={false}
-            style={{ fontSize: '14px' }}
+            allowClear={false}
+            width={260}
+            separator="-"
+            style={{ fontSize: '14px', width: 240 }}
             format={dateFormatReverse}
             onChange={setDate}
             placeholder={['Дата старта', 'Дата конца']}

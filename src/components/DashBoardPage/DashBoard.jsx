@@ -153,7 +153,7 @@ const DashBoard = ({
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
-        width: 200,
+        width: 110,
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.wb_key,
@@ -168,7 +168,7 @@ const DashBoard = ({
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.category,
-        width: 200,
+        width: 130,
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
@@ -180,7 +180,7 @@ const DashBoard = ({
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.subject,
-        width: 200,
+        width: 130,
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
@@ -189,7 +189,7 @@ const DashBoard = ({
       {
         title: names.brand,
         dataIndex: 'brand',
-        width: 200,
+        width: 90,
         filteredValue: currentFilters.brand,
         sorter: true,
         filterSearch: true,
@@ -201,7 +201,7 @@ const DashBoard = ({
       {
         title: names.sales,
         dataIndex: 'sales',
-        width: 200,
+        width: 90,
         fixed: 'left',
         sorter: true
       },
@@ -210,7 +210,7 @@ const DashBoard = ({
           key: i,
           title: moment(day).format(dateFormatReverse),
           dataIndex: moment(day).format(dateFormat),
-          width: 100
+          width: 80
         };
       })
     ]);

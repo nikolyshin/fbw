@@ -27,11 +27,6 @@
   flex: auto;
 }
 
-.user {
-  font-size: 16px;
-  color: #ffffff;
-}
-
 .ant-modal-wrap {
   display: flex;
   align-items: center;
@@ -221,6 +216,15 @@
     border-radius: 5px;
     height: 46px;
     background: white;
+    .ant-table-column-sorter {
+      margin-left: 8px;
+    }
+    .ant-table-filter-column {
+      justify-content: flex-start;
+    }
+    .ant-table-column-title {
+      flex: none;
+    }
     .ant-table-cell {
       overflow: hidden;
       font-size: 12px;
