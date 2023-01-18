@@ -27,11 +27,11 @@
   flex: auto;
 }
 
-.ant-modal-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+// .ant-modal-wrap {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+// }
 
 .ant-modal-mask {
   // background-color: transparent;
@@ -223,6 +223,7 @@
       justify-content: flex-start;
     }
     .ant-table-column-title {
+      font-weight: 600px;
       flex: none;
     }
     .ant-table-cell {

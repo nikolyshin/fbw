@@ -5,7 +5,6 @@ import {
 } from '../../api';
 import React, { useEffect, useState, useRef } from 'react';
 import { Table } from 'antd';
-import ModalChangeProduct from '../ModalChangeProduct';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import FilterRange from '../FilterRange';
@@ -13,6 +12,7 @@ import { names } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './GoodList.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import ModalChangeProduct from '../ModalChangeProduct/ModalChangeProduct';
 
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
