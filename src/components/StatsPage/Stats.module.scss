@@ -12,26 +12,24 @@
   justify-content: space-between;
 }
 
-.inputFact {
-  width: 100%;
-  background: #e6e9c7;
-  border-color: transparent;
-  border-radius: 2px;
-  color: black;
-  &:hover,
-  &.focus {
-    border-color: rgba(0, 0, 0, 0.1);
-  }
-  .ant-input-number-focused {
-    border-color: rgba(0, 0, 0, 0.1);
-    box-shadow: none;
-  }
-}
-
 .wrapper {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.inputFact {
+  height: 17px;
+  border-radius: 5px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  background: #e6e9c7;
+  border-radius: 2px;
+  input {
+    padding: 0 2px;
+  }
 }
 
 .inputWrapper {

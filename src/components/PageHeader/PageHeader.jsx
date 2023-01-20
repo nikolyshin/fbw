@@ -193,7 +193,7 @@ const PageHeader = ({
             bordered={false}
             className="customSelect"
             defaultValue={currentWbKey}
-            placeholder="Поставщиĸ"
+            placeholder="Выберите из списка"
             style={{
               width: 200
             }}

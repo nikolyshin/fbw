@@ -449,7 +449,6 @@ const Stats = ({
               render: (_, record) => (
                 <InputNumber
                   type="number"
-                  // size="small"
                   className={style.inputFact}
                   controls={false}
                   min={0}

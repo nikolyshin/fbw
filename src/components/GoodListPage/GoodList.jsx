@@ -222,7 +222,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 100
+        width: 140
       },
       {
         title: names.article_1c,
@@ -233,7 +233,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 100
+        width: 180
       },
       {
         title: names.article_wb,
@@ -244,7 +244,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 100,
+        width: 110,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -264,7 +264,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 100
+        width: 120
       },
       {
         title: names.multiplicity,

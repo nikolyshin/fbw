@@ -27,16 +27,6 @@
   flex: auto;
 }
 
-// .ant-modal-wrap {
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-// }
-
-.ant-modal-mask {
-  // background-color: transparent;
-}
-
 .ant-modal {
   top: 0;
   border-radius: 5px;
@@ -148,8 +138,6 @@
   font-size: 14px;
   line-height: 17px;
   color: #000000;
-
-  opacity: 0.6;
 }
 
 .ant-form-item {
@@ -223,10 +211,10 @@
       justify-content: flex-start;
     }
     .ant-table-column-title {
-      font-weight: 600;
       flex: none;
     }
     .ant-table-cell {
+      font-weight: 600;
       overflow: hidden;
       font-size: 12px;
       line-height: 12px;
@@ -249,7 +237,7 @@
       color: #151515;
       background: #f2f2f2;
       padding: 0 15px !important;
-      border: 1px solid rgba($color: rgba(32, 68, 88, 1), $alpha: 0.1);
+      border: 1px solid rgba($color: rgba(0, 0, 0, 1), $alpha: 0.1);
     }
     .inputColumn {
       padding: 4px 2px !important;
@@ -262,45 +250,6 @@
     }
   }
 }
-
-// .ant-table-cell {
-//   padding: 6px 15px !important;
-//   padding-left: 6px !important;
-//   border: 1px solid #204458;
-// }
-
-// th.ant-table-cell {
-//   padding: 6px !important;
-//   border-color: #e2e3e3 !important;
-// }
-
-// .ant-table-thead {
-//   background: white;
-//   font-weight: 700;
-//   color: white;
-// }
-// .ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-left:hover,
-// .ant-table-thead th.ant-table-column-has-sorters.ant-table-cell-fix-right:hover,
-// .ant-table-thead th.ant-table-column-has-sorters:hover {
-//   background: #78acf6;
-// }
-
-// .ant-table-filter-trigger,
-// .ant-table-column-sorter {
-//   color: white;
-// }
-
-// .ant-table-filter-trigger:hover,
-// .ant-table-column-sorters:hover .ant-table-column-sorter {
-//   color: rgba(0, 0, 0, 0.45);
-//   background: rgba(0, 0, 0, 0.04);
-// }
-
-// .ant-table-filter-trigger.active,
-// .ant-table-column-sorter-up.active,
-// .ant-table-column-sorter-down.active {
-//   color: #0069ca;
-// }
 
 .react-resizable {
   position: relative;
@@ -317,6 +266,5 @@
   cursor: col-resize;
 }
 
-.ant-spin-dot{
-  
+.ant-spin-dot {
 }

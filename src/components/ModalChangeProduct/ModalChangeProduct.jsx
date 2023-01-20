@@ -137,7 +137,7 @@ const ModalChangeProduct = ({
       }}
     >
       <div className={style.wrapper}>
-        {step === 0 && draft.length && (
+        {draft.length && (
           <div className={style.draftWrapper}>
             <span className={style.draftTitle}>Последнее изменение</span>
             <div className={style.buttonsWrapper}>
@@ -154,6 +154,9 @@ const ModalChangeProduct = ({
                     <span>
                       {moment(item.run_dt).format('DD.MM.YYYY HH.mm')}
                     </span>
+                    {step === 1 && currentDraft.current.description && (
+                      <span>{currentDraft.current.description}</span>
+                    )}
                   </div>
                 </button>
               ))}
@@ -214,9 +217,6 @@ const ModalChangeProduct = ({
           )}
         </Form>
 
-        {step === 1 && currentDraft.current.description && (
-          <Alert message={currentDraft.current.description} type="warning" />
-        )}
         {step === 1 && (
           <Button
             type="primary"
