@@ -3,3 +3,35 @@
   color: #1a1a1a;
   margin: 0;
 }
+
+.customSelect {
+  display: flex;
+  align-items: center;
+  height: 24px !important;
+  background: #ffffff;
+  font-size: 10px;
+  border-radius: 5px !important;
+
+  .ant-select-selector {
+    height: 24px;
+  }
+}
+
+.customRange {
+  height: 24px !important;
+  border-radius: 5px;
+  font-size: 12px;
+  input {
+    background-color: #ffffff;
+  }
+}
+
+.customInput {
+  margin: 4px 0;
+  height: 24px;
+  border-radius: 5px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+}

@@ -6,7 +6,7 @@
 .wrapper {
   display: flex;
   justify-content: center;
-  margin-top: 30px;
+  flex-direction: column;
 }
 
 .form {
@@ -17,9 +17,9 @@
 }
 
 .contentWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
 }
 
 .buttonsWrapper {
@@ -30,6 +30,10 @@
 
 .label {
   margin-bottom: 8px;
+}
+
+.customInput {
+  width: 100%;
 }
 
 // // .ant-input {

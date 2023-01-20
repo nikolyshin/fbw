@@ -188,7 +188,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     setColumns([
       {
         title: names.wb_key_name,
-        width: 150,
+        width: 100,
         dataIndex: 'wb_key_name'
       },
       {
@@ -204,13 +204,15 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           />
         ),
         render: (date) => {
-          return <p>{date ? moment(date).format(dateFormatReverse) : null}</p>;
+          return (
+            <span>{date ? moment(date).format(dateFormatReverse) : null}</span>
+          );
         }
       },
       {
         title: names.warehouse_name,
         dataIndex: 'warehouse_name',
-        width: 120,
+        width: 90,
         filterSearch: true,
         filteredValue: currentFilters.warehouse_name,
         filters: filters?.warehouse_name?.map((item) => {
@@ -245,6 +247,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         render: (_, record) => (
           <InputNumber
             type="number"
+            className={style.customInput}
             controls={false}
             placeholder={names.income_id}
             defaultValue={record.income_id}
@@ -260,6 +263,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         width: 150,
         render: (_, record) => (
           <DatePicker
+            className={style.customRange}
             defaultValue={
               record.plan_date ? moment(record.plan_date, dateFormat) : null
             }
@@ -286,13 +290,14 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         render: (_, record) => (
           <Select
             bordered={false}
+            className={style.customSelect}
             defaultValue={record.status}
             placeholder="Выберите статус"
-            onChange={(value) => {
-              changeDetail({ id: record.id, status: value });
-            }}
             style={{
               width: '100%'
+            }}
+            onChange={(value) => {
+              changeDetail({ id: record.id, status: value });
             }}
           >
             {Object.entries(filters?.status || []).map((item, i) => (
