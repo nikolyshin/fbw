@@ -8,6 +8,7 @@ import { dateFormat, dateFormatReverse, names } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './DashBoard.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import CustomLoading from '../CustomLoading/CustomLoading';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
@@ -232,7 +233,10 @@ const DashBoard = ({
       />
 
       <Table
-        loading={loading || loadingFilters}
+        loading={{
+          spinning: loading || loadingFilters,
+          indicator: <CustomLoading />
+        }}
         size="small"
         scroll={{ x: 0 }}
         bordered

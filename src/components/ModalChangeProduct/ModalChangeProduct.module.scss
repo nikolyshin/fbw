@@ -5,6 +5,7 @@
 
 .wrapper {
   display: flex;
+  gap: 20px;
   justify-content: center;
   flex-direction: column;
 }
@@ -22,18 +23,53 @@
   gap: 18px;
 }
 
-.buttonsWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 .label {
   margin-bottom: 8px;
 }
 
 .customInput {
   width: 100%;
+}
+
+.draftWrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  gap: 9px;
+  width: 100%;
+  background: rgba(106, 117, 133, 0.2);
+  border-radius: 5px;
+}
+
+.draftTitle {
+  font-size: 14px;
+  line-height: 17px;
+  color: #000000;
+}
+
+.buttonsWrapper {
+  overflow-x: auto;
+  display: flex;
+  padding-bottom: 12px;
+  gap: 4px;
+}
+
+.draftButton {
+  height: 30px;
+  background: #f2f2f2;
+  border-radius: 10px;
+  color: rgba(32, 68, 88, 0.6);
+  font-size: 14px;
+  height: 100%;
+  padding: 6px 16px;
+  border: none;
+  white-space: nowrap;
+  &:hover {
+    transition: all 0.3s;
+    cursor: pointer;
+    color: white;
+    background: #204458;
+  }
 }
 
 // // .ant-input {

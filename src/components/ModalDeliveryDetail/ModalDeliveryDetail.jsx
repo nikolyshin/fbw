@@ -2,6 +2,7 @@ import { Button, InputNumber, Modal, Table } from 'antd';
 import { dateFormatReverse, names } from '../helpers';
 import { utils, writeFileXLSX } from 'xlsx';
 import moment from 'moment';
+import CustomLoading from '../CustomLoading/CustomLoading';
 
 const ModalDeliveryDetail = ({
   row,
@@ -83,7 +84,10 @@ const ModalDeliveryDetail = ({
         onCancel={handleCancel}
       >
         <Table
-          loading={loading}
+          loading={{
+            spinning: loading,
+            indicator: <CustomLoading />
+          }}
           size="small"
           bordered
           columns={columns}

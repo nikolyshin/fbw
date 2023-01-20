@@ -15,6 +15,7 @@ import { resize } from '../resize';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './Delivery.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import CustomLoading from '../CustomLoading/CustomLoading';
 
 const { Option } = Select;
 
@@ -327,7 +328,10 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       />
 
       <Table
-        loading={loading || loadingFilters}
+        loading={{
+          spinning: loading || loadingFilters,
+          indicator: <CustomLoading />
+        }}
         bordered
         components={{
           header: {

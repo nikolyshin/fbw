@@ -460,6 +460,10 @@ const Stats = ({
       />
       <Table
         loading={loading || loadingFilters || loadingWh}
+        loading={{
+          spinning: loading || loadingFilters,
+          indicator: <CustomLoading />
+        }}
         size="small"
         bordered
         // components={{

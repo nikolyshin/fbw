@@ -17,6 +17,7 @@ import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import CustomLoading from '../CustomLoading/CustomLoading';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
@@ -579,7 +580,10 @@ const Stats = ({
       </div>
 
       <Table
-        loading={loading || loadingFilters || loadingWh}
+        loading={{
+          spinning: loading || loadingFilters || loadingWh,
+          indicator: <CustomLoading />
+        }}
         size="small"
         // bordered
         // components={{

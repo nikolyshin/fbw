@@ -22,17 +22,7 @@ const ModalChangeProduct = ({
   const currentDraft = useRef([]);
   const [step, setStep] = useState(0);
 
-  const width = {
-    brand: 12,
-    subject: 12,
-    category: 12,
-    brand: 12,
-    brand: 12,
-    brand: 12
-  };
-
   const formItems = (array = [], step) => {
-    console.log(array);
     return (
       <div className={style.contentWrapper}>
         {array.map(
@@ -46,8 +36,10 @@ const ModalChangeProduct = ({
                   'grid-column-start': [
                     'brand',
                     'subject',
-                    'category'
-                  ].includes(item[0])
+                    'category',
+                    'name',
+                    'Описание'
+                  ].includes(item.name)
                     ? 'span 12'
                     : 'span 4'
                 }}
@@ -58,18 +50,10 @@ const ModalChangeProduct = ({
                     ? names[item.name] || item.name
                     : names[item[0]] || item[0]}
                 </span>
-                <Form.Item
-                  name={step === 0 ? item.name : item[0]}
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите пароль!'
-                    }
-                  ]}
-                >
+                <Form.Item name={step === 0 ? item.name : item[0]}>
                   {(item.name || item[0]) !== 'Описание' ? (
                     <Input
-                      className={style.customInput}
+                      className={'inputLogin'}
                       disabled={
                         ![
                           'Описание',
@@ -83,6 +67,7 @@ const ModalChangeProduct = ({
                     />
                   ) : (
                     <TextArea
+                      className={'inputLogin'}
                       style={{
                         height: 120
                       }}
@@ -152,6 +137,29 @@ const ModalChangeProduct = ({
       }}
     >
       <div className={style.wrapper}>
+        {step === 0 && draft.length && (
+          <div className={style.draftWrapper}>
+            <span className={style.draftTitle}>Последнее изменение</span>
+            <div className={style.buttonsWrapper}>
+              {draft?.map((item) => (
+                <button
+                  className={style.draftButton}
+                  key={item.id}
+                  onClick={() => {
+                    currentDraft.current = item;
+                    setStep(1);
+                  }}
+                >
+                  <div className={style.content}>
+                    <span>
+                      {moment(item.run_dt).format('DD.MM.YYYY HH.mm')}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <Form
           form={form}
           className={style.form}
@@ -206,40 +214,6 @@ const ModalChangeProduct = ({
           )}
         </Form>
 
-        {step === 0 && (
-          <>
-            {showAll
-              ? draft?.map((item) => (
-                  <Alert
-                    key={item.id}
-                    message={moment(item.run_dt).format(dateTimeFormat)}
-                    type="info"
-                    onClick={() => {
-                      currentDraft.current = item;
-                      setStep(1);
-                    }}
-                  />
-                ))
-              : draft?.slice(0, 3).map((item) => (
-                  <Alert
-                    key={item.id}
-                    message={moment(item.run_dt).format(dateTimeFormat)}
-                    type="info"
-                    onClick={() => {
-                      currentDraft.current = item;
-                      setStep(1);
-                    }}
-                  />
-                ))}
-            {/* <Button
-              type="primary"
-              htmlType="submit"
-              onClick={() => setShowAll((prev) => !prev)}
-            >
-              {showAll ? 'Скрыть' : 'Показать все'}
-            </Button> */}
-          </>
-        )}
         {step === 1 && currentDraft.current.description && (
           <Alert message={currentDraft.current.description} type="warning" />
         )}

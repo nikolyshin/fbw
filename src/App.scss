@@ -223,7 +223,7 @@
       justify-content: flex-start;
     }
     .ant-table-column-title {
-      font-weight: 600px;
+      font-weight: 600;
       flex: none;
     }
     .ant-table-cell {
@@ -315,4 +315,8 @@
   width: 10px;
   height: 100%;
   cursor: col-resize;
+}
+
+.ant-spin-dot{
+  
 }

@@ -13,6 +13,7 @@ import PageHeader from '../PageHeader/PageHeader';
 import style from './GoodList.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import ModalChangeProduct from '../ModalChangeProduct/ModalChangeProduct';
+import CustomLoading from '../CustomLoading/CustomLoading';
 
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
@@ -370,7 +371,10 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       />
 
       <Table
-        loading={loading || loadingFilters}
+        loading={{
+          spinning: loading || loadingFilters,
+          indicator: <CustomLoading />
+        }}
         size="small"
         bordered
         components={{
