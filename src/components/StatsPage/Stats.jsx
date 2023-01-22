@@ -258,7 +258,7 @@ const Stats = ({
   }, [date]);
 
   useEffect(() => {
-    if (!!goods.length) {
+    if (!!goods?.length) {
       const arr = [];
       goods.forEach((item) => {
         const obj = { ...item };
