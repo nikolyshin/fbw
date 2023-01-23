@@ -27,6 +27,12 @@
   flex: auto;
 }
 
+.ant-spin {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
 .ant-modal {
   top: 0;
   border-radius: 5px;

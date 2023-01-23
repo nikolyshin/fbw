@@ -2,6 +2,7 @@ import { Button, Form, Input, Spin, Alert } from 'antd';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { fetchToken } from '../../../api';
+import CustomLoading from '../../CustomLoading';
 import style from './Login.module.scss';
 
 const Login = ({ setStep }) => {
@@ -36,7 +37,7 @@ const Login = ({ setStep }) => {
     <>
       <h1 className={style.title}>Войдите в аккаунт</h1>
       <div className={style.wrapper}>
-        <Spin spinning={loading}>
+        <Spin indicator={<CustomLoading />} spinning={loading}>
           <Form
             className={style.form}
             name="login"
