@@ -29,3 +29,5 @@ build-job:       # This job runs in the build stage, which runs first.
       - sshpass -p "$PASSWORD_ROOT" scp -r build $USER_TW@$IP_TW:/root
   only:
     - main
+  tags:
+    - main-runner
