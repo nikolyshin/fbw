@@ -64,8 +64,19 @@
   padding: 6px 16px;
   border: none;
   white-space: nowrap;
+  transition: all 0.3s;
+  &.active {
+    cursor: pointer;
+    color: white;
+    background: #204458;
+  }
+  &.error {
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    background: #d7271c;
+    border-radius: 10px;
+  }
   &:hover {
-    transition: all 0.3s;
     cursor: pointer;
     color: white;
     background: #204458;

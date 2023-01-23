@@ -1,9 +1,11 @@
 import { Alert, Button, Form, Input, Modal, Space, Spin } from 'antd';
 import moment from 'moment';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { fetchGoodsBackup } from '../../api';
-import { dateTimeFormat, names } from '../helpers';
+import { names } from '../helpers';
 import style from './ModalChangeProduct.module.scss';
+import cn from 'classnames';
+import CustomLoading from '../CustomLoading';
 
 const { TextArea } = Input;
 
@@ -18,9 +20,10 @@ const ModalChangeProduct = ({
   characteristics
 }) => {
   const [draft, setDraft] = useState([]);
-  const [showAll, setShowAll] = useState(false);
-  const currentDraft = useRef([]);
+  const [currentDraft, setCurrentDraft] = useState([]);
   const [step, setStep] = useState(0);
+
+  useEffect(() => {});
 
   const formItems = (array = [], step) => {
     return (
@@ -136,100 +139,97 @@ const ModalChangeProduct = ({
           });
       }}
     >
-      <div className={style.wrapper}>
-        {draft.length && (
-          <div className={style.draftWrapper}>
-            <span className={style.draftTitle}>Последнее изменение</span>
-            <div className={style.buttonsWrapper}>
-              {draft?.map((item) => (
-                <button
-                  className={style.draftButton}
-                  key={item.id}
-                  onClick={() => {
-                    currentDraft.current = item;
-                    setStep(1);
-                  }}
-                >
-                  <div className={style.content}>
-                    <span>
-                      {moment(item.run_dt).format('DD.MM.YYYY HH.mm')}
-                    </span>
-                    {step === 1 && currentDraft.current.description && (
-                      <span>{currentDraft.current.description}</span>
-                    )}
-                  </div>
-                </button>
-              ))}
+      <Spin indicator={<CustomLoading />} spinning={loading}>
+        <div className={style.wrapper}>
+          {!!draft?.length && (
+            <div className={style.draftWrapper}>
+              <span className={style.draftTitle}>Последнее изменение</span>
+              <div className={style.buttonsWrapper}>
+                {draft?.map((item) => (
+                  <button
+                    className={cn(style.draftButton, {
+                      [style.active]: currentDraft?.id === item.id,
+                      [style.error]: item.description
+                    })}
+                    key={item.id}
+                    onClick={() => {
+                      setCurrentDraft(item);
+                      setStep(1);
+                    }}
+                  >
+                    <div className={style.content}>
+                      <span>
+                        {moment(item.run_dt).format('DD.MM.YYYY HH.mm')}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+              {step === 1 && currentDraft.description && (
+                <span>{currentDraft.description}</span>
+              )}
             </div>
-          </div>
-        )}
-        <Form
-          form={form}
-          className={style.form}
-          fields={
-            step === 0
-              ? fields
-              : Object.entries(currentDraft?.current?.backup_data).map(
-                  (item) => {
+          )}
+          <Form
+            form={form}
+            className={style.form}
+            fields={
+              step === 0
+                ? fields
+                : Object.entries(currentDraft?.backup_data).map((item) => {
                     return { name: item[0], value: item[1] };
-                  }
-                )
-          }
-        >
-          {formItems(
-            step === 0
-              ? fields
-              : Object.entries(currentDraft?.current?.backup_data),
-            step
-          )}
-        </Form>
-
-        <Form
-          form={form2}
-          fields={
-            step === 0
-              ? characteristics
-              : currentDraft?.current?.backup_data?.characteristics?.map(
-                  (item) => {
-                    return {
-                      name: Object.keys(item)[0],
-                      value: Object.values(item)[0]
-                    };
-                  }
-                )
-          }
-        >
-          <p style={{ fontSize: '24px', textAlign: 'center' }}>
-            Характеристики
-          </p>
-          {formItems(
-            step === 0
-              ? characteristics
-              : currentDraft?.current?.backup_data?.characteristics?.map(
-                  (item) => {
-                    return {
-                      name: Object.keys(item)[0],
-                      value: Object.values(item)[0]
-                    };
-                  }
-                ),
-            0
-          )}
-        </Form>
-
-        {step === 1 && (
-          <Button
-            type="primary"
-            htmlType="submit"
-            onClick={() => {
-              setStep(0);
-            }}
+                  })
+            }
           >
-            Вернуться назад
-          </Button>
-        )}
-      </div>
-      {!!error && <Alert closable message={error} type="error" />}
+            {formItems(
+              step === 0 ? fields : Object.entries(currentDraft?.backup_data),
+              step
+            )}
+          </Form>
+
+          <Form
+            form={form2}
+            fields={
+              step === 0
+                ? characteristics
+                : currentDraft?.backup_data?.characteristics?.map((item) => {
+                    return {
+                      name: Object.keys(item)[0],
+                      value: Object.values(item)[0]
+                    };
+                  })
+            }
+          >
+            <p style={{ fontSize: '24px', textAlign: 'center' }}>
+              Характеристики
+            </p>
+            {formItems(
+              step === 0
+                ? characteristics
+                : currentDraft?.backup_data?.characteristics?.map((item) => {
+                    return {
+                      name: Object.keys(item)[0],
+                      value: Object.values(item)[0]
+                    };
+                  }),
+              0
+            )}
+          </Form>
+
+          {step === 1 && (
+            <Button
+              type="primary"
+              htmlType="submit"
+              onClick={() => {
+                setStep(0);
+              }}
+            >
+              Вернуться назад
+            </Button>
+          )}
+        </div>
+        {!!error && <Alert closable message={error} type="error" />}
+      </Spin>
     </Modal>
   );
 };
