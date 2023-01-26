@@ -376,7 +376,6 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           indicator: <CustomLoading />
         }}
         size="small"
-        bordered
         components={{
           header: {
             cell: ResizableTitle

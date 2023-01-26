@@ -591,7 +591,7 @@ const Stats = ({
         //   }
         // }}
         scroll={{ x: 0 }}
-        sticky={{ offsetHeader: 100 }}
+        sticky={{ offsetHeader: 0 }}
         pagination={pagination}
         onChange={setCurrentData}
         columns={[...columnsSelectOrders, ...columnsSelectWh]}
