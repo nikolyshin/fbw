@@ -239,7 +239,6 @@ const DashBoard = ({
         }}
         size="small"
         scroll={{ x: 0 }}
-        bordered
         components={{
           header: {
             cell: ResizableTitle

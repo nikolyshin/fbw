@@ -332,7 +332,6 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
         }}
-        bordered
         components={{
           header: {
             cell: ResizableTitle
