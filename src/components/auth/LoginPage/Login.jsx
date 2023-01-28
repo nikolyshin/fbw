@@ -22,7 +22,7 @@ const Login = ({ setStep }) => {
         password
       });
       if (res.status === 200) {
-        setCookie('token', res.data?.access);
+        setCookie('token', res.data?.access,{maxAge:60});
       } else {
         setError(res.data?.detail);
       }
