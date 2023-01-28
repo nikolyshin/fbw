@@ -12,6 +12,9 @@ const client = axios.create({
 client.interceptors.response.use(
   (r) => r,
   (e) => {
+    if (r.status == 401){
+      window.location.reload();
+    }
     return Promise.resolve(e.response);
   }
 );
