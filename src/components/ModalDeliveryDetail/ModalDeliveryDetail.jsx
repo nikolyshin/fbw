@@ -102,14 +102,14 @@ const ModalDeliveryDetail = ({
           htmlType="submit"
           onClick={() => {
             const filteredDetail = data.map((item) => {
-              return { barcode: item.barcode, quantity: item.quantity };
+              return { barcode: item.barcode, quantity: item.quantity, article: item.article, name: item.item_name};
             });
             const wb = utils.book_new();
             const ws = utils.json_to_sheet(filteredDetail, {
               origin: 'A2',
               skipHeader: true
             });
-            utils.sheet_add_aoa(ws, [['Баркод', 'Количество']]);
+            utils.sheet_add_aoa(ws, [['Баркод', 'Количество', 'Артикул', 'Товар']]);
             utils.book_append_sheet(wb, ws);
             const name = `${row.wb_key_name}_${
               row.plan_date
