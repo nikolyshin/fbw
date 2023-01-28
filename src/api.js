@@ -13,9 +13,10 @@ client.interceptors.response.use(
   (r) => r,
   (e) => {
     if(e.response.status == 401){
+      localStorage.clear();
+      removeCookie('token');
       window.location.reload();
     }
-    console.log(e.response);
     return Promise.resolve(e.response);
   }
 );
