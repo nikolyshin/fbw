@@ -29,5 +29,6 @@ export const names = {
   name: 'Наименование',
   orders: 'Заказы',
   stock_fbo: 'FBO',
-  stock_fbs: 'FBS'
+  stock_fbs: 'FBS',
+  actions: 'Действия'
 };

@@ -1,11 +1,12 @@
 import {
+  fetchDeleteGoodsIncomes,
   fetchGetGoodsIncomes,
   fetchGoodsIncomes,
   fetchGoodsIncomesFilters,
   fetchSetStatus
 } from '../../api';
 import React, { useEffect, useRef, useState } from 'react';
-import { Table, Select, DatePicker, InputNumber } from 'antd';
+import { Table, Select, DatePicker, InputNumber, Popconfirm } from 'antd';
 import moment from 'moment';
 import FilterRangeDate from '../FilterRangeDate';
 import { dateFormat, dateFormatReverse, names } from '../helpers';
@@ -167,6 +168,22 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     }
   };
 
+  const incomeDelete = async (key: React.Key) => {
+    try {
+      setLoading(true);
+      const res = await fetchDeleteGoodsIncomes(key);
+      if (res.status === 204) {
+        setGoods((prevElement)=>prevElement.filter((item) => item.id !== key))
+      } else {
+        setError(...Object.values(res.data));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     getGoodsListFilters();
   }, [currentWbKey]);
@@ -308,6 +325,15 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             ))}
           </Select>
         )
+      },
+      {
+        title: names.actions,
+        width: 50,
+        dataIndex: 'actions',
+        render: (_, record) =>
+                <Popconfirm title="Удалить поставку?" onConfirm={() => incomeDelete(record.id)}>
+                  <a>Удалить</a>
+                </Popconfirm>
       }
     ]);
   }, [filters, currentFilters]);

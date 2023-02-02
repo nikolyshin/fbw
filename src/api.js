@@ -174,6 +174,13 @@ export const fetchGetGoodsIncomes = (id, data) => {
       return { data: response.data, status: response.status };
     });
 };
+export const fetchDeleteGoodsIncomes = (id) => {
+  return client
+      .delete(`/goods/incomes/${id}/`)
+      .then((response) => {
+        return { data: response.data, status: response.status };
+      });
+};
 
 export const fetchSetStatus = (id, data) => {
   return client.patch(`/goods/incomes/${id}/`, data).then((response) => {
