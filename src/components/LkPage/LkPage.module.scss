@@ -28,16 +28,33 @@
 }
 
 .contentWrapper {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
 .managerWrapper {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   padding: 20px;
   border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 5px;
+}
+
+.buttonDelete {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid #d7271c;
+  cursor: pointer;
+}
+
+.buttonDeleteWrapper {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
 }
