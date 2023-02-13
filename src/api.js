@@ -12,7 +12,7 @@ const client = axios.create({
 client.interceptors.response.use(
   (r) => r,
   (e) => {
-    if(e.response.status == 401){
+    if (e.response.status == 401) {
       localStorage.clear();
       Cookies.remove('token');
       window.location.reload();
@@ -105,6 +105,16 @@ export const fetchUsers = (data) => {
     });
 };
 
+export const fetchUsersList = (data) => {
+  return client
+    .get(`/users/list`, {
+      params: data
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
 export const fetchWarehousesOrders = (data) => {
   return client
     .get(`/goods/warehouses/orders/`, {
@@ -175,11 +185,9 @@ export const fetchGetGoodsIncomes = (id, data) => {
     });
 };
 export const fetchDeleteGoodsIncomes = (id) => {
-  return client
-      .delete(`/goods/incomes/${id}/`)
-      .then((response) => {
-        return { data: response.data, status: response.status };
-      });
+  return client.delete(`/goods/incomes/${id}/`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchSetStatus = (id, data) => {
@@ -213,6 +221,16 @@ export const fetchRegistration = (data) => {
 export const fetchGetCompaniesLimits = (data) => {
   return client
     .get(`/companies/limits`, {
+      params: data
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchGetCompaniesWbKeys = (data) => {
+  return client
+    .get(`/companies/wbkeys`, {
       params: data
     })
     .then((response) => {

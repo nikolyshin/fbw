@@ -118,7 +118,7 @@ const App = () => {
                 />
               }
             />
-            <Route path="/lk" element={<LkPage />} />
+            <Route path="/lk" element={<LkPage user={user} />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         )}

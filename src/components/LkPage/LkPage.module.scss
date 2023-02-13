@@ -3,3 +3,41 @@
   color: #1a1a1a;
   margin: 0;
 }
+
+.subtitle {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  max-width: 850px;
+}
+
+.button {
+  margin-top: 40px;
+}
+
+.cabinetsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.managerWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
