@@ -43,6 +43,7 @@ const PageHeader = ({
   const [companies, setCompanies] = useState(null);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState([]);
+  const [openDate, setOpenDate] = useState(false);
 
   useEffect(() => {
     getStatus({ type: import_statuses[router.pathname || '/'] });
@@ -107,6 +108,7 @@ const PageHeader = ({
 
   const handlerSetDate = async (date) => {
     setDate([moment().subtract(date, 'days'), moment().subtract(1, 'days')]);
+    setOpenDate(false);
   };
 
   return (
@@ -126,11 +128,13 @@ const PageHeader = ({
               date ? moment(date[0], dateFormatReverse) : null,
               date ? moment(date[1], dateFormatReverse) : null
             ]}
+            open={openDate}
             allowClear={false}
             disabledDate={(current) =>
               current && current > moment().subtract(1, 'days')
             }
             width={260}
+            onOpenChange={setOpenDate}
             separator="-"
             style={{ fontSize: '14px', width: 240 }}
             format={dateFormatReverse}
