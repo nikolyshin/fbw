@@ -35,6 +35,12 @@ const AppHeader = ({ user }) => {
       key: 'delivery',
       img: <DeliveryIcon />,
       link: '/delivery'
+    },
+    {
+      text: 'Личный кабинет',
+      key: 'lk',
+      img: <DeliveryIcon />,
+      link: '/lk'
     }
   ];
 

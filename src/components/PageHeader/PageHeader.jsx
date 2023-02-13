@@ -123,6 +123,9 @@ const PageHeader = ({
               date ? moment(date[1], dateFormatReverse) : null
             ]}
             allowClear={false}
+            disabledDate={(current) =>
+              current && current > moment().subtract(1, 'days')
+            }
             width={260}
             separator="-"
             style={{ fontSize: '14px', width: 240 }}

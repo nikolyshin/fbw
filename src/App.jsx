@@ -18,6 +18,7 @@ import DashBoard from './components/DashBoardPage/DashBoard';
 
 import './App.scss';
 import 'moment/locale/ru';
+import LkPage from './components/LkPage/LkPage';
 moment.locale('ru');
 
 const App = () => {
@@ -25,10 +26,12 @@ const App = () => {
   const [error, setError] = useState('');
   const [currentWbKey, setCurrentWbKey] = useState([]);
   const [changeIncome, setChangeIncome] = useState(false);
-  const [date, setDate] = useState([moment(), moment()]);
+  const [date, setDate] = useState([
+    moment().subtract(1, 'days'),
+    moment().subtract(1, 'days')
+  ]);
   const [user, setUser] = useState(null);
   const [cookie] = useCookies(['token']);
-  const [isModalVisible, setIsModalVisible] = useState(false);
 
   const getUsers = async () => {
     try {
@@ -115,6 +118,7 @@ const App = () => {
                 />
               }
             />
+            <Route path="/lk" element={<LkPage />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         )}

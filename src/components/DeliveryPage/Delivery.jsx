@@ -168,12 +168,14 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     }
   };
 
-  const incomeDelete = async (key: React.Key) => {
+  const incomeDelete = async (key) => {
     try {
       setLoading(true);
       const res = await fetchDeleteGoodsIncomes(key);
       if (res.status === 204) {
-        setGoods((prevElement)=>prevElement.filter((item) => item.id !== key))
+        setGoods((prevElement) =>
+          prevElement.filter((item) => item.id !== key)
+        );
       } else {
         setError(...Object.values(res.data));
       }
@@ -330,10 +332,14 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         title: names.actions,
         width: 50,
         dataIndex: 'actions',
-        render: (_, record) =>
-                <Popconfirm title="Удалить поставку?" onConfirm={() => incomeDelete(record.id)}>
-                  <a>Удалить</a>
-                </Popconfirm>
+        render: (_, record) => (
+          <Popconfirm
+            title="Удалить поставку?"
+            onConfirm={() => incomeDelete(record.id)}
+          >
+            <a>Удалить</a>
+          </Popconfirm>
+        )
       }
     ]);
   }, [filters, currentFilters]);
@@ -354,6 +360,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       />
 
       <Table
+        sortDirections={['descend', 'ascend']}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />

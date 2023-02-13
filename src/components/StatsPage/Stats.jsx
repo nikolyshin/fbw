@@ -10,8 +10,6 @@ import {
 import React, { useEffect, useRef, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import moment from 'moment';
-import { resize } from '../resize';
-import ResizableTitle from '../ResizableTitle';
 import style from './Stats.module.scss';
 import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
@@ -32,7 +30,9 @@ const Stats = ({
   setChangeIncome
 }) => {
   const [showModal, setShowModal] = useState(false);
-  const [planIncomes, setPlanIncomes] = useState(1);
+  const [planIncomes, setPlanIncomes] = useState(
+    JSON.parse(localStorage.getItem('planIncomes')) || 1
+  );
   const [surcharge, setSurcharge] = useState(null);
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
@@ -94,6 +94,7 @@ const Stats = ({
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
+    console.log(sorter);
     let ordering;
     if (!!sorter) {
       ordering = sorter.order
@@ -567,9 +568,17 @@ const Stats = ({
               min={0}
               value={planIncomes}
               onBlur={(e) => {
+                localStorage.setItem(
+                  'planIncomes',
+                  JSON.stringify(e.target.value)
+                );
                 setPlanIncomes(e.target.value);
               }}
               onPressEnter={(e) => {
+                localStorage.setItem(
+                  'planIncomes',
+                  JSON.stringify(e.target.value)
+                );
                 setPlanIncomes(e.target.value);
               }}
             />
@@ -583,22 +592,13 @@ const Stats = ({
           spinning: loading || loadingFilters || loadingWh,
           indicator: <CustomLoading />
         }}
+        sortDirections={['descend', 'ascend']}
         size="small"
-        // bordered
-        // components={{
-        //   header: {
-        //     cell: ResizableTitle
-        //   }
-        // }}
         scroll={{ x: 0 }}
         sticky={{ offsetHeader: 0 }}
         pagination={pagination}
         onChange={setCurrentData}
         columns={[...columnsSelectOrders, ...columnsSelectWh]}
-        // columns={resize({
-        //   columns: columnsSelectOrders,
-        //   setColumns: setColumnsSelectOrders
-        // })}
         dataSource={dataSource}
       />
       <ModalSuccess

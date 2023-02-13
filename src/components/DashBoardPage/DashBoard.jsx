@@ -233,6 +233,7 @@ const DashBoard = ({
       />
 
       <Table
+        sortDirections={['descend', 'ascend']}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
