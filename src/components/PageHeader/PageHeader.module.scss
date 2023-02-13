@@ -20,6 +20,12 @@
   opacity: 0.6;
 }
 
+.footerWrapper {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
 .boxLimits {
   display: flex;
   align-items: center;

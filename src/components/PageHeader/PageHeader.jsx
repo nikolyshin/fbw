@@ -105,6 +105,10 @@ const PageHeader = ({
     getCompanies();
   }, []);
 
+  const handlerSetDate = async (date) => {
+    setDate([moment().subtract(date, 'days'), moment().subtract(1, 'days')]);
+  };
+
   return (
     <div className={style.container}>
       <div className={style.left}>
@@ -118,7 +122,7 @@ const PageHeader = ({
           <span className={style.elementTitle}>Период анализа</span>
 
           <RangePicker
-            defaultValue={[
+            value={[
               date ? moment(date[0], dateFormatReverse) : null,
               date ? moment(date[1], dateFormatReverse) : null
             ]}
@@ -132,6 +136,44 @@ const PageHeader = ({
             format={dateFormatReverse}
             onChange={setDate}
             placeholder={['Дата старта', 'Дата конца']}
+            renderExtraFooter={() => {
+              return (
+                <div className={style.footerWrapper}>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(7);
+                    }}
+                  >
+                    7 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(14);
+                    }}
+                  >
+                    14 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(30);
+                    }}
+                  >
+                    30 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(45);
+                    }}
+                  >
+                    45 дней
+                  </Button>
+                </div>
+              );
+            }}
           />
         </div>
         {companies && (
