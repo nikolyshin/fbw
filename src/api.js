@@ -196,13 +196,6 @@ export const fetchWarehousesCreateIncomes = (data) => {
     });
 };
 
-export const fetchWarehousesCreateIncomesBackup = (data) => {
-  return client
-    .post(`/goods/warehouses/create_incomes_backup/`, data)
-    .then((response) => {
-      return { data: response.data, status: response.status };
-    });
-};
 
 export const fetchRegistration = (data) => {
   return client.post(`/users/registration`, data).then((response) => {

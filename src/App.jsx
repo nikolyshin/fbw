@@ -5,7 +5,6 @@ import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-// import ModalLogout from './components/ModalLogout/ModalLogout';
 import moment from 'moment';
 import Auth from './components/auth/Auth';
 
@@ -25,7 +24,6 @@ const App = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [currentWbKey, setCurrentWbKey] = useState([]);
-  const [changeIncome, setChangeIncome] = useState(false);
   const [date, setDate] = useState([
     moment().subtract(1, 'days'),
     moment().subtract(1, 'days')
@@ -57,8 +55,6 @@ const App = () => {
 
   return (
     <section className="layout">
-      {/* <ModalLogout show={isModalVisible} setShow={setIsModalVisible} /> */}
-
       <header className="header">
         {cookie.token && <AppHeader user={user} />}
       </header>
@@ -87,8 +83,6 @@ const App = () => {
                   date={date}
                   setCurrentWbKey={setCurrentWbKey}
                   wbKeys={user?.wb_keys}
-                  changeIncome={changeIncome}
-                  setChangeIncome={setChangeIncome}
                   currentWbKey={currentWbKey}
                   setDate={setDate}
                 />
