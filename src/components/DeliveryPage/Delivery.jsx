@@ -84,6 +84,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             item.id === res.data?.id ? res.data : item
           );
         });
+        getDetail(id || currentRow.current.id);
       } else {
         setError(...Object.values(res.data));
       }

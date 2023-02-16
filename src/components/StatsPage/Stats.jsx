@@ -4,10 +4,9 @@ import {
   fetchPatchCompaniesSurcharge,
   fetchWarehouses,
   fetchWarehousesCreateIncomes,
-  fetchWarehousesCreateIncomesBackup,
   fetchWarehousesOrders
 } from '../../api';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import moment from 'moment';
 import style from './Stats.module.scss';
@@ -20,15 +19,7 @@ import CustomLoading from '../CustomLoading/CustomLoading';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Stats = ({
-  currentWbKey,
-  setCurrentWbKey,
-  wbKeys,
-  date,
-  setDate,
-  changeIncome,
-  setChangeIncome
-}) => {
+const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
     JSON.parse(localStorage.getItem('planIncomes')) || 1
@@ -52,28 +43,17 @@ const Stats = ({
   const [error, setError] = useState('');
   const [columnsOrders, setColumnsOrders] = useState([]);
   const [columnsWh, setColumnsWh] = useState([]);
-  const [inputsValues, setInputsValues] = useState([]);
+  const [inputsValues, setInputsValues] = useState(
+    JSON.parse(localStorage.getItem('incomes')) || []
+  );
   const [dataSource, setDataSource] = useState([]);
   const [warehouses, setWarehouses] = useState([]);
   const [columnsSelectOrders, setColumnsSelectOrders] = useState([]);
   const [columnsSelectWh, setColumnsSelectWh] = useState([]);
   const [goods, setGoods] = useState([]);
   const [filters, setFilters] = useState(null);
-  const inputRef = useRef([]);
 
   const handlerCreateIncomes = async ({ value, record, item }) => {
-    try {
-      await fetchWarehousesCreateIncomesBackup({
-        data: {
-          item_id: record.id,
-          quantity: value,
-          warehouse_id: item.id
-        }
-      });
-    } catch (error) {
-      console.log(error);
-    }
-
     let items = JSON.parse(localStorage.getItem('incomes')) || [];
 
     let index = items.findIndex(
@@ -81,7 +61,7 @@ const Stats = ({
         element.item_id === record.id && element.warehouse_id === item.id
     );
     if (index !== -1) {
-      items[index].quantity = value;
+      value ? (items[index].quantity = value) : items.splice(index, 1);
     } else {
       items.push({
         item_id: record.id,
@@ -91,10 +71,10 @@ const Stats = ({
     }
 
     localStorage.setItem('incomes', JSON.stringify(items));
+    setInputsValues(items);
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
-    console.log(sorter);
     let ordering;
     if (!!sorter) {
       ordering = sorter.order
@@ -245,14 +225,6 @@ const Stats = ({
   useEffect(() => {
     getFilters();
   }, [currentWbKey, date]);
-
-  useEffect(() => {
-    if (changeIncome) {
-      let items = JSON.parse(localStorage.getItem('incomes')) || [];
-      setInputsValues(items);
-      setChangeIncome(false);
-    }
-  }, [changeIncome]);
 
   useEffect(() => {
     getWarehouses();
@@ -458,9 +430,8 @@ const Stats = ({
                       (inputValue) =>
                         inputValue.item_id === record.id &&
                         inputValue.warehouse_id === item.id
-                    )[0]?.quantity
+                    )[0]?.quantity || ''
                   }
-                  ref={(element) => inputRef.current.push(element)}
                   onChange={(value) => {
                     handlerCreateIncomes({ value, record, item });
                   }}
@@ -499,7 +470,7 @@ const Stats = ({
       if (res.status === 201) {
         localStorage.removeItem('incomes');
         setShowModal(true);
-        setChangeIncome(true);
+        setInputsValues([]);
       } else {
         setError(true);
       }
