@@ -1,21 +1,31 @@
-import { Button, Divider, Form, Input, Select, Spin } from 'antd';
+import { Button, Form, Input, Select, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useState } from 'react';
-import { fetchGetCompaniesWbKeys, fetchUsersList } from '../../api';
+import {
+  fetchGetCompaniesWbKeys,
+  fetchUsersList,
+  fetchUsersPatch
+} from '../../api';
 import CustomLoading from '../CustomLoading';
-import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { CloseCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import style from './LkPage.module.scss';
+import ModalSuccess from '../ModalSuccess/ModalSuccess';
 
-const LkPage = ({ user }) => {
+const { Option } = Select;
+
+const LkPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
   const [usersList, setUsersList] = useState([]);
+  const [openModal, setOpenModal] = useState(false);
 
-  const getCabinets = async () => {
+  const getCabinets = async (company_id) => {
     try {
       setLoading(true);
-      const res = await fetchGetCompaniesWbKeys();
+      const res = await fetchGetCompaniesWbKeys({
+        company_id
+      });
       if (res.status === 200) {
         setCompaniesWbKeys(res.data);
       } else {
@@ -28,10 +38,10 @@ const LkPage = ({ user }) => {
     }
   };
 
-  const getUsersList = async () => {
+  const getUsersList = async (company_id) => {
     try {
       setLoading(true);
-      const res = await fetchUsersList();
+      const res = await fetchUsersList({ company_id });
       if (res.status === 200) {
         setUsersList(res.data);
       } else {
@@ -45,27 +55,84 @@ const LkPage = ({ user }) => {
   };
 
   useEffect(() => {
-    getCabinets();
-    getUsersList();
-  }, []);
+    if (user?.company?.id) {
+      getCabinets(user.company?.id);
+      getUsersList(user.company?.id);
+    }
+  }, [user]);
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
   };
 
-  const onFinish = async (data) => {
-    console.log(data, '1111111');
+  const onFinishUser = async ({
+    email,
+    username,
+    first_name,
+    last_name,
+    middle_name,
+    password
+  }) => {
     try {
       setLoading(true);
-      // const res = await fetchToken({
-      //   email,
-      //   password
+      const res = await fetchUsersPatch({
+        id: user.id,
+        data: {
+          // email,
+          username,
+          first_name,
+          last_name,
+          middle_name,
+          password
+        }
+      });
+      if (res.status === 200) {
+        setUser(res.data);
+        setOpenModal(true);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onFinishWbKeys = async (data) => {
+    console.log(data);
+    try {
+      setLoading(true);
+      const res = null;
+      // = await fetchUsersPatch({
+      //   id: user.company?.id
       // });
-      // if (res.status === 200) {
-      //   setCookie('token', res.data?.access, { maxAge: 86400 });
-      // } else {
-      //   setError(res.data?.detail);
-      // }
+      if (res.status === 200) {
+        setUser(res.data);
+        setOpenModal(true);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onFinishUsersList = async ({ data }) => {
+    console.log(data);
+    try {
+      setLoading(true);
+      const res = await fetchUsersPatch({
+        id: user.company?.id
+      });
+      if (res.status === 200) {
+        setUser(res.data);
+        setOpenModal(true);
+      } else {
+        setError(res.data?.detail);
+      }
     } catch (error) {
       console.log(error);
     } finally {
@@ -79,107 +146,113 @@ const LkPage = ({ user }) => {
 
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
-          <Form
-            className={style.form}
-            name="lk"
-            initialValues={user}
-            onFinish={onFinish}
-            onFinishFailed={onFinishFailed}
-            autoComplete="off"
-          >
-            <div className={style.contentWrapper}>
-              <div>
-                <span className={style.label}>Роль</span>
-                <Form.Item name="role">
-                  <Input disabled className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Компания</span>
-                <Form.Item name="cabinet">
-                  <Input disabled className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Фамилия</span>
-                <Form.Item
-                  name="last_name"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите фамилию!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Имя</span>
-                <Form.Item
-                  name="first_name"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите имя!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Отчество</span>
-                <Form.Item name="middle_name">
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Email</span>
-                <Form.Item
-                  name="email"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите Email!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>username</span>
-                <Form.Item name="username">
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Пароль</span>
-                <Form.Item
-                  name="password"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите пароль!'
-                    }
-                  ]}
-                >
-                  <Input.Password className="inputLogin" />
-                </Form.Item>
-              </div>
-            </div>
-
-            <Form.Item>
-              <Button className={style.button} type="primary" htmlType="submit">
-                Сохранить изменения
-              </Button>
-            </Form.Item>
-          </Form>
-
-          {companiesWbKeys?.length && (
+          {!!user && (
             <Form
-              onFinish={onFinish}
+              className={style.form}
+              name="lk"
+              initialValues={user}
+              onFinish={onFinishUser}
+              onFinishFailed={onFinishFailed}
+              autoComplete="off"
+            >
+              <div className={style.contentWrapper}>
+                <div>
+                  <span className={style.label}>Роль</span>
+                  <Form.Item name="role">
+                    <Input disabled className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Компания</span>
+                  <Form.Item name="company.name">
+                    <Input disabled className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Фамилия</span>
+                  <Form.Item
+                    name="last_name"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите фамилию!'
+                      }
+                    ]}
+                  >
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Имя</span>
+                  <Form.Item
+                    name="first_name"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите имя!'
+                      }
+                    ]}
+                  >
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Отчество</span>
+                  <Form.Item name="middle_name">
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Email</span>
+                  <Form.Item
+                    name="email"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите Email!'
+                      }
+                    ]}
+                  >
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>username</span>
+                  <Form.Item name="username">
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+                <div>
+                  <span className={style.label}>Пароль</span>
+                  <Form.Item
+                    name="password"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите пароль!'
+                      }
+                    ]}
+                  >
+                    <Input.Password className="inputLogin" />
+                  </Form.Item>
+                </div>
+              </div>
+
+              <Form.Item>
+                <Button
+                  className={style.button}
+                  type="primary"
+                  htmlType="submit"
+                >
+                  Сохранить изменения
+                </Button>
+              </Form.Item>
+            </Form>
+          )}
+
+          {!!companiesWbKeys?.length && (
+            <Form
+              onFinish={onFinishWbKeys}
               className={style.form}
               name="users"
               autoComplete="off"
@@ -189,13 +262,13 @@ const LkPage = ({ user }) => {
               <Form.List name="fields" initialValue={companiesWbKeys}>
                 {(fields, { add, remove }) => (
                   <div className={style.cabinetsWrapper}>
-                    {fields.map((field, index) => (
-                      <div className={style.contentWrapper} key={field.key}>
+                    {fields.map(({ key, name, ...restField }) => (
+                      <div className={style.contentWrapper} key={key}>
                         <div>
                           <span className={style.label}>Имя</span>
                           <Form.Item
-                            {...field}
-                            name={[field.name, 'name']}
+                            {...restField}
+                            name={[name, 'name']}
                             rules={[
                               {
                                 required: true,
@@ -209,8 +282,8 @@ const LkPage = ({ user }) => {
                         <div>
                           <span className={style.label}>API_KEY</span>
                           <Form.Item
-                            {...field}
-                            name={[field.name, 'api_key']}
+                            {...restField}
+                            name={[name, 'api_key']}
                             rules={[
                               {
                                 required: true,
@@ -225,8 +298,8 @@ const LkPage = ({ user }) => {
                         <div>
                           <span className={style.label}>STAT_KEY</span>
                           <Form.Item
-                            {...field}
-                            name={[field.name, 'stat_key']}
+                            {...restField}
+                            name={[name, 'stat_key']}
                             rules={[
                               {
                                 required: true,
@@ -237,16 +310,14 @@ const LkPage = ({ user }) => {
                             <Input className="inputLogin" />
                           </Form.Item>
                         </div>
-                        <div className={style.buttonDeleteWrapper}>
-                          <Form.Item>
-                            <button
-                              className={style.buttonDelete}
-                              onClick={() => remove()}
-                            >
-                              -
-                            </button>
-                          </Form.Item>
-                        </div>
+                        <CloseCircleOutlined
+                          style={{
+                            color: '#D7271C',
+                            fontSize: 23
+                          }}
+                          onClick={() => remove(name)}
+                          className={style.buttonDelete}
+                        />
                       </div>
                     ))}
 
@@ -271,9 +342,9 @@ const LkPage = ({ user }) => {
             </Form>
           )}
 
-          {usersList?.length && (
+          {!!usersList?.length && (
             <Form
-              onFinish={onFinish}
+              onFinish={onFinishUsersList}
               className={style.form}
               name="users"
               onFinishFailed={onFinishFailed}
@@ -283,22 +354,19 @@ const LkPage = ({ user }) => {
                 <Form.List name="fields" initialValue={usersList}>
                   {(fields, { add, remove }) => (
                     <>
-                      {fields.map((field, index) => (
-                        <div className={style.managerWrapper} key={field.key}>
+                      {fields.map(({ key, name, ...restField }) => (
+                        <div className={style.managerWrapper} key={key}>
                           <div>
                             <span className={style.label}>Логин</span>
-                            <Form.Item
-                              {...field}
-                              name={[field.name, 'username']}
-                            >
+                            <Form.Item {...restField} name={[name, 'username']}>
                               <Input className="inputLogin" />
                             </Form.Item>
                           </div>
                           <div>
                             <span className={style.label}>Email</span>
                             <Form.Item
-                              {...field}
-                              name={[field.name, 'email']}
+                              {...restField}
+                              name={[name, 'email']}
                               rules={[
                                 {
                                   required: true,
@@ -312,8 +380,8 @@ const LkPage = ({ user }) => {
                           <div>
                             <span className={style.label}>Фамилия</span>
                             <Form.Item
-                              {...field}
-                              name={[field.name, 'last_name']}
+                              {...restField}
+                              name={[name, 'last_name']}
                               rules={[
                                 {
                                   required: true,
@@ -327,8 +395,8 @@ const LkPage = ({ user }) => {
                           <div>
                             <span className={style.label}>Имя</span>
                             <Form.Item
-                              {...field}
-                              name={[field.name, 'first_name']}
+                              {...restField}
+                              name={[name, 'first_name']}
                               rules={[
                                 {
                                   required: true,
@@ -342,8 +410,8 @@ const LkPage = ({ user }) => {
                           <div>
                             <span className={style.label}>Отчество</span>
                             <Form.Item
-                              {...field}
-                              name={[field.name, 'middle_name']}
+                              {...restField}
+                              name={[name, 'middle_name']}
                             >
                               <Input className="inputLogin" />
                             </Form.Item>
@@ -352,23 +420,42 @@ const LkPage = ({ user }) => {
                             <span className={style.label}>
                               Доступные кабинеты
                             </span>
-                            <Form.Item
-                              {...field}
-                              name={[field.name, 'cabinet']}
-                            >
-                              <Input disabled className="inputLogin" />
-                            </Form.Item>
-                          </div>
-                          <div className={style.buttonDeleteWrapper}>
-                            <Form.Item>
-                              <button
-                                className={style.buttonDelete}
-                                onClick={() => remove()}
+                            <Form.Item {...restField} name={[name, 'wb_keys']}>
+                              {console.log([name, 'wb_keys'])}
+                              <Select
+                                mode="multiple"
+                                maxTagCount={0}
+                                maxTagPlaceholder={(data) => {
+                                  return `Выбрано: ${data.length}`;
+                                }}
+                                showArrow
+                                showSearch={false}
+                                bordered={false}
+                                className="customSelect"
+                                defaultValue={{ ...restField }}
+                                placeholder="Выберите из списка"
+                                style={{
+                                  width: 200
+                                }}
+                                // onChange={setCurrentWbKey}
                               >
-                                -
-                              </button>
+                                {companiesWbKeys.map((item) => (
+                                  <Option key={item.id} value={item.id}>
+                                    {item.name}
+                                  </Option>
+                                ))}
+                              </Select>
                             </Form.Item>
                           </div>
+
+                          <CloseCircleOutlined
+                            style={{
+                              color: '#D7271C',
+                              fontSize: 23
+                            }}
+                            onClick={() => remove(name)}
+                            className={style.buttonDeleteUsersList}
+                          />
                         </div>
                       ))}
 
@@ -395,6 +482,11 @@ const LkPage = ({ user }) => {
           )}
         </div>
       </Spin>
+      <ModalSuccess
+        show={openModal}
+        setShow={setOpenModal}
+        title="Данные успешно изменены"
+      />
     </>
   );
 };

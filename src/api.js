@@ -33,6 +33,31 @@ client.interceptors.request.use(
   }
 );
 
+// users //
+export const fetchUsers = (data) => {
+  return client
+    .get(`/users/me`, {
+      params: data
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchUsersPatch = ({ id, data }) => {
+  return client.patch(`/users/${id}`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+export const fetchRegistration = (data) => {
+  return client.post(`/users/registration`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+//
+
 export const fetchToken = (data) => {
   return client.post(`/token/`, data).then((response) => {
     return { data: response.data, status: response.status };
@@ -95,24 +120,10 @@ export const fetchGoodsBackup = (id) => {
     });
 };
 
-export const fetchUsers = (data) => {
-  return client
-    .get(`/users/me`, {
-      params: data
-    })
-    .then((response) => {
-      return { data: response.data, status: response.status };
-    });
-};
-
-export const fetchUsersList = (data) => {
-  return client
-    .get(`/users/list`, {
-      params: data
-    })
-    .then((response) => {
-      return { data: response.data, status: response.status };
-    });
+export const fetchUsersList = ({ company_id }) => {
+  return client.get(`/companies/${company_id}/users`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchWarehousesOrders = (data) => {
@@ -204,13 +215,6 @@ export const fetchWarehousesCreateIncomes = (data) => {
     });
 };
 
-
-export const fetchRegistration = (data) => {
-  return client.post(`/users/registration`, data).then((response) => {
-    return { data: response.data, status: response.status };
-  });
-};
-
 export const fetchGetCompaniesLimits = (data) => {
   return client
     .get(`/companies/limits`, {
@@ -221,14 +225,10 @@ export const fetchGetCompaniesLimits = (data) => {
     });
 };
 
-export const fetchGetCompaniesWbKeys = (data) => {
-  return client
-    .get(`/companies/wbkeys`, {
-      params: data
-    })
-    .then((response) => {
-      return { data: response.data, status: response.status };
-    });
+export const fetchGetCompaniesWbKeys = ({ company_id }) => {
+  return client.get(`/companies/${company_id}/wbkeys`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
 };
 
 export const fetchSetCompaniesLimits = (data) => {

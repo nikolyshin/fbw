@@ -48,12 +48,7 @@ const AppHeader = ({ user }) => {
     <>
       <ModalLogout show={isModalVisible} setShow={setIsModalVisible} />
       <div className={style.wrapper}>
-        <div className={style.user}>
-          <p>{user?.username}</p>
-          {user?.companies.map((company, index) => (
-            <p key={index}>{company.name}</p>
-          ))}
-        </div>
+        <div className={style.user}>{user?.username}</div>
         <div className={style.buttonsWrapper}>
           {menuItems.map((item) => (
             <ButtonHeader

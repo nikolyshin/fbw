@@ -112,7 +112,10 @@ const App = () => {
                 />
               }
             />
-            <Route path="/lk" element={<LkPage user={user} />} />
+            <Route
+              path="/lk"
+              element={<LkPage user={user} setUser={setUser} />}
+            />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         )}

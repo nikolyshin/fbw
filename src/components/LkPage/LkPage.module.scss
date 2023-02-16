@@ -37,6 +37,7 @@
 .managerWrapper {
   position: relative;
   display: grid;
+  box-sizing: border-box;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   padding: 20px;
@@ -44,12 +45,20 @@
   border-radius: 5px;
 }
 
-.buttonDelete {
+.buttonDelete,
+.buttonDeleteUsersList {
+  position: absolute;
   width: 23px;
   height: 23px;
   border-radius: 50%;
-  border: 2px solid #d7271c;
+  right: -30px;
+  top: 50%;
   cursor: pointer;
+}
+
+.buttonDeleteUsersList {
+  right: 8px;
+  top: 8px;
 }
 
 .buttonDeleteWrapper {
