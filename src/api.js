@@ -50,10 +50,40 @@ export const fetchUsersPatch = ({ id, data }) => {
   });
 };
 
+export const fetchUsersList = ({ company_id }) => {
+  return client.get(`/companies/${company_id}/users`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
 export const fetchRegistration = (data) => {
   return client.post(`/users/registration`, data).then((response) => {
     return { data: response.data, status: response.status };
   });
+};
+
+export const fetchDeleteCompaniesUsers = ({ company_id, id }) => {
+  return client
+    .delete(`/companies/${company_id}/users/${id}`)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchChangeCompaniesUsers = ({ company_id, id, data }) => {
+  return client
+    .patch(`/companies/${company_id}/users/${id}`, data)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchCreateCompaniesUsers = ({ company_id, data }) => {
+  return client
+    .post(`/companies/${company_id}/users/`, data)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 //
@@ -118,12 +148,6 @@ export const fetchGoodsBackup = (id) => {
     .then((response) => {
       return { data: response.data, status: response.status };
     });
-};
-
-export const fetchUsersList = ({ company_id }) => {
-  return client.get(`/companies/${company_id}/users`).then((response) => {
-    return { data: response.data, status: response.status };
-  });
 };
 
 export const fetchWarehousesOrders = (data) => {
@@ -239,17 +263,17 @@ export const fetchCreateCompaniesWbKeys = ({ company_id, data }) => {
     });
 };
 
-export const fetchDeleteCompaniesWbKeys = ({ company_id, wbkey_id }) => {
+export const fetchChangeCompaniesWbKeys = ({ company_id, wbkey_id, data }) => {
   return client
-    .delete(`/companies/${company_id}/wbkeys/${wbkey_id}`)
+    .patch(`/companies/${company_id}/wbkeys/${wbkey_id}`, data)
     .then((response) => {
       return { data: response.data, status: response.status };
     });
 };
 
-export const fetchDeleteCompaniesUsers = ({ company_id, id }) => {
+export const fetchDeleteCompaniesWbKeys = ({ company_id, wbkey_id }) => {
   return client
-    .delete(`/companies/${company_id}/users/${id}`)
+    .delete(`/companies/${company_id}/wbkeys/${wbkey_id}`)
     .then((response) => {
       return { data: response.data, status: response.status };
     });
