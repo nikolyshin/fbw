@@ -231,10 +231,12 @@ export const fetchGetCompaniesWbKeys = ({ company_id }) => {
   });
 };
 
-export const fetchCreateCompaniesWbKeys = ({ company_id }) => {
-  return client.post(`/companies/${company_id}/wbkeys}`).then((response) => {
-    return { data: response.data, status: response.status };
-  });
+export const fetchCreateCompaniesWbKeys = ({ company_id, data }) => {
+  return client
+    .post(`/companies/${company_id}/wbkeys`, data)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchDeleteCompaniesWbKeys = ({ company_id, wbkey_id }) => {

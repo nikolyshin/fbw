@@ -2,6 +2,7 @@ import { Button, Form, Input, Modal, Select, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import {
+  fetchCreateCompaniesWbKeys,
   fetchDeleteCompaniesUsers,
   fetchDeleteCompaniesWbKeys,
   fetchGetCompaniesWbKeys,
@@ -9,15 +10,17 @@ import {
   fetchUsersPatch
 } from '../../api';
 import CustomLoading from '../CustomLoading';
-import { CloseCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { CloseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import style from './LkPage.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import { useForm } from 'antd/lib/form/Form';
 
 const { Option } = Select;
 
 const LkPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [form] = useForm();
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
   const [usersList, setUsersList] = useState([]);
   const [openModal, setOpenModal] = useState(false);
@@ -144,15 +147,17 @@ const LkPage = ({ user, setUser }) => {
     // }
   };
 
-  const deleteWbKeys = async ({ data }) => {
-    console.log(data);
+  const deleteWbKeys = async ({ wbkey_id }) => {
     try {
       setLoading(true);
       const res = await fetchDeleteCompaniesWbKeys({
         company_id: user.company?.id,
-        wbkey_id: data
+        wbkey_id
       });
-      if (res.status === 200) {
+      if (res.status === 204) {
+        setCompaniesWbKeys((prev) =>
+          prev.filter((item) => item.id !== wbkey_id)
+        );
         setOpenModalDeleteWbKeys(false);
       } else {
         setError(res.data?.detail);
@@ -174,6 +179,26 @@ const LkPage = ({ user, setUser }) => {
       });
       if (res.status === 200) {
         setOpenModalDeleteUser(false);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const createWbKeys = async ({ data }) => {
+    try {
+      setLoading(true);
+
+      const res = await fetchCreateCompaniesWbKeys({
+        company_id: user.company?.id,
+        data
+      });
+      if (res.status === 201) {
+        setOpenModal(true);
       } else {
         setError(res.data?.detail);
       }
@@ -298,6 +323,7 @@ const LkPage = ({ user, setUser }) => {
             <Form
               onFinish={onFinishWbKeys}
               className={style.form}
+              form={form}
               name="users"
               autoComplete="off"
               onFinishFailed={onFinishFailed}
@@ -359,8 +385,31 @@ const LkPage = ({ user, setUser }) => {
                             color: '#D7271C',
                             fontSize: 23
                           }}
-                          onClick={() => setOpenModalDeleteWbKeys(true)}
+                          onClick={() => {
+                            deleteWbKeys({
+                              wbkey_id:
+                                form.getFieldsValue(name).fields[name].id
+                            });
+                          }}
                           className={style.buttonDelete}
+                        />
+                        <CheckCircleOutlined
+                          style={{
+                            color: '#D7271C',
+                            fontSize: 23
+                          }}
+                          onClick={() => {
+                            form
+                              .validateFields()
+                              .then((values) => {
+                                createWbKeys({
+                                  data: values.fields[name]
+                                });
+                              })
+                              .catch((info) => {
+                                console.log('Validate Failed:', info);
+                              });
+                          }}
                         />
                       </div>
                     ))}
@@ -373,16 +422,6 @@ const LkPage = ({ user, setUser }) => {
                   </div>
                 )}
               </Form.List>
-
-              <Form.Item>
-                <Button
-                  className={style.button}
-                  type="primary"
-                  htmlType="submit"
-                >
-                  Сохранить кабинеты
-                </Button>
-              </Form.Item>
             </Form>
           )}
 
@@ -396,7 +435,7 @@ const LkPage = ({ user, setUser }) => {
               <h2 className={style.subtitle}>Менеджеры</h2>
               <div className={style.cabinetsWrapper}>
                 <Form.List name="fields" initialValue={usersList}>
-                  {(fields, { add, remove }) => (
+                  {(fields, { add }) => (
                     <>
                       {fields.map(({ key, name, ...restField }) => (
                         <div className={style.managerWrapper} key={key}>
@@ -465,7 +504,6 @@ const LkPage = ({ user, setUser }) => {
                               Доступные кабинеты
                             </span>
                             <Form.Item {...restField} name={[name, 'wb_keys']}>
-                              {console.log([name, 'wb_keys'])}
                               <Select
                                 mode="multiple"
                                 maxTagCount={0}
@@ -512,16 +550,6 @@ const LkPage = ({ user, setUser }) => {
                   )}
                 </Form.List>
               </div>
-
-              <Form.Item>
-                <Button
-                  className={style.button}
-                  type="primary"
-                  htmlType="submit"
-                >
-                  Сохранить менеджеров
-                </Button>
-              </Form.Item>
             </Form>
           )}
         </div>
