@@ -19,7 +19,8 @@ const FormManagers = ({
   user,
   setError,
   setLoading,
-  setUsersList
+  setUsersList,
+  companiesWbKeys
 }) => {
   const [form] = useForm();
   const [openModal, setOpenModal] = useState(false);
@@ -100,24 +101,24 @@ const FormManagers = ({
 
   return (
     <>
-      <Form className={style.form} form={form} autoComplete="off">
+      <Form shou className={style.form} form={form} autoComplete="off">
         <h2 className={style.subtitle}>Кабинеты</h2>
         <Form.List name="fields" initialValue={data}>
-          {(fields, { add, remove }) => (
+          {(fields) => (
             <div className={style.cabinetsWrapper}>
-              {fields.map(({ key, name, ...restField }) => (
-                <div className={style.managerWrapper} key={key}>
+              {fields.map((field) => (
+                <div className={style.managerWrapper} key={field.key}>
                   <div>
                     <span className={style.label}>Логин</span>
-                    <Form.Item {...restField} name={[name, 'username']}>
+                    <Form.Item {...field} name={[field.name, 'username']}>
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
                   <div>
                     <span className={style.label}>Email</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'email']}
+                      {...field}
+                      name={[field.name, 'email']}
                       rules={[
                         {
                           required: true,
@@ -131,8 +132,8 @@ const FormManagers = ({
                   <div>
                     <span className={style.label}>Фамилия</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'last_name']}
+                      {...field}
+                      name={[field.name, 'last_name']}
                       rules={[
                         {
                           required: true,
@@ -146,8 +147,8 @@ const FormManagers = ({
                   <div>
                     <span className={style.label}>Имя</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'first_name']}
+                      {...field}
+                      name={[field.name, 'first_name']}
                       rules={[
                         {
                           required: true,
@@ -160,13 +161,18 @@ const FormManagers = ({
                   </div>
                   <div>
                     <span className={style.label}>Отчество</span>
-                    <Form.Item {...restField} name={[name, 'middle_name']}>
+                    <Form.Item {...field} name={[field.name, 'middle_name']}>
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
                   <div>
                     <span className={style.label}>Доступные кабинеты</span>
-                    <Form.Item {...restField} name={[name, 'wb_keys']}>
+                    <Form.Item
+                      {...field}
+                      shouldUpdate
+                      name={[field.name, 'wb_keys']}
+                      valuePropName="option"
+                    >
                       <Select
                         mode="multiple"
                         maxTagCount={0}
@@ -184,7 +190,7 @@ const FormManagers = ({
                         }}
                         // onChange={setCurrentWbKey}
                       >
-                        {data?.wb_keys?.map((item) => (
+                        {companiesWbKeys?.map((item) => (
                           <Option key={item.id} value={item.id}>
                             {item.name}
                           </Option>
@@ -201,7 +207,7 @@ const FormManagers = ({
                       }}
                       onClick={() => {
                         deleteManager(
-                          form.getFieldsValue(name).fields[name].id
+                          form.getFieldsValue(field.name).fields[field.name].id
                         );
                       }}
                     />
@@ -214,14 +220,13 @@ const FormManagers = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            console.log(values, name);
-                            if ('id' in values.fields[name]) {
+                            if ('id' in values.fields[field.name]) {
                               changeManager({
-                                data: values.fields[name]
+                                data: values.fields[field.name]
                               });
                             } else {
                               createManager({
-                                data: values.fields[name]
+                                data: values.fields[field.name]
                               });
                             }
                           })
@@ -235,9 +240,7 @@ const FormManagers = ({
               ))}
 
               <Form.Item>
-                <Button type="dashed" onClick={() => add()}>
-                  + кабинет
-                </Button>
+                <Button type="dashed">+ кабинет</Button>
               </Form.Item>
             </div>
           )}

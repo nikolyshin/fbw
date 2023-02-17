@@ -82,6 +82,7 @@ const LkPage = ({ user }) => {
               usersList={usersList}
               user={user}
               setError={setError}
+              companiesWbKeys={companiesWbKeys}
               setLoading={setLoading}
               setUsersList={setUsersList}
             />
