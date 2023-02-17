@@ -38,7 +38,6 @@ const PageHeader = ({
 
   const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
   let router = useLocation();
-  const inputRef = useRef(null);
   const [error, setError] = useState(null);
   const [companies, setCompanies] = useState(null);
   const [loading, setLoading] = useState(false);
