@@ -1,7 +1,9 @@
-import { Button, Form, Input, Select, Spin } from 'antd';
+import { Button, Form, Input, Modal, Select, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useState } from 'react';
 import {
+  fetchDeleteCompaniesUsers,
+  fetchDeleteCompaniesWbKeys,
   fetchGetCompaniesWbKeys,
   fetchUsersList,
   fetchUsersPatch
@@ -19,6 +21,8 @@ const LkPage = ({ user, setUser }) => {
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
   const [usersList, setUsersList] = useState([]);
   const [openModal, setOpenModal] = useState(false);
+  const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openModalDeleteUser, setOpenModalDeleteUser] = useState(false);
 
   const getCabinets = async (company_id) => {
     try {
@@ -120,16 +124,56 @@ const LkPage = ({ user, setUser }) => {
     }
   };
 
-  const onFinishUsersList = async ({ data }) => {
+  const onFinishUsersList = async (data) => {
+    console.log(data, '111111');
+    // try {
+    //   setLoading(true);
+    //   const res = await fetchUsersPatch({
+    //     id: user.company?.id
+    //   });
+    //   if (res.status === 200) {
+    //     setUser(res.data);
+    //     setOpenModal(true);
+    //   } else {
+    //     setError(res.data?.detail);
+    //   }
+    // } catch (error) {
+    //   console.log(error);
+    // } finally {
+    //   setLoading(false);
+    // }
+  };
+
+  const deleteWbKeys = async ({ data }) => {
     console.log(data);
     try {
       setLoading(true);
-      const res = await fetchUsersPatch({
-        id: user.company?.id
+      const res = await fetchDeleteCompaniesWbKeys({
+        company_id: user.company?.id,
+        wbkey_id: data
       });
       if (res.status === 200) {
-        setUser(res.data);
-        setOpenModal(true);
+        setOpenModalDeleteWbKeys(false);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteUsers = async ({ data }) => {
+    console.log(data);
+    try {
+      setLoading(true);
+      const res = await fetchDeleteCompaniesUsers({
+        company_id: user.company?.id,
+        id: data
+      });
+      if (res.status === 200) {
+        setOpenModalDeleteUser(false);
       } else {
         setError(res.data?.detail);
       }
@@ -315,7 +359,7 @@ const LkPage = ({ user, setUser }) => {
                             color: '#D7271C',
                             fontSize: 23
                           }}
-                          onClick={() => remove(name)}
+                          onClick={() => setOpenModalDeleteWbKeys(true)}
                           className={style.buttonDelete}
                         />
                       </div>
@@ -453,7 +497,7 @@ const LkPage = ({ user, setUser }) => {
                               color: '#D7271C',
                               fontSize: 23
                             }}
-                            onClick={() => remove(name)}
+                            onClick={() => setOpenModalDeleteUser(true)}
                             className={style.buttonDeleteUsersList}
                           />
                         </div>
@@ -487,6 +531,22 @@ const LkPage = ({ user, setUser }) => {
         setShow={setOpenModal}
         title="Данные успешно изменены"
       />
+      <Modal
+        title="Удаление кабинета"
+        visible={openModalDeleteWbKeys}
+        onOk={deleteWbKeys}
+        onCancel={() => setOpenModalDeleteWbKeys(false)}
+      >
+        <p>Вы действительно хотите удалить кабинет?</p>
+      </Modal>
+      <Modal
+        title="Удаление пользователя"
+        visible={openModalDeleteUser}
+        onOk={deleteUsers}
+        onCancel={() => setOpenModalDeleteUser(false)}
+      >
+        <p>Вы действительно хотите удалить пользователя?</p>
+      </Modal>
     </>
   );
 };

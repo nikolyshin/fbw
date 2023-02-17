@@ -231,6 +231,22 @@ export const fetchGetCompaniesWbKeys = ({ company_id }) => {
   });
 };
 
+export const fetchDeleteCompaniesWbKeys = ({ company_id, wbkey_id }) => {
+  return client
+    .delete(`/companies/${company_id}/wbkeys/${wbkey_id}`)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchDeleteCompaniesUsers = ({ company_id, id }) => {
+  return client
+    .delete(`/companies/${company_id}/users/${id}`)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
 export const fetchSetCompaniesLimits = (data) => {
   return client.patch('/companies/limits', data).then((response) => {
     return { data: response.data, status: response.status };
