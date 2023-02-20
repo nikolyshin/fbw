@@ -20,21 +20,17 @@ const FormManagers = ({
   user,
   setError,
   setLoading,
+  companiesWbKeys,
   setUsersList
 }) => {
   const [form] = useForm();
   const [openModal, setOpenModal] = useState(false);
-  const [data, setData] = useState(usersList);
   const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
-    setData(usersList);
-  }, [usersList]);
-
-  useEffect(() => {
-    form.setFieldsValue(data);
-  }, [form, data]);
+    form.setFieldsValue({ usersList });
+  }, [form, usersList]);
 
   const deleteManager = async (id) => {
     try {
@@ -44,7 +40,7 @@ const FormManagers = ({
         id
       });
       if (res.status === 204) {
-        setData((prev) => prev.filter((item) => item.id !== id));
+        setUsersList((prev) => prev.filter((item) => item.id !== id));
         setOpenModalDeleteWbKeys(false);
       } else {
         setError(res.data?.detail);
@@ -57,7 +53,6 @@ const FormManagers = ({
   };
 
   const createManager = async (data) => {
-    console.log(data, 22222222);
     try {
       setLoading(true);
 
@@ -66,7 +61,7 @@ const FormManagers = ({
         data
       });
       if (res.status === 201) {
-        setData((prev) => [...prev, res.data]);
+        setUsersList((prev) => [...prev, res.data]);
         setOpenCreate(false);
         setOpenModal(true);
       } else {
@@ -102,9 +97,14 @@ const FormManagers = ({
 
   return (
     <>
-      <Form className={style.form} form={form} autoComplete="off">
+      <Form
+        initialValues={usersList}
+        className={style.form}
+        form={form}
+        autoComplete="off"
+      >
         <h2 className={style.subtitle}>Менеджеры</h2>
-        <Form.List name="fields" initialValue={data}>
+        <Form.List name="usersList">
           {(fields) => (
             <div className={style.cabinetsWrapper}>
               {fields.map((field) => (
@@ -168,7 +168,11 @@ const FormManagers = ({
                   </div>
                   <div>
                     <span className={style.label}>Доступные кабинеты</span>
-                    <Form.Item {...field} name={[field, 'wb_keys']}>
+                    <Form.Item
+                      {...field}
+                      name={[field, 'wb_keys']}
+                      shouldUpdate
+                    >
                       <Select
                         mode="multiple"
                         maxTagCount={0}
@@ -186,7 +190,7 @@ const FormManagers = ({
                         }}
                         // onChange={setCurrentWbKey}
                       >
-                        {data?.wb_keys?.map((item) => (
+                        {companiesWbKeys.map((item) => (
                           <Option key={item.id} value={item.id}>
                             {item.name}
                           </Option>
@@ -203,7 +207,8 @@ const FormManagers = ({
                       }}
                       onClick={() => {
                         deleteManager(
-                          form.getFieldsValue(field.name).fields[field.name].id
+                          form.getFieldsValue(field.name).usersList[field.name]
+                            .id
                         );
                       }}
                     />
@@ -216,9 +221,9 @@ const FormManagers = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            if ('id' in values.fields[field.name]) {
+                            if ('id' in values.usersList[field.name]) {
                               changeManager({
-                                data: values.fields[field.name]
+                                data: values.usersList[field.name]
                               });
                             }
                           })
@@ -229,9 +234,9 @@ const FormManagers = ({
                     />
                   </div>
                 </div>
-              ))}{' '}
+              ))}
               <Form.Item>
-                <Button type="dashed" onClick={() => setOpenCreate(true)}>
+                <Button type="primary" onClick={() => setOpenCreate(true)}>
                   + менеджер
                 </Button>
               </Form.Item>

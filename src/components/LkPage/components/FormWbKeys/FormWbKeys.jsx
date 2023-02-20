@@ -26,8 +26,7 @@ const FormWbKeys = ({
   const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
-    console.log(companiesWbKeys, '111111111');
-    form.setFieldsValue(companiesWbKeys);
+    form.setFieldsValue({ wbKeys: companiesWbKeys });
   }, [form, companiesWbKeys]);
 
   const deleteWbKeys = async ({ wbkey_id }) => {
@@ -97,9 +96,14 @@ const FormWbKeys = ({
 
   return (
     <>
-      <Form className={style.form} form={form} autoComplete="off">
+      <Form
+        initialValues={companiesWbKeys}
+        className={style.form}
+        form={form}
+        autoComplete="off"
+      >
         <h2 className={style.subtitle}>Кабинеты</h2>
-        <Form.List name="fields" initialValue={companiesWbKeys}>
+        <Form.List name="wbKeys">
           {(fields) => (
             <div className={style.cabinetsWrapper}>
               {fields.map((field) => (
@@ -158,7 +162,7 @@ const FormWbKeys = ({
                       }}
                       onClick={() => {
                         deleteWbKeys({
-                          wbkey_id: form.getFieldsValue(field.name).fields[
+                          wbkey_id: form.getFieldsValue(field.name).wbKeys[
                             field.name
                           ].id
                         });
@@ -173,9 +177,9 @@ const FormWbKeys = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            if ('id' in values.fields[field.name]) {
+                            if ('id' in values.wbKeys[field.name]) {
                               changeWbKeys({
-                                data: values.fields[field.name]
+                                data: values.wbKeys[field.name]
                               });
                             }
                           })
@@ -189,7 +193,7 @@ const FormWbKeys = ({
               ))}
 
               <Form.Item>
-                <Button type="dashed" onClick={() => setOpenCreate(true)}>
+                <Button type="primary" onClick={() => setOpenCreate(true)}>
                   + кабинет
                 </Button>
               </Form.Item>
