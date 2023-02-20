@@ -1,5 +1,5 @@
 import { Button, Form, Input, Modal, Select } from 'antd';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { CloseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import style from './FormManagers.module.scss';
@@ -24,24 +24,26 @@ const FormManagers = ({
   setUsersList
 }) => {
   const [form] = useForm();
+  const currentManagerRef = useRef(null);
   const [openModal, setOpenModal] = useState(false);
-  const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openModalDelete, setOpenModalDelete] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
     form.setFieldsValue({ usersList });
   }, [form, usersList]);
 
-  const deleteManager = async (id) => {
+  const deleteManager = async () => {
+    const id = currentManagerRef.current;
     try {
       setLoading(true);
       const res = await fetchDeleteCompaniesUsers({
         company_id: user.company?.id,
-        id
+        id: currentManagerRef.current
       });
       if (res.status === 204) {
         setUsersList((prev) => prev.filter((item) => item.id !== id));
-        setOpenModalDeleteWbKeys(false);
+        setOpenModalDelete(false);
       } else {
         setError(res.data?.detail);
       }
@@ -205,10 +207,10 @@ const FormManagers = ({
                         fontSize: 23
                       }}
                       onClick={() => {
-                        deleteManager(
-                          form.getFieldsValue(field.name).usersList[field.name]
-                            .id
-                        );
+                        setOpenModalDelete(true);
+                        currentManagerRef.current = form.getFieldsValue(
+                          field.name
+                        ).usersList[field.name].id;
                       }}
                     />
                     <CheckCircleOutlined
@@ -259,9 +261,9 @@ const FormManagers = ({
       />
       <Modal
         title="Удаление пользователя"
-        visible={openModalDeleteWbKeys}
+        visible={openModalDelete}
         onOk={deleteManager}
-        onCancel={() => setOpenModalDeleteWbKeys(false)}
+        onCancel={() => setOpenModalDelete(false)}
       >
         <p>Вы действительно хотите удалить пользователя?</p>
       </Modal>

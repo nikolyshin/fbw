@@ -1,5 +1,5 @@
 import { Button, Form, Input, Modal } from 'antd';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { CloseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import style from './FormWbKeys.module.scss';
@@ -21,15 +21,17 @@ const FormWbKeys = ({
   setCompaniesWbKeys
 }) => {
   const [form] = useForm();
+  const currentWbKeyRef = useRef(null);
   const [openModal, setOpenModal] = useState(false);
-  const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openModalopenModalDelete, setOpenModalDelete] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
     form.setFieldsValue({ wbKeys: companiesWbKeys });
   }, [form, companiesWbKeys]);
 
-  const deleteWbKeys = async ({ wbkey_id }) => {
+  const openModalDelete = async () => {
+    const wbkey_id = currentWbKeyRef.current;
     try {
       setLoading(true);
       const res = await fetchDeleteCompaniesWbKeys({
@@ -40,7 +42,7 @@ const FormWbKeys = ({
         setCompaniesWbKeys((prev) =>
           prev.filter((item) => item.id !== wbkey_id)
         );
-        setOpenModalDeleteWbKeys(false);
+        setOpenModalDelete(false);
       } else {
         setError(res.data?.detail);
       }
@@ -160,11 +162,10 @@ const FormWbKeys = ({
                         fontSize: 23
                       }}
                       onClick={() => {
-                        deleteWbKeys({
-                          wbkey_id: form.getFieldsValue(field.name).wbKeys[
-                            field.name
-                          ].id
-                        });
+                        setOpenModalDelete(true);
+                        currentWbKeyRef.current = form.getFieldsValue(
+                          field.name
+                        ).wbKeys[field.name].id;
                       }}
                     />
                     <CheckCircleOutlined
@@ -216,9 +217,9 @@ const FormWbKeys = ({
       />
       <Modal
         title="Удаление кабинета"
-        visible={openModalDeleteWbKeys}
-        onOk={deleteWbKeys}
-        onCancel={() => setOpenModalDeleteWbKeys(false)}
+        visible={openModalopenModalDelete}
+        onOk={openModalDelete}
+        onCancel={() => setOpenModalDelete(false)}
       >
         <p>Вы действительно хотите удалить кабинет?</p>
       </Modal>
