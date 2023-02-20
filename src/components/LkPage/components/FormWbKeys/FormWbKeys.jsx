@@ -11,6 +11,7 @@ import {
   fetchDeleteCompaniesWbKeys
 } from '../../../../api';
 import { useEffect } from 'react';
+import CreateWbKey from '../Create/CreateWbKey/CreateWbKey';
 
 const FormWbKeys = ({
   user,
@@ -22,8 +23,10 @@ const FormWbKeys = ({
   const [form] = useForm();
   const [openModal, setOpenModal] = useState(false);
   const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
+    console.log(companiesWbKeys, '111111111');
     form.setFieldsValue(companiesWbKeys);
   }, [form, companiesWbKeys]);
 
@@ -35,8 +38,6 @@ const FormWbKeys = ({
         wbkey_id
       });
       if (res.status === 204) {
-        console.log(form.setFieldsValue());
-        console.log(wbkey_id);
         setCompaniesWbKeys((prev) =>
           prev.filter((item) => item.id !== wbkey_id)
         );
@@ -51,7 +52,7 @@ const FormWbKeys = ({
     }
   };
 
-  const createWbKeys = async ({ data }) => {
+  const createWbKeys = async (data) => {
     try {
       setLoading(true);
 
@@ -61,6 +62,7 @@ const FormWbKeys = ({
       });
       if (res.status === 201) {
         setCompaniesWbKeys((prev) => [...prev, res.data]);
+        setOpenCreate(false);
         setOpenModal(true);
       } else {
         setError(res.data?.detail);
@@ -98,15 +100,15 @@ const FormWbKeys = ({
       <Form className={style.form} form={form} autoComplete="off">
         <h2 className={style.subtitle}>Кабинеты</h2>
         <Form.List name="fields" initialValue={companiesWbKeys}>
-          {(fields, { add, remove }) => (
+          {(fields) => (
             <div className={style.cabinetsWrapper}>
-              {fields.map(({ key, name, ...restField }) => (
-                <div className={style.contentWrapper} key={key}>
+              {fields.map((field) => (
+                <div className={style.contentWrapper} key={field.key}>
                   <div>
                     <span className={style.label}>Имя</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'name']}
+                      {...field}
+                      name={[field.name, 'name']}
                       rules={[
                         {
                           required: true,
@@ -120,8 +122,8 @@ const FormWbKeys = ({
                   <div>
                     <span className={style.label}>API_KEY</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'api_key']}
+                      {...field}
+                      name={[field.name, 'api_key']}
                       rules={[
                         {
                           required: true,
@@ -136,8 +138,8 @@ const FormWbKeys = ({
                   <div>
                     <span className={style.label}>STAT_KEY</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'stat_key']}
+                      {...field}
+                      name={[field.name, 'stat_key']}
                       rules={[
                         {
                           required: true,
@@ -156,7 +158,9 @@ const FormWbKeys = ({
                       }}
                       onClick={() => {
                         deleteWbKeys({
-                          wbkey_id: form.getFieldsValue(name).fields[name].id
+                          wbkey_id: form.getFieldsValue(field.name).fields[
+                            field.name
+                          ].id
                         });
                       }}
                     />
@@ -169,13 +173,9 @@ const FormWbKeys = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            if ('id' in values.fields[name]) {
+                            if ('id' in values.fields[field.name]) {
                               changeWbKeys({
-                                data: values.fields[name]
-                              });
-                            } else {
-                              createWbKeys({
-                                data: values.fields[name]
+                                data: values.fields[field.name]
                               });
                             }
                           })
@@ -189,7 +189,7 @@ const FormWbKeys = ({
               ))}
 
               <Form.Item>
-                <Button type="dashed" onClick={() => add()}>
+                <Button type="dashed" onClick={() => setOpenCreate(true)}>
                   + кабинет
                 </Button>
               </Form.Item>
@@ -197,6 +197,14 @@ const FormWbKeys = ({
           )}
         </Form.List>
       </Form>
+
+      <CreateWbKey
+        open={openCreate}
+        onCreate={createWbKeys}
+        onCancel={() => {
+          setOpenCreate(false);
+        }}
+      />
 
       <ModalSuccess
         show={openModal}

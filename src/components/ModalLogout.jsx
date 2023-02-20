@@ -16,16 +16,14 @@ const ModalLogout = ({ show, setShow }) => {
   };
 
   return (
-    <>
-      <Modal
-        title="Выход из профиля"
-        visible={show}
-        onOk={handleOk}
-        onCancel={handleCancel}
-      >
-        <p>Вы уверены, что хотите выйти?</p>
-      </Modal>
-    </>
+    <Modal
+      title="Выход из профиля"
+      visible={show}
+      onOk={handleOk}
+      onCancel={handleCancel}
+    >
+      <p>Вы уверены, что хотите выйти?</p>
+    </Modal>
   );
 };
 

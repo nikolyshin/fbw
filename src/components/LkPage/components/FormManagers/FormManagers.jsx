@@ -11,6 +11,7 @@ import {
   fetchDeleteCompaniesUsers
 } from '../../../../api';
 import { useEffect } from 'react';
+import CreateManager from '../Create/CreateManager/CreateManager';
 
 const { Option } = Select;
 
@@ -25,13 +26,13 @@ const FormManagers = ({
   const [openModal, setOpenModal] = useState(false);
   const [data, setData] = useState(usersList);
   const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
     setData(usersList);
   }, [usersList]);
 
   useEffect(() => {
-    console.log(data, '333');
     form.setFieldsValue(data);
   }, [form, data]);
 
@@ -55,7 +56,8 @@ const FormManagers = ({
     }
   };
 
-  const createManager = async ({ data }) => {
+  const createManager = async (data) => {
+    console.log(data, 22222222);
     try {
       setLoading(true);
 
@@ -65,6 +67,7 @@ const FormManagers = ({
       });
       if (res.status === 201) {
         setData((prev) => [...prev, res.data]);
+        setOpenCreate(false);
         setOpenModal(true);
       } else {
         setError(res.data?.detail);
@@ -77,7 +80,6 @@ const FormManagers = ({
   };
 
   const changeManager = async ({ data }) => {
-    console.log(data);
     try {
       setLoading(true);
 
@@ -101,23 +103,23 @@ const FormManagers = ({
   return (
     <>
       <Form className={style.form} form={form} autoComplete="off">
-        <h2 className={style.subtitle}>Кабинеты</h2>
+        <h2 className={style.subtitle}>Менеджеры</h2>
         <Form.List name="fields" initialValue={data}>
-          {(fields, { add, remove }) => (
+          {(fields) => (
             <div className={style.cabinetsWrapper}>
-              {fields.map(({ key, name, ...restField }) => (
-                <div className={style.managerWrapper} key={key}>
+              {fields.map((field) => (
+                <div className={style.managerWrapper} key={field.key}>
                   <div>
                     <span className={style.label}>Логин</span>
-                    <Form.Item {...restField} name={[name, 'username']}>
+                    <Form.Item {...field} name={[field.name, 'username']}>
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
                   <div>
                     <span className={style.label}>Email</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'email']}
+                      {...field}
+                      name={[field.name, 'email']}
                       rules={[
                         {
                           required: true,
@@ -131,8 +133,8 @@ const FormManagers = ({
                   <div>
                     <span className={style.label}>Фамилия</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'last_name']}
+                      {...field}
+                      name={[field.name, 'last_name']}
                       rules={[
                         {
                           required: true,
@@ -146,8 +148,8 @@ const FormManagers = ({
                   <div>
                     <span className={style.label}>Имя</span>
                     <Form.Item
-                      {...restField}
-                      name={[name, 'first_name']}
+                      {...field}
+                      name={[field.name, 'first_name']}
                       rules={[
                         {
                           required: true,
@@ -160,13 +162,13 @@ const FormManagers = ({
                   </div>
                   <div>
                     <span className={style.label}>Отчество</span>
-                    <Form.Item {...restField} name={[name, 'middle_name']}>
+                    <Form.Item {...field} name={[field.name, 'middle_name']}>
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
                   <div>
                     <span className={style.label}>Доступные кабинеты</span>
-                    <Form.Item {...restField} name={[name, 'wb_keys']}>
+                    <Form.Item {...field} name={[field, 'wb_keys']}>
                       <Select
                         mode="multiple"
                         maxTagCount={0}
@@ -201,7 +203,7 @@ const FormManagers = ({
                       }}
                       onClick={() => {
                         deleteManager(
-                          form.getFieldsValue(name).fields[name].id
+                          form.getFieldsValue(field.name).fields[field.name].id
                         );
                       }}
                     />
@@ -214,14 +216,9 @@ const FormManagers = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            console.log(values, name);
-                            if ('id' in values.fields[name]) {
+                            if ('id' in values.fields[field.name]) {
                               changeManager({
-                                data: values.fields[name]
-                              });
-                            } else {
-                              createManager({
-                                data: values.fields[name]
+                                data: values.fields[field.name]
                               });
                             }
                           })
@@ -232,11 +229,10 @@ const FormManagers = ({
                     />
                   </div>
                 </div>
-              ))}
-
+              ))}{' '}
               <Form.Item>
-                <Button type="dashed" onClick={() => add()}>
-                  + кабинет
+                <Button type="dashed" onClick={() => setOpenCreate(true)}>
+                  + менеджер
                 </Button>
               </Form.Item>
             </div>
@@ -244,6 +240,13 @@ const FormManagers = ({
         </Form.List>
       </Form>
 
+      <CreateManager
+        open={openCreate}
+        onCreate={createManager}
+        onCancel={() => {
+          setOpenCreate(false);
+        }}
+      />
       <ModalSuccess
         show={openModal}
         setShow={setOpenModal}
