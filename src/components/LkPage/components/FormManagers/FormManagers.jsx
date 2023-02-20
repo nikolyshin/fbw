@@ -63,7 +63,6 @@ const FormManagers = ({
       if (res.status === 201) {
         setUsersList((prev) => [...prev, res.data]);
         setOpenCreate(false);
-        setOpenModal(true);
       } else {
         setError(res.data?.detail);
       }
@@ -248,6 +247,7 @@ const FormManagers = ({
       <CreateManager
         open={openCreate}
         onCreate={createManager}
+        companiesWbKeys={companiesWbKeys}
         onCancel={() => {
           setOpenCreate(false);
         }}

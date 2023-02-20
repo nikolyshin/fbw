@@ -9,7 +9,7 @@ import FormUser from './components/FormUser/FormUser';
 import FormWbKeys from './components/FormWbKeys/FormWbKeys';
 import FormManagers from './components/FormManagers/FormManagers';
 
-const LkPage = ({ user }) => {
+const LkPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -64,7 +64,12 @@ const LkPage = ({ user }) => {
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
           {!!user && (
-            <FormUser user={user} setLoading={setLoading} setError={setError} />
+            <FormUser
+              user={user}
+              setLoading={setLoading}
+              setError={setError}
+              setUser={setUser}
+            />
           )}
 
           {!!companiesWbKeys?.length && (

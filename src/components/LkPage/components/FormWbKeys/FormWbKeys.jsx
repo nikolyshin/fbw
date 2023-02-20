@@ -62,7 +62,6 @@ const FormWbKeys = ({
       if (res.status === 201) {
         setCompaniesWbKeys((prev) => [...prev, res.data]);
         setOpenCreate(false);
-        setOpenModal(true);
       } else {
         setError(res.data?.detail);
       }

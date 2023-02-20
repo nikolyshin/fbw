@@ -4,7 +4,7 @@ import { useForm } from 'antd/lib/form/Form';
 
 const { Option } = Select;
 
-const CreateManager = ({ open, onCreate, onCancel, wbKeys }) => {
+const CreateManager = ({ open, onCreate, onCancel, companiesWbKeys }) => {
   const [form] = useForm();
 
   return (
@@ -95,14 +95,12 @@ const CreateManager = ({ open, onCreate, onCancel, wbKeys }) => {
                 showSearch={false}
                 bordered={false}
                 className="customSelect"
-                // defaultValue={{ ...restField }}
                 placeholder="Выберите из списка"
                 style={{
                   width: 200
                 }}
-                // onChange={setCurrentWbKey}
               >
-                {wbKeys?.wb_keys?.map((item) => (
+                {companiesWbKeys?.map((item) => (
                   <Option key={item.id} value={item.id}>
                     {item.name}
                   </Option>

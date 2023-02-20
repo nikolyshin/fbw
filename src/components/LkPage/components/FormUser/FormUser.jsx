@@ -4,7 +4,7 @@ import { fetchUsersPatch } from '../../../../api';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './FormUser.module.scss';
 
-const FormUser = ({ user, setLoading, setError }) => {
+const FormUser = ({ user, setLoading, setError, setUser }) => {
   const [openModal, setOpenModal] = useState(false);
 
   const onFinishFailed = (errorInfo) => {
@@ -24,16 +24,23 @@ const FormUser = ({ user, setLoading, setError }) => {
       const res = await fetchUsersPatch({
         id: user.id,
         data: {
-          // email,
+          ...(email !== user.email && {
+            email
+          }),
           username,
           first_name,
           last_name,
           middle_name,
-          password
+          ...(!!password && {
+            password
+          })
         }
       });
       if (res.status === 200) {
         setOpenModal(true);
+        setUser((prev) => {
+          return { ...prev, ...res.data };
+        });
       } else {
         setError(...Object.values(res.data));
       }
@@ -126,15 +133,7 @@ const FormUser = ({ user, setLoading, setError }) => {
             </div>
             <div>
               <span className={style.label}>Пароль</span>
-              <Form.Item
-                name="password"
-                rules={[
-                  {
-                    required: true,
-                    message: 'Введите пароль!'
-                  }
-                ]}
-              >
+              <Form.Item name="password">
                 <Input.Password className="inputLogin" />
               </Form.Item>
             </div>
