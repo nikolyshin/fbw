@@ -171,7 +171,7 @@ const FormManagers = ({
                     <span className={style.label}>Доступные кабинеты</span>
                     <Form.Item
                       {...field}
-                      name={[field, 'wb_keys']}
+                      name={[field.name, 'wb_keys']}
                       shouldUpdate
                     >
                       <Select
@@ -184,12 +184,10 @@ const FormManagers = ({
                         showSearch={false}
                         bordered={false}
                         className="customSelect"
-                        // defaultValue={{ ...restField }}
                         placeholder="Выберите из списка"
                         style={{
                           width: 200
                         }}
-                        // onChange={setCurrentWbKey}
                       >
                         {companiesWbKeys.map((item) => (
                           <Option key={item.id} value={item.id}>

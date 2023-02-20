@@ -39,6 +39,11 @@ const LkPage = ({ user, setUser }) => {
       setLoading(true);
       const res = await fetchUsersList({ company_id: user.company?.id });
       if (res.status === 200) {
+        // console.log(
+        //   res.data.map((item) => {
+        //     return { ...item, wb_keys: Object.keys(item.wb_keys) };
+        //   })
+        // );
         setUsersList(res.data);
       } else {
         setError(res.data?.detail);
