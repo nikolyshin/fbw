@@ -2,6 +2,8 @@
   position: sticky;
   z-index: 10;
   display: flex;
+  align-items: center;
+  justify-content: center;
   height: 100px;
   padding: 15px 0;
   line-height: normal !important;
@@ -279,33 +281,36 @@
   padding: 4px 2px 0px 2px;
 }
 
-.ant-table-body::-webkit-scrollbar,.ant-table-container::-webkit-scrollbar {
+.ant-table-body::-webkit-scrollbar,
+.ant-table-container::-webkit-scrollbar {
   height: 6px;
   width: 6px;
   border-radius: 3px;
 }
 
-.ant-table-body::-webkit-scrollbar-track,.ant-table-container::-webkit-scrollbar-track {
-  background: #E2EDF2;
+.ant-table-body::-webkit-scrollbar-track,
+.ant-table-container::-webkit-scrollbar-track {
+  background: #e2edf2;
   border-radius: 3px;
 }
 
-.ant-table-body::-webkit-scrollbar-thumb,.ant-table-container::-webkit-scrollbar-thumb {
+.ant-table-body::-webkit-scrollbar-thumb,
+.ant-table-container::-webkit-scrollbar-thumb {
   border-radius: 3px;
-  background: #48566A;
+  background: #48566a;
 }
 
-.ant-table-body{
+.ant-table-body {
   padding-bottom: 12px;
   background: #f2f2f2;
   max-height: 40vh;
   overflow: auto auto !important;
 }
 
-.ant-table-sticky-scroll-bar{
-  background-color: #48566A;
+.ant-table-sticky-scroll-bar {
+  background-color: #48566a;
 }
 
-h1{
+h1 {
   font-size: 32px;
 }

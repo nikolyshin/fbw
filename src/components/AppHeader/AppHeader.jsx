@@ -4,7 +4,7 @@ import { ReactComponent as StatsIcon } from './img/stats.svg';
 import { ReactComponent as GoodListIcon } from './img/goodList.svg';
 import { ReactComponent as DashBoardIcon } from './img/dashBoard.svg';
 import { ReactComponent as LogoutIcon } from './img/logout.svg';
-import LogoMain from './img/logo.png';
+
 import style from './AppHeader.module.scss';
 import ButtonHeader from '../ButtonHeader/ButtonHeader';
 import ModalLogout from '../ModalLogout';
@@ -50,7 +50,7 @@ const AppHeader = ({ user }) => {
       <ModalLogout show={isModalVisible} setShow={setIsModalVisible} />
       <div className={style.wrapper}>
         <div className={style.user}>
-          <img src={LogoMain} alt="main logo" width={100} />
+          <img src="/logo.png" alt="main logo" width={100} />
           {user?.username}
         </div>
         <div className={style.buttonsWrapper}>

@@ -9,7 +9,6 @@ import moment from 'moment';
 import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
-
 import Stats from './components/StatsPage/Stats';
 import Delivery from './components/DeliveryPage/Delivery';
 import GoodList from './components/GoodListPage/GoodList';
@@ -56,7 +55,11 @@ const App = () => {
   return (
     <section className="layout">
       <header className="header">
-        {cookie.token && <AppHeader user={user} />}
+        {cookie.token ? (
+          <AppHeader user={user} />
+        ) : (
+          <img src="/logo.png" alt="main logo" width={200} />
+        )}
       </header>
 
       <main className="content">
