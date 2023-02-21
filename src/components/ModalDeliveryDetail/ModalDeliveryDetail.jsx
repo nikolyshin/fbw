@@ -13,7 +13,6 @@ const ModalDeliveryDetail = ({
   changeDetail,
   loading
 }) => {
-  
   useEffect(() => {
     console.log(data);
   }, [data]);
@@ -53,7 +52,6 @@ const ModalDeliveryDetail = ({
       width: 100,
       render: (_, record) => (
         <InputNumber
-          type="number"
           controls={false}
           disabled={row?.income_id || row?.status !== 'Заказано у поставщика'}
           placeholder="Введите количество"

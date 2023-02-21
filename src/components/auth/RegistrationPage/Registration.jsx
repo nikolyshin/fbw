@@ -32,8 +32,8 @@ const Registration = ({ setStep }) => {
         middle_name,
         password
       });
-      if (res.status === 200) {
-        setCookie('token', res.access);
+      if (res.status === 201) {
+        setCookie('token', res.data?.access, { maxAge: 86400 });
       } else {
         setError(res.data?.detail);
       }
@@ -73,6 +73,20 @@ const Registration = ({ setStep }) => {
                     {
                       required: true,
                       message: 'Введите Email!'
+                    }
+                  ]}
+                >
+                  <Input className="inputLogin" />
+                </Form.Item>
+              </div>
+              <div>
+                <span className={style.label}>Компания</span>
+                <Form.Item
+                  name="company"
+                  rules={[
+                    {
+                      required: true,
+                      message: 'Введите название компании!'
                     }
                   ]}
                 >

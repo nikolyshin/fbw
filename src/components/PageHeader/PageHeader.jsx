@@ -204,11 +204,7 @@ const PageHeader = ({
                           }
                         ]}
                       >
-                        <InputNumber
-                          type="number"
-                          min={0}
-                          defaultValue={companies[item]}
-                        />
+                        <InputNumber min={0} defaultValue={companies[item]} />
                       </Form.Item>
 
                       <Form.Item>
