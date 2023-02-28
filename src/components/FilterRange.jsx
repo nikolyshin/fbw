@@ -26,7 +26,6 @@ const FilterRange = ({
       }}
     >
       <InputNumber
-        type="number"
         controls={false}
         min={min}
         max={max}
@@ -43,7 +42,6 @@ const FilterRange = ({
       />
       {' - '}
       <InputNumber
-        type="number"
         controls={false}
         min={min}
         max={max}

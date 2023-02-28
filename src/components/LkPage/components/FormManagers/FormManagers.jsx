@@ -1,5 +1,5 @@
 import { Button, Form, Input, Modal, Select } from 'antd';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { CloseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import style from './FormManagers.module.scss';
@@ -11,6 +11,7 @@ import {
   fetchDeleteCompaniesUsers
 } from '../../../../api';
 import { useEffect } from 'react';
+import CreateManager from '../Create/CreateManager/CreateManager';
 
 const { Option } = Select;
 
@@ -23,29 +24,26 @@ const FormManagers = ({
   companiesWbKeys
 }) => {
   const [form] = useForm();
+  const currentManagerRef = useRef(null);
   const [openModal, setOpenModal] = useState(false);
-  const [data, setData] = useState(usersList);
-  const [openModalDeleteWbKeys, setOpenModalDeleteWbKeys] = useState(false);
+  const [openModalDelete, setOpenModalDelete] = useState(false);
+  const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
-    setData(usersList);
-  }, [usersList]);
+    form.setFieldsValue({ usersList });
+  }, [form, usersList]);
 
-  useEffect(() => {
-    console.log(data, '333');
-    form.setFieldsValue(data);
-  }, [form, data]);
-
-  const deleteManager = async (id) => {
+  const deleteManager = async () => {
+    const id = currentManagerRef.current;
     try {
       setLoading(true);
       const res = await fetchDeleteCompaniesUsers({
         company_id: user.company?.id,
-        id
+        id: currentManagerRef.current
       });
       if (res.status === 204) {
-        setData((prev) => prev.filter((item) => item.id !== id));
-        setOpenModalDeleteWbKeys(false);
+        setUsersList((prev) => prev.filter((item) => item.id !== id));
+        setOpenModalDelete(false);
       } else {
         setError(res.data?.detail);
       }
@@ -56,7 +54,7 @@ const FormManagers = ({
     }
   };
 
-  const createManager = async ({ data }) => {
+  const createManager = async (data) => {
     try {
       setLoading(true);
 
@@ -65,8 +63,8 @@ const FormManagers = ({
         data
       });
       if (res.status === 201) {
-        setData((prev) => [...prev, res.data]);
-        setOpenModal(true);
+        setUsersList((prev) => [...prev, res.data]);
+        setOpenCreate(false);
       } else {
         setError(res.data?.detail);
       }
@@ -78,7 +76,6 @@ const FormManagers = ({
   };
 
   const changeManager = async ({ data }) => {
-    console.log(data);
     try {
       setLoading(true);
 
@@ -101,9 +98,14 @@ const FormManagers = ({
 
   return (
     <>
-      <Form shou className={style.form} form={form} autoComplete="off">
-        <h2 className={style.subtitle}>Кабинеты</h2>
-        <Form.List name="fields" initialValue={data}>
+      <Form
+        initialValues={usersList}
+        className={style.form}
+        form={form}
+        autoComplete="off"
+      >
+        <h2 className={style.subtitle}>Менеджеры</h2>
+        <Form.List name="usersList">
           {(fields) => (
             <div className={style.cabinetsWrapper}>
               {fields.map((field) => (
@@ -169,9 +171,8 @@ const FormManagers = ({
                     <span className={style.label}>Доступные кабинеты</span>
                     <Form.Item
                       {...field}
-                      shouldUpdate
                       name={[field.name, 'wb_keys']}
-                      valuePropName="option"
+                      shouldUpdate
                     >
                       <Select
                         mode="multiple"
@@ -183,14 +184,12 @@ const FormManagers = ({
                         showSearch={false}
                         bordered={false}
                         className="customSelect"
-                        // defaultValue={{ ...restField }}
                         placeholder="Выберите из списка"
                         style={{
                           width: 200
                         }}
-                        // onChange={setCurrentWbKey}
                       >
-                        {companiesWbKeys?.map((item) => (
+                        {companiesWbKeys.map((item) => (
                           <Option key={item.id} value={item.id}>
                             {item.name}
                           </Option>
@@ -206,9 +205,10 @@ const FormManagers = ({
                         fontSize: 23
                       }}
                       onClick={() => {
-                        deleteManager(
-                          form.getFieldsValue(field.name).fields[field.name].id
-                        );
+                        setOpenModalDelete(true);
+                        currentManagerRef.current = form.getFieldsValue(
+                          field.name
+                        ).usersList[field.name].id;
                       }}
                     />
                     <CheckCircleOutlined
@@ -220,13 +220,9 @@ const FormManagers = ({
                         form
                           .validateFields()
                           .then((values) => {
-                            if ('id' in values.fields[field.name]) {
+                            if ('id' in values.usersList[field.name]) {
                               changeManager({
-                                data: values.fields[field.name]
-                              });
-                            } else {
-                              createManager({
-                                data: values.fields[field.name]
+                                data: values.usersList[field.name]
                               });
                             }
                           })
@@ -238,15 +234,24 @@ const FormManagers = ({
                   </div>
                 </div>
               ))}
-
               <Form.Item>
-                <Button type="dashed">+ кабинет</Button>
+                <Button type="primary" onClick={() => setOpenCreate(true)}>
+                  + менеджер
+                </Button>
               </Form.Item>
             </div>
           )}
         </Form.List>
       </Form>
 
+      <CreateManager
+        open={openCreate}
+        onCreate={createManager}
+        companiesWbKeys={companiesWbKeys}
+        onCancel={() => {
+          setOpenCreate(false);
+        }}
+      />
       <ModalSuccess
         show={openModal}
         setShow={setOpenModal}
@@ -254,9 +259,9 @@ const FormManagers = ({
       />
       <Modal
         title="Удаление пользователя"
-        visible={openModalDeleteWbKeys}
+        visible={openModalDelete}
         onOk={deleteManager}
-        onCancel={() => setOpenModalDeleteWbKeys(false)}
+        onCancel={() => setOpenModalDelete(false)}
       >
         <p>Вы действительно хотите удалить пользователя?</p>
       </Modal>

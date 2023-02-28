@@ -9,7 +9,7 @@ import FormUser from './components/FormUser/FormUser';
 import FormWbKeys from './components/FormWbKeys/FormWbKeys';
 import FormManagers from './components/FormManagers/FormManagers';
 
-const LkPage = ({ user }) => {
+const LkPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -39,6 +39,11 @@ const LkPage = ({ user }) => {
       setLoading(true);
       const res = await fetchUsersList({ company_id: user.company?.id });
       if (res.status === 200) {
+        // console.log(
+        //   res.data.map((item) => {
+        //     return { ...item, wb_keys: Object.keys(item.wb_keys) };
+        //   })
+        // );
         setUsersList(res.data);
       } else {
         setError(res.data?.detail);
@@ -64,7 +69,12 @@ const LkPage = ({ user }) => {
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
           {!!user && (
-            <FormUser user={user} setLoading={setLoading} setError={setError} />
+            <FormUser
+              user={user}
+              setLoading={setLoading}
+              setError={setError}
+              setUser={setUser}
+            />
           )}
 
           {!!companiesWbKeys?.length && (
@@ -85,6 +95,7 @@ const LkPage = ({ user }) => {
               companiesWbKeys={companiesWbKeys}
               setLoading={setLoading}
               setUsersList={setUsersList}
+              companiesWbKeys={companiesWbKeys}
             />
           )}
         </div>

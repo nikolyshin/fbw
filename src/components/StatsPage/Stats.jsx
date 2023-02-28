@@ -421,7 +421,6 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
               }),
               render: (_, record) => (
                 <InputNumber
-                  type="number"
                   className={style.inputFact}
                   controls={false}
                   min={0}
@@ -513,7 +512,6 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
               <InputNumber
                 controls={false}
                 bordered={false}
-                type="number"
                 style={{ width: '60px' }}
                 min={0}
                 defaultValue={surcharge}
@@ -534,7 +532,6 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             <InputNumber
               controls={false}
               style={{ width: '60px' }}
-              type="number"
               bordered={false}
               min={0}
               value={planIncomes}

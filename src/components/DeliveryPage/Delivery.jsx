@@ -267,7 +267,6 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         dataIndex: 'income_id',
         render: (_, record) => (
           <InputNumber
-            type="number"
             className={style.customInput}
             controls={false}
             placeholder={names.income_id}
