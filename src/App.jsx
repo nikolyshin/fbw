@@ -9,14 +9,15 @@ import moment from 'moment';
 import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
-import Stats from './components/StatsPage/Stats';
 import Delivery from './components/DeliveryPage/Delivery';
 import GoodList from './components/GoodListPage/GoodList';
 import DashBoard from './components/DashBoardPage/DashBoard';
+import LkPage from './components/LkPage/LkPage';
+import Plane from './components/PlanePage/Plane';
 
 import './App.scss';
 import 'moment/locale/ru';
-import LkPage from './components/LkPage/LkPage';
+
 moment.locale('ru');
 
 const App = () => {
@@ -82,7 +83,7 @@ const App = () => {
             <Route
               path="/stats"
               element={
-                <Stats
+                <Plane
                   date={date}
                   setCurrentWbKey={setCurrentWbKey}
                   wbKeys={user?.wb_keys}

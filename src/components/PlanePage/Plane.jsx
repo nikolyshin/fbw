@@ -9,7 +9,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import moment from 'moment';
-import style from './Stats.module.scss';
+import style from './Plane.module.scss';
 import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
@@ -19,7 +19,7 @@ import CustomLoading from '../CustomLoading/CustomLoading';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
+const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
     JSON.parse(localStorage.getItem('planIncomes')) || 1
@@ -424,7 +424,7 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
                   className={style.inputFact}
                   controls={false}
                   min={0}
-                  value={
+                  defaultValue={
                     inputsValues.filter(
                       (inputValue) =>
                         inputValue.item_id === record.id &&
@@ -451,7 +451,7 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         };
       })
     ]);
-  }, [warehouses, inputsValues]);
+  }, [warehouses]);
 
   useEffect(() => {
     setColumnsSelectOrders(columnsOrders);
@@ -585,4 +585,4 @@ const Stats = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   );
 };
 
-export default Stats;
+export default Plane;

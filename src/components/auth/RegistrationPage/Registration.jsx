@@ -20,6 +20,7 @@ const Registration = ({ setStep }) => {
     first_name,
     last_name,
     middle_name,
+    company,
     password
   }) => {
     try {
@@ -30,6 +31,7 @@ const Registration = ({ setStep }) => {
         first_name,
         last_name,
         middle_name,
+        company,
         password
       });
       if (res.status === 201) {
