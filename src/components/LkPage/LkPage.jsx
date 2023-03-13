@@ -77,7 +77,7 @@ const LkPage = ({ user, setUser }) => {
             />
           )}
 
-          {!!companiesWbKeys?.length && (
+          {user?.role === 'Администратор' && (
             <FormWbKeys
               user={user}
               companiesWbKeys={companiesWbKeys}
@@ -87,7 +87,7 @@ const LkPage = ({ user, setUser }) => {
             />
           )}
 
-          {!!usersList?.length && (
+          {user?.role === 'Администратор' && (
             <FormManagers
               usersList={usersList}
               user={user}
@@ -95,7 +95,6 @@ const LkPage = ({ user, setUser }) => {
               companiesWbKeys={companiesWbKeys}
               setLoading={setLoading}
               setUsersList={setUsersList}
-              companiesWbKeys={companiesWbKeys}
             />
           )}
         </div>
