@@ -86,7 +86,7 @@ const Login = ({ setStep }) => {
                   htmlType="submit"
                   onClick={() => setStep('registration')}
                 >
-                  Зарегестрироваться
+                  Зарегистрироваться
                 </Button>
               </div>
             </Form.Item>

@@ -155,7 +155,7 @@ const Registration = ({ setStep }) => {
             <Form.Item>
               <div className={style.buttonsWrapper}>
                 <Button htmlType="submit" type="primary">
-                  Зарегестрироваться
+                  Зарегистрироваться
                 </Button>
               </div>
             </Form.Item>
