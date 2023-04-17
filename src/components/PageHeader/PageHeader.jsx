@@ -101,6 +101,10 @@ const PageHeader = ({
     }
   };
 
+  const onFinishFailed = (errorInfo) => {
+    console.log('Failed:', errorInfo);
+  };
+
   useEffect(() => {
     getCompanies();
   }, []);
@@ -194,6 +198,7 @@ const PageHeader = ({
                       onFinish={(data) => {
                         sendCompanies({ [item]: data.input });
                       }}
+                      onFinishFailed={onFinishFailed}
                     >
                       <Form.Item
                         name="input"
@@ -203,12 +208,15 @@ const PageHeader = ({
                             message: 'Введите значение!'
                           }
                         ]}
+                        initialValue={companies[item]}
                       >
-                        <InputNumber min={0} defaultValue={companies[item]} />
+                        <InputNumber min={0} />
                       </Form.Item>
 
                       <Form.Item>
-                        <Button type="primary">Ок</Button>
+                        <Button type="primary" htmlType="submit">
+                          Ок
+                        </Button>
                       </Form.Item>
                     </Form>
                   }
