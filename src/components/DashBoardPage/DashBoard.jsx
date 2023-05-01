@@ -9,8 +9,6 @@ import style from './DashBoard.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import CustomLoading from '../CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
-var isSameOrBefore = require('dayjs/plugin/isSameOrBefore');
-dayjs.extend(isSameOrBefore);
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
@@ -42,16 +40,14 @@ const DashBoard = ({
   );
 
   const arrDates = useMemo(() => {
-    var now = date[0].clone(),
-      dates = [];
-    console.log(date);
-    console.log(dayjs(now).isSameOrBefore(date[1]));
-
-    // while (dayjs(now).isSameOrBefore(date[1])) {
-    //   dates.push(now.format(dateFormat));
-    //   now.add(1, 'days');
-    // }
-    return dates;
+    let currentDate = dayjs(date[0] || null);
+    const endOfRange = dayjs(date[1] || null);
+    const ranges = [];
+    while (currentDate.isBefore(endOfRange) || currentDate.isSame(endOfRange)) {
+      ranges.push(currentDate.format());
+      currentDate = currentDate.add(1, 'days');
+    }
+    return ranges;
   }, [date]);
 
   const getListFilters = async () => {
