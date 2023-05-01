@@ -1,7 +1,7 @@
 import { Button, InputNumber, Modal, Table } from 'antd';
 import { dateFormatReverse, names } from '../helpers';
 import { utils, writeFileXLSX } from 'xlsx';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import CustomLoading from '../CustomLoading/CustomLoading';
 import { useEffect } from 'react';
 
@@ -124,7 +124,7 @@ const ModalDeliveryDetail = ({
             utils.book_append_sheet(wb, ws);
             const name = `${row.wb_key_name}_${
               row.plan_date
-                ? moment(row.plan_date).format(dateFormatReverse) + '_'
+                ? dayjs(row.plan_date).format(dateFormatReverse) + '_'
                 : ''
             }${row.warehouse_name}.xlsx`;
             writeFileXLSX(wb, name);

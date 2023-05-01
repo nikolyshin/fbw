@@ -1,13 +1,9 @@
 import { Route, Routes } from 'react-router-dom';
-
-// import 'antd/dist/antd.css';
-
-
+import './App.scss';
 import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-import moment from 'moment';
 import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
@@ -17,19 +13,18 @@ import DashBoard from './components/DashBoardPage/DashBoard';
 import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
 
-import './App.scss';
-import 'moment/locale/ru';
 import Footer from './components/Footer/Footer';
-
-moment.locale('ru');
+import dayjs from 'dayjs';
+import 'dayjs/locale/ru';
+dayjs.locale('ru');
 
 const App = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [currentWbKey, setCurrentWbKey] = useState([]);
   const [date, setDate] = useState([
-    moment().subtract(1, 'days'),
-    moment().subtract(1, 'days')
+    dayjs().subtract(1, 'days'),
+    dayjs().subtract(1, 'days')
   ]);
   const [user, setUser] = useState(null);
   const [cookie] = useCookies(['token']);

@@ -1,6 +1,6 @@
 import { fetchGetDataImportStatus } from '../../api';
 import React, { useEffect, useState } from 'react';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import style from './Footer.module.scss';
 import { dateTimeFormat } from '../helpers';
 import { useLocation } from 'react-router-dom';
@@ -44,7 +44,7 @@ const Footer = ({ currentWbKey }) => {
       <div className={style.lastUpdate}>
         <span className={style.title}>Последнее обновление:</span>
         <span className={style.text}>
-          {moment(status.run_dt).format(dateTimeFormat)}
+          {dayjs(status.run_dt).format(dateTimeFormat)}
         </span>
       </div>
     </footer>

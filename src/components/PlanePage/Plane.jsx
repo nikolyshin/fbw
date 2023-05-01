@@ -8,7 +8,7 @@ import {
 } from '../../api';
 import React, { useEffect, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import { dateFormat, names } from '../helpers';
 import FilterRange from '../FilterRange';
@@ -97,8 +97,8 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
         plan_period: planIncomes,
         limit: pagination?.pageSize,
-        date_from: moment(date[0]).format(dateFormat),
-        date_to: moment(date[1]).format(dateFormat),
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
 
         //sort
         ordering: currentOrdering,
@@ -139,8 +139,8 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       setLoadingFilters(true);
       const res = await fetchOrdersFilters({
         wb_keys: currentWbKey,
-        date_from: moment(date[0]).format(dateFormat),
-        date_to: moment(date[1]).format(dateFormat)
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat)
       });
       if (res.status === 200) {
         setFilters(res.data);
@@ -190,8 +190,8 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     try {
       setLoadingWh(true);
       const res = await fetchWarehouses({
-        date_from: moment(date[0]).format(dateFormat),
-        date_to: moment(date[1]).format(dateFormat),
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
         wb_keys: currentWbKey
       });
       if (res.status === 200) {

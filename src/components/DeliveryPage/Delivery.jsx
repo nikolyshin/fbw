@@ -7,7 +7,6 @@ import {
 } from '../../api';
 import React, { useEffect, useRef, useState } from 'react';
 import { Table, Select, DatePicker, InputNumber, Popconfirm } from 'antd';
-import moment from 'moment';
 import FilterRangeDate from '../FilterRangeDate';
 import { dateFormat, dateFormatReverse, names } from '../helpers';
 import ModalDeliveryDetail from '../ModalDeliveryDetail/ModalDeliveryDetail';
@@ -17,6 +16,7 @@ import PageHeader from '../PageHeader/PageHeader';
 import style from './Delivery.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import CustomLoading from '../CustomLoading/CustomLoading';
+import dayjs from 'dayjs';
 
 const { Option } = Select;
 
@@ -142,10 +142,10 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
 
         //filters range
         date_from: currentFilters?.date
-          ? moment(currentFilters?.date[0]).format(dateFormat)
+          ? dayjs(currentFilters?.date[0]).format(dateFormat)
           : null,
         date_to: currentFilters?.date
-          ? moment(currentFilters?.date[1]).format(dateFormat)
+          ? dayjs(currentFilters?.date[1]).format(dateFormat)
           : null,
         offset: (pagination?.current - 1) * pagination?.pageSize || null
       });
@@ -226,7 +226,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         ),
         render: (date) => {
           return (
-            <span>{date ? moment(date).format(dateFormatReverse) : null}</span>
+            <span>{date ? dayjs(date).format(dateFormatReverse) : null}</span>
           );
         }
       },
@@ -251,7 +251,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         dataIndex: 'date_close',
         filteredValue: currentFilters.date_close,
         render: (date) => {
-          return <p>{date ? moment(date).format(dateFormatReverse) : null}</p>;
+          return <p>{date ? dayjs(date).format(dateFormatReverse) : null}</p>;
         },
         filterDropdown: (props) => (
           <FilterRangeDate
@@ -285,13 +285,13 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           <DatePicker
             className={style.customRange}
             defaultValue={
-              record.plan_date ? moment(record.plan_date, dateFormat) : null
+              record.plan_date ? dayjs(record.plan_date, dateFormat) : null
             }
             format={dateFormatReverse}
             onChange={(value) => {
               changeDetail({
                 id: record.id,
-                plan_date: value ? moment(value).format(dateFormat) : null
+                plan_date: value ? dayjs(value).format(dateFormat) : null
               });
             }}
             placeholder="Выберите время"

@@ -1,7 +1,6 @@
 import { fetchGoods, fetchGoodsFilters } from '../../api';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Table } from 'antd';
-import moment from 'moment';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import { dateFormat, dateFormatReverse, names } from '../helpers';
@@ -9,6 +8,9 @@ import PageHeader from '../PageHeader/PageHeader';
 import style from './DashBoard.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import CustomLoading from '../CustomLoading/CustomLoading';
+import dayjs from 'dayjs';
+var isSameOrBefore = require('dayjs/plugin/isSameOrBefore');
+dayjs.extend(isSameOrBefore);
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
@@ -42,11 +44,13 @@ const DashBoard = ({
   const arrDates = useMemo(() => {
     var now = date[0].clone(),
       dates = [];
+    console.log(date);
+    console.log(dayjs(now).isSameOrBefore(date[1]));
 
-    while (now.isSameOrBefore(date[1])) {
-      dates.push(now.format(dateFormat));
-      now.add(1, 'days');
-    }
+    // while (dayjs(now).isSameOrBefore(date[1])) {
+    //   dates.push(now.format(dateFormat));
+    //   now.add(1, 'days');
+    // }
     return dates;
   }, [date]);
 
@@ -86,8 +90,8 @@ const DashBoard = ({
     try {
       setLoading(true);
       const res = await fetchGoods({
-        date_from: moment(date[0]).format(dateFormat),
-        date_to: moment(date[1]).format(dateFormat),
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
         wb_keys: currentWbKey,
         ordering: currentOrdering,
         limit: pagination?.pageSize,
@@ -209,8 +213,8 @@ const DashBoard = ({
       ...arrDates.map((day, i) => {
         return {
           key: i,
-          title: moment(day).format(dateFormatReverse),
-          dataIndex: moment(day).format(dateFormat),
+          title: dayjs(day).format(dateFormatReverse),
+          dataIndex: dayjs(day).format(dateFormat),
           width: 80
         };
       })

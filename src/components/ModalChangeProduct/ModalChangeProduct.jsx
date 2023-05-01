@@ -1,5 +1,5 @@
-import { Alert, Button, Form, Input, Modal, Space, Spin } from 'antd';
-import moment from 'moment';
+import { Alert, Button, Form, Input, Modal, Spin } from 'antd';
+import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { fetchGoodsBackup } from '../../api';
 import { names } from '../helpers';
@@ -159,7 +159,7 @@ const ModalChangeProduct = ({
                   >
                     <div className={style.content}>
                       <span>
-                        {moment(item.run_dt).format('DD.MM.YYYY HH.mm')}
+                        {dayjs(item.run_dt).format('DD.MM.YYYY HH.mm')}
                       </span>
                     </div>
                   </button>

@@ -1,4 +1,4 @@
-import moment from 'moment';
+import dayjs from 'dayjs';
 import { Button, DatePicker, Select } from 'antd';
 import { useState } from 'react';
 import { dateFormatReverse } from '../helpers';
@@ -25,7 +25,8 @@ const PageHeader = ({
   const [openDate, setOpenDate] = useState(false);
 
   const handlerSetDate = async (date) => {
-    setDate([moment().subtract(date, 'days'), moment().subtract(1, 'days')]);
+    console.log(date);
+    setDate([dayjs().subtract(date, 'days'), dayjs().subtract(1, 'days')]);
     setOpenDate(false);
   };
 
@@ -37,13 +38,13 @@ const PageHeader = ({
 
           <RangePicker
             value={[
-              date ? moment(date[0], dateFormatReverse) : null,
-              date ? moment(date[1], dateFormatReverse) : null
+              date ? dayjs(date[0], dateFormatReverse) : null,
+              date ? dayjs(date[1], dateFormatReverse) : null
             ]}
             open={openDate}
             allowClear={false}
             disabledDate={(current) =>
-              current && current > moment().subtract(1, 'days')
+              current && current > dayjs().subtract(1, 'days')
             }
             width={260}
             onOpenChange={setOpenDate}

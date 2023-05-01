@@ -1,5 +1,5 @@
 import { Button, DatePicker, Space } from 'antd';
-import moment from 'moment';
+import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { dateFormat, dateFormatReverse } from './helpers';
 const { RangePicker } = DatePicker;
@@ -27,13 +27,13 @@ const FilterRangeDate = ({
       <Space direction="vertical">
         <RangePicker
           value={[
-            value[0] ? moment(value[0], dateFormat) : null,
-            value[1] ? moment(value[1], dateFormat) : null
+            value[0] ? dayjs(value[0], dateFormat) : null,
+            value[1] ? dayjs(value[1], dateFormat) : null
           ]}
           disabledDate={(current) => {
             return (
-              current < moment(min, dateFormat) ||
-              current > moment(max, dateFormat)
+              current < dayjs(min, dateFormat) ||
+              current > dayjs(max, dateFormat)
             );
           }}
           format={dateFormatReverse}
