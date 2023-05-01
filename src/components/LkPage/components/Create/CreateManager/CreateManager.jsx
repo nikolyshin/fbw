@@ -9,7 +9,7 @@ const CreateManager = ({ open, onCreate, onCancel, companiesWbKeys }) => {
 
   return (
     <Modal
-      visible={open}
+      open={open}
       title="Создание нового пользователя"
       okText="Создать"
       width={700}

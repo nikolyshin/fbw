@@ -201,7 +201,6 @@ const FormWbKeys = ({
           )}
         </Form.List>
       </Form>
-
       <CreateWbKey
         open={openCreate}
         onCreate={createWbKeys}
@@ -209,7 +208,6 @@ const FormWbKeys = ({
           setOpenCreate(false);
         }}
       />
-
       <ModalSuccess
         show={openModal}
         setShow={setOpenModal}
@@ -217,7 +215,7 @@ const FormWbKeys = ({
       />
       <Modal
         title="Удаление кабинета"
-        visible={openModalopenModalDelete}
+        open={openModalopenModalDelete}
         onOk={openModalDelete}
         onCancel={() => setOpenModalDelete(false)}
       >

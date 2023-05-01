@@ -12,12 +12,7 @@ const ModalError = ({ show, setShow, title = '', subtitle = '' }) => {
 
   return (
     <>
-      <Modal
-        footer={null}
-        visible={show}
-        onOk={handleOk}
-        onCancel={handleCancel}
-      >
+      <Modal footer={null} open={show} onOk={handleOk} onCancel={handleCancel}>
         <Result
           status="error"
           title={title}

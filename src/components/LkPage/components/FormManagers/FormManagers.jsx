@@ -243,7 +243,6 @@ const FormManagers = ({
           )}
         </Form.List>
       </Form>
-
       <CreateManager
         open={openCreate}
         onCreate={createManager}
@@ -259,7 +258,7 @@ const FormManagers = ({
       />
       <Modal
         title="Удаление пользователя"
-        visible={openModalDelete}
+        open={openModalDelete}
         onOk={deleteManager}
         onCancel={() => setOpenModalDelete(false)}
       >

@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom';
 
-import 'antd/dist/antd.css';
+// import 'antd/dist/antd.css';
+
+
 import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';

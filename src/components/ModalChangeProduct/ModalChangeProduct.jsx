@@ -109,7 +109,7 @@ const ModalChangeProduct = ({
   return (
     <Modal
       width={680}
-      visible={visible}
+      open={visible}
       title={step === 0 ? 'Изменение товара' : 'Драфт товара'}
       okText={step === 0 ? 'Изменить' : 'Отправить повторно'}
       cancelText="Отмена"

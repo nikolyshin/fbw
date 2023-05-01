@@ -7,7 +7,7 @@ const CreateWbKey = ({ open, onCreate, onCancel }) => {
 
   return (
     <Modal
-      visible={open}
+      open={open}
       title="Создание нового пользователя"
       okText="Создать"
       width={700}

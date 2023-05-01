@@ -19,12 +19,7 @@ const ModalSuccess = ({
   };
 
   return (
-    <Modal
-      footer={false}
-      visible={show}
-      onOk={handleOk}
-      onCancel={handleCancel}
-    >
+    <Modal footer={false} open={show} onOk={handleOk} onCancel={handleCancel}>
       <div className={style.main}>
         {type === 'success' ? <LogoSuccess /> : <LogoError />}
         <p className={style.title}>{title}</p>

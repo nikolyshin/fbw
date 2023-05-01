@@ -18,7 +18,7 @@ const ModalLogout = ({ show, setShow }) => {
   return (
     <Modal
       title="Выход из профиля"
-      visible={show}
+      open={show}
       onOk={handleOk}
       onCancel={handleCancel}
     >

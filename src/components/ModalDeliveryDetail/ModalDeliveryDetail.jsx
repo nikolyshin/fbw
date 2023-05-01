@@ -83,7 +83,7 @@ const ModalDeliveryDetail = ({
         width={1000}
         title="Список поставок"
         footer={null}
-        visible={show}
+        open={show}
         onOk={handleOk}
         onCancel={handleCancel}
       >
