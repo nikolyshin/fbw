@@ -2,8 +2,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 27px;
-  margin-bottom: 24px;
+  margin-top: 19px;
+  margin-bottom: 14px;
 }
 
 .input {
@@ -26,16 +26,13 @@
   margin: 10px 0;
 }
 
-.boxLimits {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
 .elementTitle {
-  font-size: 14px;
-  color: #000000;
-  margin-bottom: 10px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 16px;
+  color: #272b32;
+  margin-bottom: 7px;
 }
 
 .left,
@@ -50,30 +47,4 @@
   flex-direction: column;
 }
 
-.progressWrapper {
-  display: flex;
-  gap: 8px;
-}
 
-.progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 46px;
-  border-radius: 5px;
-  color: white;
-}
-
-.wrapperLastUpdate {
-  height: 46px;
-  display: flex;
-  align-items: center;
-  background: #e8e8e8;
-  border-radius: 5px;
-  box-sizing: border-box;
-  font-size: 14px;
-  color: #000000;
-  opacity: 0.6;
-  padding: 0 16px;
-}

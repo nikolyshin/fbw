@@ -1,0 +1,41 @@
+.rest {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 10px;
+  background: rgba(72, 86, 106, 0.05);
+  border: 1.5px solid rgba(72, 86, 106, 0.25);
+  border-radius: 8px;
+
+  .title {
+    font-weight: 500;
+    font-size: 13px;
+    color: #48566a;
+  }
+
+  .progressWrapper {
+    display: flex;
+    gap: 4px;
+  }
+
+  .boxLimits {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 10px;
+    line-height: 130%;
+    padding: 4px;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+  }
+}

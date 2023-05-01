@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ReactComponent as DeliveryIcon } from './img/delivery.svg';
+import { ReactComponent as ProfileIcon } from './img/profile.svg';
 import { ReactComponent as StatsIcon } from './img/stats.svg';
 import { ReactComponent as GoodListIcon } from './img/goodList.svg';
 import { ReactComponent as DashBoardIcon } from './img/dashBoard.svg';
@@ -40,7 +41,7 @@ const AppHeader = ({ user }) => {
     {
       text: 'Личный кабинет',
       key: 'lk',
-      img: <DeliveryIcon />,
+      img: <ProfileIcon />,
       link: '/lk'
     }
   ];

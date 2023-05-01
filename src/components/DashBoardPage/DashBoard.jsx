@@ -34,7 +34,7 @@ const DashBoard = ({
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || {
       current: 1,
-      pageSize: 10,
+      pageSize: 50,
       showSizeChanger: true
     }
   );

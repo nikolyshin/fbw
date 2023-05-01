@@ -17,6 +17,7 @@ import Plane from './components/PlanePage/Plane';
 
 import './App.scss';
 import 'moment/locale/ru';
+import Footer from './components/Footer/Footer';
 
 moment.locale('ru');
 
@@ -124,6 +125,7 @@ const App = () => {
           </Routes>
         )}
       </main>
+      <Footer currentWbKey={currentWbKey} />
     </section>
   );
 };

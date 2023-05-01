@@ -15,6 +15,7 @@ import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import CustomLoading from '../CustomLoading/CustomLoading';
+import Rest from './components/Rest/Rest';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
@@ -32,7 +33,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || {
       current: 1,
-      pageSize: 10,
+      pageSize: 50,
       showSizeChanger: true
     }
   );
@@ -487,6 +488,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         <Button type="primary" onClick={createIncomes}>
           Создать отгрузку
         </Button>
+        <Rest />
       </div>
 
       <PageHeader
