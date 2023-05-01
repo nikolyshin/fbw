@@ -4,8 +4,8 @@
   "private": true,
   "homepage": "https://app.mp-log.ru",
   "dependencies": {
-    "@ant-design/icons": "^4.7.0",
-    "antd": "^4.22.4",
+    "@ant-design/icons": "^5.0.1",
+    "antd": "^5.4.6",
     "axios": "^0.27.2",
     "dayjs": "^1.11.7",
     "js-cookie": "^3.0.5",
