@@ -564,7 +564,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         }}
         sortDirections={['descend', 'ascend']}
         size="small"
-        scroll={{ x: 0 }}
+        scroll={{ x: 0, y: 'calc(100vh - 500px)' }}
         sticky={{ offsetHeader: 0 }}
         pagination={pagination}
         onChange={setCurrentData}

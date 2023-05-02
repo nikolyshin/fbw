@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ReactComponent as DeliveryIcon } from './img/delivery.svg';
+import { ReactComponent as Logo } from './img/logo.svg';
 import { ReactComponent as ProfileIcon } from './img/profile.svg';
 import { ReactComponent as StatsIcon } from './img/stats.svg';
 import { ReactComponent as GoodListIcon } from './img/goodList.svg';
@@ -50,10 +51,8 @@ const AppHeader = ({ user }) => {
     <>
       <ModalLogout show={isModalVisible} setShow={setIsModalVisible} />
       <div className={style.wrapper}>
-        <div className={style.user}>
-          <img src="/logo.png" alt="main logo" width={100} />
-          {user?.username}
-        </div>
+        <Logo />
+
         <div className={style.buttonsWrapper}>
           {menuItems.map((item) => (
             <ButtonHeader
@@ -64,18 +63,18 @@ const AppHeader = ({ user }) => {
             />
           ))}
         </div>
-
-        <button
-          className={style.buttonLogout}
-          onClick={() => {
-            setIsModalVisible(true);
-          }}
-        >
-          <div className={style.content}>
+        <div className={style.rightWrapper}>
+          <span className={style.user}>{user?.username}</span>
+          <button
+            className={style.buttonLogout}
+            onClick={() => {
+              setIsModalVisible(true);
+            }}
+          >
             <LogoutIcon />
-            <span> Выйти</span>
-          </div>
-        </button>
+            <span>Выйти</span>
+          </button>
+        </div>
       </div>
     </>
   );

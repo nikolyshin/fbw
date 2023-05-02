@@ -376,7 +376,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           columns: columnsSelect,
           setColumns: setColumnsSelect
         })}
-        scroll={{ x: 0 }}
+        scroll={{ x: 0, y: 'calc(100vh - 400px)' }}
         dataSource={goods}
         pagination={pagination}
         onChange={setCurrentData}

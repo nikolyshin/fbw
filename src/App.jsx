@@ -122,7 +122,7 @@ const App = () => {
           </Routes>
         )}
       </main>
-      <Footer currentWbKey={currentWbKey} />
+      {/* <Footer currentWbKey={currentWbKey} /> */}
     </section>
   );
 };

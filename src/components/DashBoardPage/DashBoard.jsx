@@ -239,7 +239,7 @@ const DashBoard = ({
           indicator: <CustomLoading />
         }}
         size="small"
-        scroll={{ x: 0 }}
+        scroll={{ x: 0, y:"calc(100vh - 400px)"}}
         components={{
           header: {
             cell: ResizableTitle

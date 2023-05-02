@@ -386,7 +386,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           columns: columnsSelect,
           setColumns: setColumnsSelect
         })}
-        scroll={{ x: 0 }}
+        scroll={{ x: 0, y: 'calc(100vh - 400px)' }}
         dataSource={goods}
         sticky={{ offsetHeader: 100 }}
         pagination={pagination}
