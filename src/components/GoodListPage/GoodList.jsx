@@ -8,7 +8,7 @@ import { Table } from 'antd';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import FilterRange from '../FilterRange';
-import { names } from '../helpers';
+import { defaultPagination, names } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './GoodList.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -36,11 +36,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   );
   const [currentOrdering, setCurrentOrdering] = useState(null);
   const [pagination, setPagination] = useState(
-    JSON.parse(localStorage.getItem(paginationSave)) || {
-      current: 1,
-      pageSize: 50,
-      showSizeChanger: true
-    }
+    JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
 
   const [columns, setColumns] = useState([]);

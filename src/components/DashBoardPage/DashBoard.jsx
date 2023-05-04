@@ -3,7 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Table } from 'antd';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
-import { dateFormat, dateFormatReverse, names } from '../helpers';
+import {
+  dateFormat,
+  dateFormatReverse,
+  defaultPagination,
+  names
+} from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './DashBoard.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -32,11 +37,7 @@ const DashBoard = ({
   const [columns, setColumns] = useState([]);
   const [columnsSelect, setColumnsSelect] = useState([]);
   const [pagination, setPagination] = useState(
-    JSON.parse(localStorage.getItem(paginationSave)) || {
-      current: 1,
-      pageSize: 50,
-      showSizeChanger: true
-    }
+    JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
 
   const arrDates = useMemo(() => {
@@ -239,7 +240,7 @@ const DashBoard = ({
           indicator: <CustomLoading />
         }}
         size="small"
-        scroll={{ x: 0, y:"calc(100vh - 400px)"}}
+        scroll={{ x: 0, y: 'calc(100vh - 400px)' }}
         components={{
           header: {
             cell: ResizableTitle

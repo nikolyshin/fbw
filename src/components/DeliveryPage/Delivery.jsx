@@ -8,7 +8,12 @@ import {
 import React, { useEffect, useRef, useState } from 'react';
 import { Table, Select, DatePicker, InputNumber, Popconfirm } from 'antd';
 import FilterRangeDate from '../FilterRangeDate';
-import { dateFormat, dateFormatReverse, names } from '../helpers';
+import {
+  dateFormat,
+  dateFormatReverse,
+  defaultPagination,
+  names
+} from '../helpers';
 import ModalDeliveryDetail from '../ModalDeliveryDetail/ModalDeliveryDetail';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
@@ -39,11 +44,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   );
   const [currentOrdering, setCurrentOrdering] = useState(null);
   const [pagination, setPagination] = useState(
-    JSON.parse(localStorage.getItem(paginationSave)) || {
-      current: 1,
-      pageSize: 50,
-      showSizeChanger: true
-    }
+    JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
 
   const getDetail = async (id) => {

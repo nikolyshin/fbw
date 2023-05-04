@@ -1,7 +1,7 @@
 import { Button, Form, Input, Modal, Select } from 'antd';
 import { useRef, useState } from 'react';
 
-import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
+import { CloseOutlined, CheckOutlined, PlusOutlined } from '@ant-design/icons';
 import style from './FormManagers.module.scss';
 import { useForm } from 'antd/lib/form/Form';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
@@ -218,9 +218,9 @@ const FormManagers = ({
                     <Button
                       icon={
                         <CheckOutlined
-                          style={{
-                            color: 'white'
-                          }}
+                        // style={{
+                        //   color: 'white'
+                        // }}
                         />
                       }
                       onClick={() => {
@@ -244,8 +244,11 @@ const FormManagers = ({
                 </div>
               ))}
               <Form.Item>
-                <Button onClick={() => setOpenCreate(true)}>
-                  + Добавить менеджера
+                <Button
+                  icon={<PlusOutlined />}
+                  onClick={() => setOpenCreate(true)}
+                >
+                  Добавить менеджера
                 </Button>
               </Form.Item>
             </div>

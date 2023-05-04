@@ -140,7 +140,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
           </div>
 
           <Form.Item>
-            <Button className={style.button} type="primary" htmlType="submit">
+            <Button className={style.button} htmlType="submit">
               Сохранить изменения
             </Button>
           </Form.Item>

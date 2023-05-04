@@ -10,7 +10,7 @@ import React, { useEffect, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
-import { dateFormat, names } from '../helpers';
+import { dateFormat, defaultPagination, names } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -31,11 +31,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   );
   const [currentOrdering, setCurrentOrdering] = useState(null);
   const [pagination, setPagination] = useState(
-    JSON.parse(localStorage.getItem(paginationSave)) || {
-      current: 1,
-      pageSize: 50,
-      showSizeChanger: true
-    }
+    JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
 
   const [loading, setLoading] = useState(false);

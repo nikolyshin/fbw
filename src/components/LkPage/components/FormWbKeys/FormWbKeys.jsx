@@ -1,7 +1,7 @@
 import { Button, Form, Input, Modal } from 'antd';
 import { useRef, useState } from 'react';
 
-import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
+import { CloseOutlined, CheckOutlined, PlusOutlined } from '@ant-design/icons';
 import style from './FormWbKeys.module.scss';
 import { useForm } from 'antd/lib/form/Form';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
@@ -177,9 +177,9 @@ const FormWbKeys = ({
                     <Button
                       icon={
                         <CheckOutlined
-                          style={{
-                            color: 'white'
-                          }}
+                        // style={{
+                        //   color: 'white'
+                        // }}
                         />
                       }
                       onClick={() => {
@@ -204,8 +204,11 @@ const FormWbKeys = ({
               ))}
 
               <Form.Item>
-                <Button onClick={() => setOpenCreate(true)}>
-                  + Добавить кабинет
+                <Button
+                  icon={<PlusOutlined />}
+                  onClick={() => setOpenCreate(true)}
+                >
+                  Добавить кабинет
                 </Button>
               </Form.Item>
             </div>
