@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
-import { Button, DatePicker, Select } from 'antd';
+import { Button, DatePicker, Popover, Select } from 'antd';
+import { ReactComponent as QuestionIcon } from './img/question.svg';
 import { useState } from 'react';
 import { dateFormatReverse } from '../helpers';
 import style from './PageHeader.module.scss';
@@ -25,7 +26,6 @@ const PageHeader = ({
   const [openDate, setOpenDate] = useState(false);
 
   const handlerSetDate = async (date) => {
-    console.log(date);
     setDate([dayjs().subtract(date, 'days'), dayjs().subtract(1, 'days')]);
     setOpenDate(false);
   };
@@ -34,7 +34,12 @@ const PageHeader = ({
     <div className={style.container}>
       <div className={style.left}>
         <div className={style.wrapper}>
-          <span className={style.elementTitle}>Период анализа</span>
+          <div className={style.title}>
+            Период анализа
+            <Popover content="контент может быть html" title="Title">
+              <QuestionIcon className={style.question} />
+            </Popover>
+          </div>
 
           <RangePicker
             value={[
@@ -92,7 +97,12 @@ const PageHeader = ({
           />
         </div>
         <div className={style.wrapper}>
-          <span className={style.elementTitle}>Список поставщиков</span>
+          <span className={style.title}>
+            Список поставщиков{' '}
+            <Popover content="контент может быть html" title="Title">
+              <QuestionIcon className={style.question} />
+            </Popover>
+          </span>
           <Select
             mode="multiple"
             maxTagCount={0}
@@ -118,8 +128,8 @@ const PageHeader = ({
       </div>
 
       <div className={style.right}>
-        <div className={style.wrapper}>
-          <span className={style.elementTitle}>Фильтр столбцов</span>
+        <div className={style.wrapperRow}>
+          <span className={style.title}>Столбцы:</span>
           <SelectColumns
             loading={loadingColumns}
             columnsAll={columnsAll}
@@ -127,10 +137,10 @@ const PageHeader = ({
             setColumnsSelect={setColumnsSelect}
           />
         </div>
-        <div className={style.wrapper}>
+        <div className={style.wrapperRow}>
           {columnsAll2 && (
             <>
-              <span className={style.elementTitle}>Выбрать склад</span>
+              <span className={style.title}>Склады:</span>
               <SelectColumns
                 loading={loadingColumns}
                 columnsAll={columnsAll2}

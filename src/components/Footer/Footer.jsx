@@ -41,6 +41,9 @@ const Footer = ({ currentWbKey }) => {
 
   return (
     <footer className={style.wrapper}>
+      <span className={style.copiright}>
+        MP-LOG ©{new Date().getFullYear()}
+      </span>
       <div className={style.lastUpdate}>
         <span className={style.title}>Последнее обновление:</span>
         <span className={style.text}>

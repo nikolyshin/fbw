@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   height: 48px;
-  justify-content: flex-end;
+  justify-content: space-between;
 }
 
 .lastUpdate {
@@ -21,6 +21,13 @@
   font-weight: 500;
   font-size: 10px;
   line-height: 12px;
+  color: #f2f2f2;
+  opacity: 0.6;
+}
+
+.copiright {
+  font-weight: 500;
+  font-size: 10px;
   color: #f2f2f2;
   opacity: 0.6;
 }

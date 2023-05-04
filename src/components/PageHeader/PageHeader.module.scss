@@ -1,9 +1,18 @@
 .container {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   margin-top: 19px;
   margin-bottom: 14px;
+}
+
+.title {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 14px;
+  color: #272b32;
 }
 
 .input {
@@ -26,15 +35,6 @@
   margin: 10px 0;
 }
 
-.elementTitle {
-  font-style: normal;
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 16px;
-  color: #272b32;
-  margin-bottom: 7px;
-}
-
 .left,
 .right {
   display: flex;
@@ -45,6 +45,17 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  .title {
+    margin-bottom: 7px;
+  }
 }
 
+.wrapperRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
+.question {
+  cursor: pointer;
+}

@@ -485,10 +485,12 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     <>
       <div className={style.titleWrapper}>
         <h1>Планирование</h1>
-        <Button type="primary" onClick={createIncomes}>
-          Создать отгрузку
-        </Button>
-        <Rest />
+        <div className={style.right}>
+          <Button type="primary" onClick={createIncomes}>
+            Создать отгрузку
+          </Button>
+          <Rest />
+        </div>
       </div>
 
       <PageHeader
