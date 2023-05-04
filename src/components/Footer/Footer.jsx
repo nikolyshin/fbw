@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import style from './Footer.module.scss';
 import { dateTimeFormat } from '../helpers';
 import { useLocation } from 'react-router-dom';
+import { useCookies } from 'react-cookie';
 
 const import_statuses = {
   '/': 'SALES_IMPORT',
@@ -15,6 +16,7 @@ const import_statuses = {
 const Footer = ({ currentWbKey }) => {
   let router = useLocation();
   const [status, setStatus] = useState([]);
+  const [cookie] = useCookies(['token']);
 
   const getStatus = async ({ type }) => {
     try {
@@ -36,7 +38,9 @@ const Footer = ({ currentWbKey }) => {
   };
 
   useEffect(() => {
-    getStatus({ type: import_statuses[router.pathname || '/'] });
+    if (cookie.token) {
+      getStatus({ type: import_statuses[router.pathname || '/'] });
+    }
   }, [router, currentWbKey]);
 
   return (
@@ -44,12 +48,12 @@ const Footer = ({ currentWbKey }) => {
       <span className={style.copiright}>
         MP-LOG ©{new Date().getFullYear()}
       </span>
-      <div className={style.lastUpdate}>
-        <span className={style.title}>Последнее обновление:</span>
-        <span className={style.text}>
+      <span className={style.lastUpdate}>
+        Последнее обновление:
+        <p className={style.text}>
           {dayjs(status.run_dt).format(dateTimeFormat)}
-        </span>
-      </div>
+        </p>
+      </span>
     </footer>
   );
 };
