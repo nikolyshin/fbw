@@ -1,6 +1,7 @@
 export const dateFormatReverse = 'DD-MM-YYYY';
 export const dateTimeFormat = 'DD-MM-YYYY HH:mm:ss';
 export const dateFormat = 'YYYY-MM-DD';
+export const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
 export const names = {
   category: 'Категория',
   brand: 'Бренд',
