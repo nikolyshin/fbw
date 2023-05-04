@@ -109,8 +109,6 @@ const PageHeader = ({
             maxTagPlaceholder={(data) => `Выбрано: ${data.length}`}
             showArrow
             showSearch={false}
-            bordered={false}
-            className="customSelect"
             defaultValue={currentWbKey}
             placeholder="Выберите из списка"
             style={{

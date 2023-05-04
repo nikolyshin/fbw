@@ -1,7 +1,7 @@
 import { Button, Form, Input, Modal } from 'antd';
 import { useRef, useState } from 'react';
 
-import { CloseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
+import { CloseOutlined, CheckOutlined } from '@ant-design/icons';
 import style from './FormWbKeys.module.scss';
 import { useForm } from 'antd/lib/form/Form';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
@@ -156,23 +156,32 @@ const FormWbKeys = ({
                     </Form.Item>
                   </div>
                   <div className={style.buttonsWrapper}>
-                    <CloseCircleOutlined
-                      style={{
-                        color: '#D7271C',
-                        fontSize: 23
-                      }}
+                    <Button
+                      danger
                       onClick={() => {
                         setOpenModalDelete(true);
                         currentWbKeyRef.current = form.getFieldsValue(
                           field.name
                         ).wbKeys[field.name].id;
                       }}
-                    />
-                    <CheckCircleOutlined
-                      style={{
-                        color: 'green',
-                        fontSize: 23
-                      }}
+                      icon={
+                        <CloseOutlined
+                          style={{
+                            color: '#D7271C'
+                          }}
+                        />
+                      }
+                    >
+                      Удалить
+                    </Button>
+                    <Button
+                      icon={
+                        <CheckOutlined
+                          style={{
+                            color: 'white'
+                          }}
+                        />
+                      }
                       onClick={() => {
                         form
                           .validateFields()
@@ -187,14 +196,16 @@ const FormWbKeys = ({
                             console.log('Validate Failed:', info);
                           });
                       }}
-                    />
+                    >
+                      Сохранить
+                    </Button>
                   </div>
                 </div>
               ))}
 
               <Form.Item>
-                <Button type="primary" onClick={() => setOpenCreate(true)}>
-                  + кабинет
+                <Button onClick={() => setOpenCreate(true)}>
+                  + Добавить кабинет
                 </Button>
               </Form.Item>
             </div>

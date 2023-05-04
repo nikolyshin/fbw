@@ -38,8 +38,9 @@ const Rest = () => {
           <SettingsIcon />
           <span className={style.title}>Лимиты остатков</span>
           <div className={style.progressWrapper}>
-            {limits.map((item, i) => (
+            {limits.map((item) => (
               <div
+                key={item}
                 style={{ backgroundColor: companies[`${item}_color`] }}
                 className={style.progress}
               >

@@ -12,7 +12,26 @@ root.render(
   <React.StrictMode>
     <CookiesProvider>
       <BrowserRouter>
-        <ConfigProvider locale={locale}>
+        <ConfigProvider
+          locale={locale}
+          theme={{
+            components: {
+              Select: { colorBorder: 'transparent' },
+              InputNumber: { colorBorder: 'transparent' },
+              DatePicker: { colorBorder: 'transparent' },
+              Table: { fontSize: 10 }
+            },
+            token: {
+              fontFamily: 'Inter',
+              colorPrimary: '#48566A',
+              borderRadius: 8,
+              colorPrimaryHover: '#D4D19D',
+              colorBgTextHover: '#272B32',
+              controlHeight: 38,
+              colorError: 'rgba(215, 39, 28, 0.15)'
+            }
+          }}
+        >
           <App />
         </ConfigProvider>
       </BrowserRouter>

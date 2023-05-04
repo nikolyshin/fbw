@@ -8,7 +8,7 @@ const PageNotFound = () => (
     <Logo404 />
     <h1 className={style.title}>Страница не найдена</h1>
     <Link to="/">
-      <Button type="primary" text="Вернуться на главную" />
+      <Button type="primary">Вернуться на главную</Button>
     </Link>
   </div>
 );

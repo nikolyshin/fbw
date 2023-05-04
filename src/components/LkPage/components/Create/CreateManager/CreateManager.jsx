@@ -92,9 +92,7 @@ const CreateManager = ({ open, onCreate, onCancel, companiesWbKeys }) => {
                   return `Выбрано: ${data.length}`;
                 }}
                 showArrow
-                showSearch={false}
-                bordered={false}
-                className="customSelect"
+                showSearch={false}         
                 placeholder="Выберите из списка"
                 style={{
                   width: 200

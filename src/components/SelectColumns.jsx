@@ -11,7 +11,6 @@ const SelectColumns = ({
   return (
     <Select
       mode="multiple"
-      className="customSelect"
       maxTagCount={0}
       maxTagPlaceholder={(data) => {
         return `Выбрано: ${data.length}`;
@@ -20,11 +19,9 @@ const SelectColumns = ({
       allowClear
       showArrow
       showSearch={false}
-      bordered={false}
       value={columnsSelect.map((item) => item.dataIndex)}
       placeholder="Выбрать столбцы"
       style={{
-        fontSize: '13px',
         width: 180
       }}
       onChange={(value) => {

@@ -17,12 +17,6 @@ const ModalError = ({ show, setShow, title = '', subtitle = '' }) => {
           status="error"
           title={title}
           subTitle={subtitle}
-          // extra={[
-          //   <Button type="primary" key="console">
-          //     Go Console
-          //   </Button>,
-          //   <Button key="buy">Buy Again</Button>
-          // ]}
         />
       </Modal>
     </>

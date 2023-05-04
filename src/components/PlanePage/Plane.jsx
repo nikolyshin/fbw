@@ -515,7 +515,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             <div className={style.inputWrapper}>
               <InputNumber
                 controls={false}
-                bordered={false}
                 style={{ width: '60px' }}
                 min={0}
                 defaultValue={surcharge}
@@ -536,7 +535,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             <InputNumber
               controls={false}
               style={{ width: '60px' }}
-              bordered={false}
               min={0}
               value={planIncomes}
               onBlur={(e) => {

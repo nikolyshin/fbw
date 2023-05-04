@@ -48,6 +48,7 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
       }}
     >
       <div className={style.infoBlock}>
+        <div className={style.attention}>i</div>
         Чтобы не пропустить когда товар закончится, вы можете задать лимиты для
         остатков на складе. Каждому лимиту соответствует свой цвет. Если
         значение в этих ячейках в таблице больше этого значения, то ячейка
@@ -56,8 +57,8 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
       <div className={style.blockForChange}>
         <p className={style.title}>Изменить лимиты:</p>
         <Form form={form} autoComplete="off" className={style.list}>
-          {limits.map((item, i) => (
-            <div key={i} className={style.element}>
+          {limits.map((item) => (
+            <div key={item} className={style.element}>
               <Form.Item
                 name={`${item}`}
                 rules={[
@@ -68,10 +69,15 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
                 ]}
                 initialValue={companies[item]}
               >
-                <InputNumber min={0} />
+                <InputNumber
+                  controls={false}
+                  min={0}
+                  style={{ width: '70px' }}
+                  bordered={false}
+                />
               </Form.Item>
               <div
-                className={style.progress}
+                className={style.color}
                 style={{ backgroundColor: companies[`${item}_color`] }}
               />
             </div>

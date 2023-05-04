@@ -309,8 +309,6 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         }),
         render: (_, record) => (
           <Select
-            bordered={false}
-            className={style.customSelect}
             defaultValue={record.status}
             placeholder="Выберите статус"
             style={{

@@ -36,6 +36,7 @@ p {
   border-radius: 14px;
   padding: 14px 22px;
   flex: auto;
+  overflow-y: auto;
 }
 
 .ant-spin {
@@ -77,16 +78,6 @@ p {
   }
 }
 
-.ant-select {
-  height: 46px;
-  background: #ffffff;
-  border-radius: 5px !important;
-
-  .ant-select-selector {
-    height: 46px;
-  }
-}
-
 .rc-virtual-list {
   .ant-select-item {
     min-height: auto;
@@ -113,48 +104,6 @@ p {
   .ant-select-item-option-state {
     display: none;
   }
-}
-
-.ant-btn {
-  height: 46px;
-  border-radius: 5px;
-}
-
-.ant-btn-primary {
-  background: #48566a;
-  color: #ffffff;
-  border: none;
-  &:hover,
-  &:focus {
-    border: none;
-    background: #25364e;
-  }
-}
-
-.ant-btn-default {
-  border: 2px solid #48566a;
-  color: #48566a;
-  &:hover,
-  &:focus {
-    opacity: 0.2;
-    border: 2px solid #48566a;
-    color: #48566a;
-  }
-}
-
-.company {
-  background: #fff;
-  padding: 24px;
-}
-
-.ant-picker {
-  height: 46px;
-  background: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-size: 14px;
-  line-height: 17px;
-  color: #000000;
 }
 
 .ant-form-item {
@@ -196,19 +145,9 @@ p {
   }
 }
 
-.inputLogin {
-  height: 40px;
-  background: rgba(72, 86, 106, 0.15);
-  border-radius: 5px;
-  input {
-    background: rgba(72, 86, 106, -0.15);
-  }
-}
-
 .ant-input-status-error {
   background: rgba(215, 39, 28, 0.15) !important;
   border: 1px solid rgba(215, 39, 28, 0.2) !important;
-  border-radius: 5px;
 }
 
 .ant-table {
@@ -283,9 +222,6 @@ p {
   cursor: col-resize;
 }
 
-.ant-spin-dot {
-}
-
 .ant-table-thead > tr:not(:last-child) > th[colspan] {
   padding: 4px 2px 0px 2px;
 }
@@ -318,8 +254,4 @@ p {
 
 .ant-table-sticky-scroll-bar {
   background-color: #48566a;
-}
-
-h1 {
-  font-size: 32px;
 }
