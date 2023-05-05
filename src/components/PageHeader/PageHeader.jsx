@@ -1,10 +1,15 @@
 import dayjs from 'dayjs';
-import { Button, DatePicker, Popover, Select } from 'antd';
-import { ReactComponent as QuestionIcon } from './img/question.svg';
+import { Button, DatePicker, InputNumber, Popover, Select } from 'antd';
 import { useState } from 'react';
 import { dateFormatReverse } from '../helpers';
 import style from './PageHeader.module.scss';
 import SelectColumns from '../SelectColumns';
+import {
+  fetchGetCompaniesSurcharge,
+  fetchPatchCompaniesSurcharge
+} from '../../api';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const { RangePicker } = DatePicker;
 const { Option } = Select;
@@ -21,14 +26,60 @@ const PageHeader = ({
   setColumnsSelect,
   columnsAll2 = null,
   columnsSelect2,
-  setColumnsSelect2
+  setColumnsSelect2,
+  surcharge,
+  setSurcharge,
+  planIncomes,
+  setPlanIncomes
 }) => {
+  let router = useLocation();
   const [openDate, setOpenDate] = useState(false);
+  const [loadingIncomes, setLoadingIncomes] = useState(false);
+  const [loadingSurcharge, setLoadingSurcharge] = useState(false);
+  const [error, setError] = useState('');
 
   const handlerSetDate = async (date) => {
     setDate([dayjs().subtract(date, 'days'), dayjs().subtract(1, 'days')]);
     setOpenDate(false);
   };
+
+  const sendSurcharge = async (data) => {
+    try {
+      setLoadingSurcharge(true);
+      const res = await fetchPatchCompaniesSurcharge(data);
+      if (res.status === 200) {
+        setSurcharge(res.data.value);
+      } else {
+        setError(...Object.values(res.data));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingSurcharge(false);
+    }
+  };
+
+  const getSurcharge = async () => {
+    try {
+      setLoadingIncomes(true);
+      const res = await fetchGetCompaniesSurcharge();
+      if (res.status === 200) {
+        setSurcharge(res.data.value);
+      } else {
+        setError(...Object.values(res.data));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingIncomes(false);
+    }
+  };
+
+  useEffect(() => {
+    if (router.pathname === '/stats') {
+      getSurcharge();
+    }
+  }, [router]);
 
   return (
     <div className={style.container}>
@@ -37,7 +88,7 @@ const PageHeader = ({
           <div className={style.title}>
             Период анализа
             <Popover content="контент может быть html" title="Title">
-              <QuestionIcon className={style.question} />
+              <div className={style.question}>?</div>
             </Popover>
           </div>
 
@@ -100,7 +151,7 @@ const PageHeader = ({
           <span className={style.title}>
             Список поставщиков{' '}
             <Popover content="контент может быть html" title="Title">
-              <QuestionIcon className={style.question} />
+              <div className={style.question}>?</div>
             </Popover>
           </span>
           <Select
@@ -123,6 +174,67 @@ const PageHeader = ({
             ))}
           </Select>
         </div>
+
+        {router.pathname === '/stats' && surcharge !== null && (
+          <div className={style.wrapper}>
+            <span className={style.title}>
+              Надбавка:{' '}
+              <Popover content="контент может быть html" title="Title">
+                <div className={style.question}>?</div>
+              </Popover>
+            </span>
+            <div className={style.inputWrapper}>
+              <InputNumber
+                disabled={loadingSurcharge}
+                controls={false}
+                style={{ width: '80px' }}
+                min={0}
+                defaultValue={surcharge}
+                onBlur={(e) => {
+                  sendSurcharge({ value: e.target.value });
+                }}
+                onPressEnter={(e) => {
+                  sendSurcharge({ value: e.target.value });
+                }}
+              />
+              %
+            </div>
+          </div>
+        )}
+        {router.pathname === '/stats' && (
+          <div className={style.wrapper}>
+            <span className={style.title}>
+              Планируем поставку на{' '}
+              <Popover content="контент может быть html" title="Title">
+                <div className={style.question}>?</div>
+              </Popover>
+            </span>
+            <div className={style.inputWrapper}>
+              <InputNumber
+                disabled={loadingIncomes}
+                controls={false}
+                style={{ width: '80px' }}
+                min={0}
+                value={planIncomes}
+                onBlur={(e) => {
+                  localStorage.setItem(
+                    'planIncomes',
+                    JSON.stringify(e.target.value)
+                  );
+                  setPlanIncomes(e.target.value);
+                }}
+                onPressEnter={(e) => {
+                  localStorage.setItem(
+                    'planIncomes',
+                    JSON.stringify(e.target.value)
+                  );
+                  setPlanIncomes(e.target.value);
+                }}
+              />
+              дней
+            </div>
+          </div>
+        )}
       </div>
 
       <div className={style.right}>

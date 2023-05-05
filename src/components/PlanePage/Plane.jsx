@@ -1,7 +1,5 @@
 import {
-  fetchGetCompaniesSurcharge,
   fetchOrdersFilters,
-  fetchPatchCompaniesSurcharge,
   fetchWarehouses,
   fetchWarehousesCreateIncomes,
   fetchWarehousesOrders
@@ -150,38 +148,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     }
   };
 
-  const getSurcharge = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchGetCompaniesSurcharge();
-      if (res.status === 200) {
-        setSurcharge(res.data.value);
-      } else {
-        setError(...Object.values(res.data));
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const sendSurcharge = async (data) => {
-    try {
-      setLoading(true);
-      const res = await fetchPatchCompaniesSurcharge(data);
-      if (res.status === 200) {
-        setSurcharge(res.data.value);
-      } else {
-        setError(...Object.values(res.data));
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const getWarehouses = async () => {
     try {
       setLoadingWh(true);
@@ -201,10 +167,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       setLoadingWh(false);
     }
   };
-
-  useEffect(() => {
-    getSurcharge();
-  }, []);
 
   useEffect(() => {
     getOrders();
@@ -502,56 +464,11 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         columnsAll2={columnsWh}
         columnsSelect2={columnsSelectWh}
         setColumnsSelect2={setColumnsSelectWh}
+        planIncomes={planIncomes}
+        surcharge={surcharge}
+        setPlanIncomes={setPlanIncomes}
+        setSurcharge={setSurcharge}
       />
-
-      <div className={style.subHeader}>
-        {surcharge !== null && (
-          <div className={style.wrapper}>
-            <span>Надбавка:</span>{' '}
-            <div className={style.inputWrapper}>
-              <InputNumber
-                controls={false}
-                style={{ width: '60px' }}
-                min={0}
-                defaultValue={surcharge}
-                onBlur={(e) => {
-                  sendSurcharge({ value: e.target.value });
-                }}
-                onPressEnter={(e) => {
-                  sendSurcharge({ value: e.target.value });
-                }}
-              />
-            </div>{' '}
-            %
-          </div>
-        )}
-        <div className={style.wrapper}>
-          <span>Планируем поставку на</span>{' '}
-          <div className={style.inputWrapper}>
-            <InputNumber
-              controls={false}
-              style={{ width: '60px' }}
-              min={0}
-              value={planIncomes}
-              onBlur={(e) => {
-                localStorage.setItem(
-                  'planIncomes',
-                  JSON.stringify(e.target.value)
-                );
-                setPlanIncomes(e.target.value);
-              }}
-              onPressEnter={(e) => {
-                localStorage.setItem(
-                  'planIncomes',
-                  JSON.stringify(e.target.value)
-                );
-                setPlanIncomes(e.target.value);
-              }}
-            />
-          </div>{' '}
-          дней
-        </div>
-      </div>
 
       <Table
         loading={{

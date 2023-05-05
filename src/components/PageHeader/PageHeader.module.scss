@@ -6,27 +6,14 @@
   margin-bottom: 14px;
 }
 
-.title {
+.title,
+.inputWrapper {
   display: flex;
   gap: 5px;
   align-items: center;
   font-weight: 400;
   font-size: 14px;
   color: #272b32;
-}
-
-.input {
-  height: 46px;
-  width: 260px;
-  background: #ffffff;
-  border-radius: 5px;
-  font-size: 14px;
-  border: none;
-  box-sizing: border-box;
-  line-height: 17px;
-  color: #000000;
-  padding: 14px 16px;
-  opacity: 0.6;
 }
 
 .footerWrapper {
@@ -39,7 +26,7 @@
 .right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
 }
 
 .wrapper {
@@ -57,5 +44,21 @@
 }
 
 .question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  width: 14px;
+  height: 14px;
+  background: #48566a;
+  opacity: 0.4;
+  color: #f2f2f2;
+  border-radius: 50%;
+  font-size: 9px;
+  transition: all 0.2s;
+  &:hover {
+    background: #d4d19d;
+    color: #272b32;
+    opacity: 1;
+  }
 }
