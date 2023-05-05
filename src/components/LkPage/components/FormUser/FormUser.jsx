@@ -1,6 +1,7 @@
 import { Button, Form, Input } from 'antd';
 import { useState } from 'react';
 import { fetchUsersPatch } from '../../../../api';
+import CustomButton from '../../../CustomButton/CustomButton';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './FormUser.module.scss';
 
@@ -140,9 +141,13 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
           </div>
 
           <Form.Item>
-            <Button className={style.button} htmlType="submit">
-              Сохранить изменения
-            </Button>
+            <CustomButton
+              type="primary"
+              className={style.button}
+              color="green"
+              text="Сохранить изменения"
+              htmlType="submit"
+            />
           </Form.Item>
         </Form>
       )}

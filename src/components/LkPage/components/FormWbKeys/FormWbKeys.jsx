@@ -12,6 +12,7 @@ import {
 } from '../../../../api';
 import { useEffect } from 'react';
 import CreateWbKey from '../Create/CreateWbKey/CreateWbKey';
+import CustomButton from '../../../CustomButton/CustomButton';
 
 const FormWbKeys = ({
   user,
@@ -156,8 +157,9 @@ const FormWbKeys = ({
                     </Form.Item>
                   </div>
                   <div className={style.buttonsWrapper}>
-                    <Button
-                      danger
+                    <CustomButton
+                      color='red'
+                      text="Удалить"
                       onClick={() => {
                         setOpenModalDelete(true);
                         currentWbKeyRef.current = form.getFieldsValue(
@@ -171,17 +173,12 @@ const FormWbKeys = ({
                           }}
                         />
                       }
-                    >
-                      Удалить
-                    </Button>
-                    <Button
-                      icon={
-                        <CheckOutlined
-                        // style={{
-                        //   color: 'white'
-                        // }}
-                        />
-                      }
+                    />
+                    <CustomButton
+                      icon={<CheckOutlined />}
+                      color="green"
+                      type="primary"
+                      text="Сохранить"
                       onClick={() => {
                         form
                           .validateFields()
@@ -196,9 +193,7 @@ const FormWbKeys = ({
                             console.log('Validate Failed:', info);
                           });
                       }}
-                    >
-                      Сохранить
-                    </Button>
+                    />
                   </div>
                 </div>
               ))}

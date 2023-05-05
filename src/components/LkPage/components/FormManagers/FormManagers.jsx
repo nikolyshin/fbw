@@ -12,6 +12,7 @@ import {
 } from '../../../../api';
 import { useEffect } from 'react';
 import CreateManager from '../Create/CreateManager/CreateManager';
+import CustomButton from '../../../CustomButton/CustomButton';
 
 const { Option } = Select;
 
@@ -197,8 +198,9 @@ const FormManagers = ({
                   </div>
 
                   <div className={style.buttonsWrapper}>
-                    <Button
-                      danger
+                    <CustomButton
+                      color="red"
+                      text="Удалить"
                       onClick={() => {
                         setOpenModalDelete(true);
                         currentManagerRef.current = form.getFieldsValue(
@@ -212,17 +214,13 @@ const FormManagers = ({
                           }}
                         />
                       }
-                    >
-                      Удалить
-                    </Button>
-                    <Button
-                      icon={
-                        <CheckOutlined
-                        // style={{
-                        //   color: 'white'
-                        // }}
-                        />
-                      }
+                    />
+
+                    <CustomButton
+                      type="primary"
+                      color="green"
+                      icon={<CheckOutlined />}
+                      text="Сохранить"
                       onClick={() => {
                         form
                           .validateFields()
@@ -237,9 +235,7 @@ const FormManagers = ({
                             console.log('Validate Failed:', info);
                           });
                       }}
-                    >
-                      Сохранить
-                    </Button>
+                    />
                   </div>
                 </div>
               ))}

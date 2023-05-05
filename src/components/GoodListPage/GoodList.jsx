@@ -8,7 +8,7 @@ import { Table } from 'antd';
 import ResizableTitle from '../ResizableTitle';
 import { resize } from '../resize';
 import FilterRange from '../FilterRange';
-import { defaultPagination, names } from '../helpers';
+import { defaultPagination, names, tableHeight } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './GoodList.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -382,7 +382,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           columns: columnsSelect,
           setColumns: setColumnsSelect
         })}
-        scroll={{ x: 0, y: 'calc(100vh - 400px)' }}
+        scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}
         sticky={{ offsetHeader: 100 }}
         pagination={pagination}

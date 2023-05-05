@@ -2,6 +2,7 @@ export const dateFormatReverse = 'DD-MM-YYYY';
 export const dateTimeFormat = 'DD-MM-YYYY HH:mm:ss';
 export const dateFormat = 'YYYY-MM-DD';
 export const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
+export const tableHeight = 'calc(100vh - 400px)';
 export const defaultPagination = {
   current: 1,
   pageSize: 50,

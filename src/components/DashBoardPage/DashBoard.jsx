@@ -7,7 +7,8 @@ import {
   dateFormat,
   dateFormatReverse,
   defaultPagination,
-  names
+  names,
+  tableHeight
 } from '../helpers';
 import PageHeader from '../PageHeader/PageHeader';
 import style from './DashBoard.module.scss';
@@ -240,7 +241,7 @@ const DashBoard = ({
           indicator: <CustomLoading />
         }}
         size="small"
-        scroll={{ x: 0, y: 'calc(100vh - 400px)' }}
+        scroll={{ x: 0, y: tableHeight }}
         components={{
           header: {
             cell: ResizableTitle

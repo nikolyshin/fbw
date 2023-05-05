@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
-import { dateFormat, defaultPagination, names } from '../helpers';
+import { dateFormat, defaultPagination, names, tableHeight } from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -477,7 +477,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         }}
         sortDirections={['descend', 'ascend']}
         size="small"
-        scroll={{ x: 0, y: 'calc(100vh - 500px)' }}
+        scroll={{ x: 0, y: tableHeight }}
         sticky={{ offsetHeader: 0 }}
         pagination={pagination}
         onChange={setCurrentData}
