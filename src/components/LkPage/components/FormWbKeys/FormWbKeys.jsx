@@ -158,7 +158,7 @@ const FormWbKeys = ({
                   </div>
                   <div className={style.buttonsWrapper}>
                     <CustomButton
-                      color='red'
+                      color="red"
                       text="Удалить"
                       onClick={() => {
                         setOpenModalDelete(true);
@@ -199,12 +199,11 @@ const FormWbKeys = ({
               ))}
 
               <Form.Item>
-                <Button
+                <CustomButton
+                  text="Добавить кабинет"
                   icon={<PlusOutlined />}
                   onClick={() => setOpenCreate(true)}
-                >
-                  Добавить кабинет
-                </Button>
+                />
               </Form.Item>
             </div>
           )}

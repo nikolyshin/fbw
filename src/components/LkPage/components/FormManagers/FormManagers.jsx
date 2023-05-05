@@ -240,12 +240,11 @@ const FormManagers = ({
                 </div>
               ))}
               <Form.Item>
-                <Button
+                <CustomButton
+                  text="Добавить менеджера"
                   icon={<PlusOutlined />}
                   onClick={() => setOpenCreate(true)}
-                >
-                  Добавить менеджера
-                </Button>
+                />
               </Form.Item>
             </div>
           )}
