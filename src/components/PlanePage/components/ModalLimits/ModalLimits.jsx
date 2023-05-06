@@ -18,6 +18,7 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
         setCompanies((prev) => {
           return { ...prev, ...res.data };
         });
+        setOpen(false);
       } else {
         setError(res?.detail);
       }

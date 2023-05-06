@@ -1,4 +1,5 @@
 import {
+  fetchGetCompaniesLimits,
   fetchOrdersFilters,
   fetchWarehouses,
   fetchWarehousesCreateIncomes,
@@ -31,7 +32,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
-
+  const [companies, setCompanies] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadingWh, setLoadingWh] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
@@ -168,11 +169,32 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     }
   };
 
+  const getCompanies = async () => {
+    try {
+      setLoading(true);
+      const res = await fetchGetCompaniesLimits();
+      if (res.status === 200) {
+        setCompanies(res.data);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getCompanies();
+  }, []);
+
   useEffect(() => {
     getOrders();
   }, [
     currentWbKey,
     date,
+    companies,
     planIncomes,
     surcharge,
     currentFilters,
@@ -447,7 +469,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           <Button type="primary" onClick={createIncomes}>
             Создать отгрузку
           </Button>
-          <Rest />
+          <Rest companies={companies} setCompanies={setCompanies} />
         </div>
       </div>
 
