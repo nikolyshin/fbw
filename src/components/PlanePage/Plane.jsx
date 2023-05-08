@@ -270,6 +270,18 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         })
       },
       {
+        title: names.article_1c,
+        dataIndex: 'article_1c',
+        fixed: 'left',
+        sorter: true,
+        filterSearch: true,
+        filteredValue: currentFilters.article_1c,
+        filters: filters?.articles_1c?.map((item) => {
+          return { text: item, value: item };
+        }),
+        width: 200
+      },
+      {
         title: names.brand,
         dataIndex: 'brand',
         sorter: true,
@@ -279,17 +291,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
           return { text: item, value: item };
         }),
         width: 150
-      },
-      {
-        title: names.article_1c,
-        dataIndex: 'article_1c',
-        sorter: true,
-        filterSearch: true,
-        filteredValue: currentFilters.article_1c,
-        filters: filters?.articles_1c?.map((item) => {
-          return { text: item, value: item };
-        }),
-        width: 200
       },
       {
         title: names.barcode,

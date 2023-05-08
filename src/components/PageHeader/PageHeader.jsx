@@ -84,73 +84,75 @@ const PageHeader = ({
   return (
     <div className={style.container}>
       <div className={style.left}>
-        <div className={style.wrapper}>
-          <div className={style.title}>
-            Период анализа
-            <Popover content="контент может быть html" title="Title">
-              <div className={style.question}>?</div>
-            </Popover>
+        {(router.pathname === '/stats' || router.pathname === '/') && (
+          <div className={style.wrapper}>
+            <div className={style.title}>
+              Период анализа
+              <Popover content="Выбираем дату начала и дату конца для анализа" title="Период анализа">
+                <div className={style.question}>?</div>
+              </Popover>
+            </div>
+  
+            <RangePicker
+              value={[
+                date ? dayjs(date[0], dateFormatReverse) : null,
+                date ? dayjs(date[1], dateFormatReverse) : null
+              ]}
+              open={openDate}
+              allowClear={false}
+              disabledDate={(current) =>
+                current && current > dayjs().subtract(1, 'days')
+              }
+              width={260}
+              onOpenChange={setOpenDate}
+              separator="-"
+              style={{ fontSize: '14px', width: 240 }}
+              format={dateFormatReverse}
+              onChange={setDate}
+              placeholder={['Дата старта', 'Дата конца']}
+              renderExtraFooter={() => (
+                <div className={style.footerWrapper}>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(7);
+                    }}
+                  >
+                    7 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(14);
+                    }}
+                  >
+                    14 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(30);
+                    }}
+                  >
+                    30 дней
+                  </Button>
+                  <Button
+                    type="primary"
+                    onClick={() => {
+                      handlerSetDate(45);
+                    }}
+                  >
+                    45 дней
+                  </Button>
+                </div>
+              )}
+            />
           </div>
-
-          <RangePicker
-            value={[
-              date ? dayjs(date[0], dateFormatReverse) : null,
-              date ? dayjs(date[1], dateFormatReverse) : null
-            ]}
-            open={openDate}
-            allowClear={false}
-            disabledDate={(current) =>
-              current && current > dayjs().subtract(1, 'days')
-            }
-            width={260}
-            onOpenChange={setOpenDate}
-            separator="-"
-            style={{ fontSize: '14px', width: 240 }}
-            format={dateFormatReverse}
-            onChange={setDate}
-            placeholder={['Дата старта', 'Дата конца']}
-            renderExtraFooter={() => (
-              <div className={style.footerWrapper}>
-                <Button
-                  type="primary"
-                  onClick={() => {
-                    handlerSetDate(7);
-                  }}
-                >
-                  7 дней
-                </Button>
-                <Button
-                  type="primary"
-                  onClick={() => {
-                    handlerSetDate(14);
-                  }}
-                >
-                  14 дней
-                </Button>
-                <Button
-                  type="primary"
-                  onClick={() => {
-                    handlerSetDate(30);
-                  }}
-                >
-                  30 дней
-                </Button>
-                <Button
-                  type="primary"
-                  onClick={() => {
-                    handlerSetDate(45);
-                  }}
-                >
-                  45 дней
-                </Button>
-              </div>
-            )}
-          />
-        </div>
+        )}
         <div className={style.wrapper}>
           <span className={style.title}>
             Список поставщиков{' '}
-            <Popover content="контент может быть html" title="Title">
+            <Popover content="При выборе поставщика мы ограничиваем данные в рамках данного поставщика" title="Список поставщиков">
               <div className={style.question}>?</div>
             </Popover>
           </span>
@@ -179,7 +181,7 @@ const PageHeader = ({
           <div className={style.wrapper}>
             <span className={style.title}>
               Надбавка:{' '}
-              <Popover content="контент может быть html" title="Title">
+              <Popover content="Процент прогронизуемого роста продаж на товар, мы советуем ставить 20%" title="Надбавка">
                 <div className={style.question}>?</div>
               </Popover>
             </span>
@@ -205,7 +207,7 @@ const PageHeader = ({
           <div className={style.wrapper}>
             <span className={style.title}>
               Планируем поставку на{' '}
-              <Popover content="контент может быть html" title="Title">
+              <Popover content="Это срок на который будет производится расчет заказов , с учетом данных заказов по выбранному периоду анализа" title="Планируем поставку на">
                 <div className={style.question}>?</div>
               </Popover>
             </span>
