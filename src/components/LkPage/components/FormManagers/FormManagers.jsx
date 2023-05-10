@@ -1,4 +1,4 @@
-import { Button, Form, Input, Modal, Select } from 'antd';
+import { Form, Input, Modal, Select } from 'antd';
 import { useRef, useState } from 'react';
 
 import { CloseOutlined, CheckOutlined, PlusOutlined } from '@ant-design/icons';
@@ -7,7 +7,6 @@ import { useForm } from 'antd/lib/form/Form';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import {
   fetchChangeCompaniesUsers,
-  fetchCreateCompaniesUsers,
   fetchDeleteCompaniesUsers
 } from '../../../../api';
 import { useEffect } from 'react';
@@ -45,27 +44,6 @@ const FormManagers = ({
       if (res.status === 204) {
         setUsersList((prev) => prev.filter((item) => item.id !== id));
         setOpenModalDelete(false);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const createManager = async (data) => {
-    try {
-      setLoading(true);
-
-      const res = await fetchCreateCompaniesUsers({
-        company_id: user.company?.id,
-        data
-      });
-      if (res.status === 201) {
-        setUsersList((prev) => [...prev, res.data]);
-        setOpenCreate(false);
       } else {
         setError(res.data?.detail);
       }
@@ -250,27 +228,34 @@ const FormManagers = ({
           )}
         </Form.List>
       </Form>
-      <CreateManager
-        open={openCreate}
-        onCreate={createManager}
-        companiesWbKeys={companiesWbKeys}
-        onCancel={() => {
-          setOpenCreate(false);
-        }}
-      />
-      <ModalSuccess
-        show={openModal}
-        setShow={setOpenModal}
-        title="Данные успешно изменены"
-      />
-      <Modal
-        title="Удаление пользователя"
-        open={openModalDelete}
-        onOk={deleteManager}
-        onCancel={() => setOpenModalDelete(false)}
-      >
-        <p>Вы действительно хотите удалить пользователя?</p>
-      </Modal>
+      {!!openCreate && (
+        <CreateManager
+          open={openCreate}
+          user={user}
+          companiesWbKeys={companiesWbKeys}
+          setUsersList={setUsersList}
+          onCancel={() => {
+            setOpenCreate(false);
+          }}
+        />
+      )}
+      {!!openModal && (
+        <ModalSuccess
+          show={openModal}
+          setShow={setOpenModal}
+          title="Данные успешно изменены"
+        />
+      )}
+      {!!openModalDelete && (
+        <Modal
+          title="Удаление пользователя"
+          open={openModalDelete}
+          onOk={deleteManager}
+          onCancel={() => setOpenModalDelete(false)}
+        >
+          <p>Вы действительно хотите удалить пользователя?</p>
+        </Modal>
+      )}
     </>
   );
 };
