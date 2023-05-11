@@ -380,7 +380,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
               })
             },
             {
-              title: 'Прод',
+              title: 'Зак',
               dataIndex: `sales_${item.id}`,
               width: 50
             },
