@@ -342,7 +342,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         )
       }
     ]);
-  }, [filters, currentFilters]);
+  }, [filters]);
 
   return (
     <>

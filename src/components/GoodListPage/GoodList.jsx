@@ -349,7 +349,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         )
       }
     ]);
-  }, [filters, currentFilters]);
+  }, [filters]);
 
   return (
     <>

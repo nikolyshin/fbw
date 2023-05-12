@@ -217,7 +217,7 @@ const DashBoard = ({
         };
       })
     ]);
-  }, [filters, arrDates, currentFilters]);
+  }, [filters, arrDates]);
 
   return (
     <>

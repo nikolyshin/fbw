@@ -359,7 +359,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         width: 150
       }
     ]);
-  }, [filters, goods, currentFilters]);
+  }, [filters]);
 
   useEffect(() => {
     setColumnsWh([
