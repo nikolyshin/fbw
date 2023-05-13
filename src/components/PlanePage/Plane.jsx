@@ -218,6 +218,8 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         const obj = { ...item };
         item.stocks.forEach((el) => {
           obj[`sales_${el.warehouse_id}`] = el.orders;
+           {/* For some bizare reason orders are named sales so i named sales as true_sales */}
+          obj[`true_sales_${el.warehouse_id}`] = el.sales;
           obj[`count_${el.warehouse_id}`] = el.quantity;
           obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
           obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
@@ -357,6 +359,12 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
         dataIndex: 'orders',
         sorter: true,
         width: 150
+      },
+      {
+        title: names.sales,
+        dataIndex: 'sales',
+        sorter: true,
+        width: 150
       }
     ]);
   }, [filters]);
@@ -382,6 +390,12 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             {
               title: 'Зак',
               dataIndex: `sales_${item.id}`,
+              width: 50
+            },
+             {/* For some bizare reason orders are named sales so i named sales as true_sales */},
+            {
+              title: 'Прод',
+              dataIndex: `true_sales_${item.id}`,
               width: 50
             },
             {
