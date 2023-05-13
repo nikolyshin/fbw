@@ -394,7 +394,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
             },
              {/* For some bizare reason orders are named sales so i named sales as true_sales */},
             {
-              title: 'прод',
+              title: 'Прод',
               dataIndex: `true_sales_${item.id}`,
               width: 50
             },
