@@ -5,11 +5,17 @@ import {
   fetchWarehousesCreateIncomes,
   fetchWarehousesOrders
 } from '../../api';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState, memo } from 'react';
 import { Table, InputNumber, Button } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
-import { dateFormat, defaultPagination, names, tableHeight } from '../helpers';
+import {
+  dateFormat,
+  defaultPagination,
+  names,
+  tableHeight,
+  titleStyle
+} from '../helpers';
 import FilterRange from '../FilterRange';
 import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -19,7 +25,7 @@ import Rest from './components/Rest/Rest';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Plane = ({ date, setDate }) => {
+const Plane = memo(({ date, setDate }) => {
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
     JSON.parse(localStorage.getItem('planIncomes')) || 1
@@ -201,11 +207,11 @@ const Plane = ({ date, setDate }) => {
 
   useEffect(() => {
     getFilters();
-  }, [date]);
+  }, []);
 
   useEffect(() => {
     getWarehouses();
-  }, [date]);
+  }, []);
 
   useEffect(() => {
     if (!!goods?.length) {
@@ -473,7 +479,7 @@ const Plane = ({ date, setDate }) => {
   return (
     <>
       <div className={style.titleWrapper}>
-        <h1>Планирование</h1>
+        <h1 style={{ ...titleStyle }}>Планирование</h1>
         <div className={style.right}>
           <Button type="primary" onClick={createIncomes}>
             Создать отгрузку
@@ -526,6 +532,6 @@ const Plane = ({ date, setDate }) => {
       />
     </>
   );
-};
+});
 
 export default Plane;

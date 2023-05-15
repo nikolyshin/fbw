@@ -4,24 +4,24 @@ import {
   fetchGoodsIncomes,
   fetchGoodsIncomesFilters,
   fetchSetStatus
-} from '../../api';
-import React, { useEffect, useRef, useState } from 'react';
+} from '../api';
+import { useEffect, useRef, useState, memo } from 'react';
 import { Table, Select, DatePicker, InputNumber, Popconfirm } from 'antd';
-import FilterRangeDate from '../FilterRangeDate';
+import FilterRangeDate from './FilterRangeDate';
 import {
   dateFormat,
   dateFormatReverse,
   defaultPagination,
   names,
-  tableHeight
-} from '../helpers';
-import ModalDeliveryDetail from '../ModalDeliveryDetail/ModalDeliveryDetail';
-import ResizableTitle from '../ResizableTitle';
-import { resize } from '../resize';
-import PageHeader from '../PageHeader/PageHeader';
-import style from './Delivery.module.scss';
-import ModalSuccess from '../ModalSuccess/ModalSuccess';
-import CustomLoading from '../CustomLoading/CustomLoading';
+  tableHeight,
+  titleStyle
+} from './helpers';
+import ModalDeliveryDetail from './ModalDeliveryDetail/ModalDeliveryDetail';
+import ResizableTitle from './ResizableTitle';
+import { resize } from './resize';
+import PageHeader from './PageHeader/PageHeader';
+import ModalSuccess from './ModalSuccess/ModalSuccess';
+import CustomLoading from './CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
 
 const { Option } = Select;
@@ -29,7 +29,7 @@ const { Option } = Select;
 const paginationSave = 'deliveryPagination';
 const filtersSave = 'deliveryFilters';
 
-const Delivery = ({ date, setDate }) => {
+const Delivery = memo(() => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const currentRow = useRef(null);
@@ -265,7 +265,10 @@ const Delivery = ({ date, setDate }) => {
         dataIndex: 'income_id',
         render: (_, record) => (
           <InputNumber
-            className={style.customInput}
+            size="small"
+            style={{
+              width: '100%'
+            }}
             controls={false}
             placeholder={names.income_id}
             defaultValue={record.income_id}
@@ -281,7 +284,10 @@ const Delivery = ({ date, setDate }) => {
         width: 150,
         render: (_, record) => (
           <DatePicker
-            className={style.customRange}
+            size="small"
+            style={{
+              width: '100%'
+            }}
             defaultValue={
               record.plan_date ? dayjs(record.plan_date, dateFormat) : null
             }
@@ -309,6 +315,7 @@ const Delivery = ({ date, setDate }) => {
           <Select
             defaultValue={record.status}
             placeholder="Выберите статус"
+            size="small"
             style={{
               width: '100%'
             }}
@@ -342,10 +349,8 @@ const Delivery = ({ date, setDate }) => {
 
   return (
     <>
-      <h1 className={style.title}>Список поставок</h1>
+      <h1 style={{ ...titleStyle }}>Список поставок</h1>
       <PageHeader
-        date={date}
-        setDate={setDate}
         loadingColumns={loading}
         columnsAll={columns}
         columnsSelect={columnsSelect}
@@ -400,6 +405,6 @@ const Delivery = ({ date, setDate }) => {
       />
     </>
   );
-};
+});
 
 export default Delivery;

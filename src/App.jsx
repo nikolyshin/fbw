@@ -7,15 +7,16 @@ import { useCookies } from 'react-cookie';
 import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
-import Delivery from './components/DeliveryPage/Delivery';
-import GoodList from './components/GoodListPage/GoodList';
-import DashBoard from './components/DashBoardPage/DashBoard';
+import Delivery from './components/Delivery';
+import GoodList from './components/GoodList';
 import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
+import Statistic from './components/Statistic';
 
 import Footer from './components/Footer/Footer';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
+
 dayjs.locale('ru');
 
 const App = () => {
@@ -65,21 +66,15 @@ const App = () => {
           <Auth />
         ) : (
           <Routes>
-            <Route
-              path="/goodlist"
-              element={<GoodList date={date} setDate={setDate} />}
-            />
+            <Route path="/goodlist" element={<GoodList />} />
             <Route
               path="/stats"
               element={<Plane date={date} setDate={setDate} />}
             />
-            <Route
-              path="/delivery"
-              element={<Delivery date={date} setDate={setDate} />}
-            />
+            <Route path="/delivery" element={<Delivery />} />
             <Route
               path="/"
-              element={<DashBoard date={date} setDate={setDate} />}
+              element={<Statistic date={date} setDate={setDate} />}
             />
             <Route
               path="/lk"

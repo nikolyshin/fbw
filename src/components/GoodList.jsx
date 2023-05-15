@@ -2,23 +2,22 @@ import {
   fetchEditProduct,
   fetchGoodsList,
   fetchGoodsListFilters
-} from '../../api';
-import React, { useEffect, useState, useRef } from 'react';
+} from '../api';
+import { useEffect, useState, useRef, memo } from 'react';
 import { Table } from 'antd';
-import ResizableTitle from '../ResizableTitle';
-import { resize } from '../resize';
-import FilterRange from '../FilterRange';
-import { defaultPagination, names, tableHeight } from '../helpers';
-import PageHeader from '../PageHeader/PageHeader';
-import style from './GoodList.module.scss';
-import ModalSuccess from '../ModalSuccess/ModalSuccess';
-import ModalChangeProduct from '../ModalChangeProduct/ModalChangeProduct';
-import CustomLoading from '../CustomLoading/CustomLoading';
+import ResizableTitle from './ResizableTitle';
+import { resize } from './resize';
+import FilterRange from './FilterRange';
+import { defaultPagination, names, tableHeight, titleStyle } from './helpers';
+import PageHeader from './PageHeader/PageHeader';
+import ModalSuccess from './ModalSuccess/ModalSuccess';
+import ModalChangeProduct from './ModalChangeProduct/ModalChangeProduct';
+import CustomLoading from './CustomLoading/CustomLoading';
 
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = ({ date, setDate }) => {
+const GoodList = memo(() => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -349,10 +348,8 @@ const GoodList = ({ date, setDate }) => {
 
   return (
     <>
-      <h1 className={style.title}>Товары</h1>
+      <h1 style={{ ...titleStyle }}>Товары</h1>
       <PageHeader
-        date={date}
-        setDate={setDate}
         loadingColumns={loading || loadingFilters}
         columnsAll={columns}
         columnsSelect={columnsSelect}
@@ -434,6 +431,6 @@ const GoodList = ({ date, setDate }) => {
       )}
     </>
   );
-};
+});
 
 export default GoodList;

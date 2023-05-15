@@ -1,25 +1,25 @@
-import { fetchGoods, fetchGoodsFilters } from '../../api';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, memo } from 'react';
 import { Table } from 'antd';
-import ResizableTitle from '../ResizableTitle';
-import { resize } from '../resize';
 import {
   dateFormat,
   dateFormatReverse,
   defaultPagination,
   names,
-  tableHeight
-} from '../helpers';
-import PageHeader from '../PageHeader/PageHeader';
-import style from './DashBoard.module.scss';
-import ModalSuccess from '../ModalSuccess/ModalSuccess';
-import CustomLoading from '../CustomLoading/CustomLoading';
+  tableHeight,
+  titleStyle
+} from './helpers';
+import PageHeader from './PageHeader/PageHeader';
+import ModalSuccess from './ModalSuccess/ModalSuccess';
+import CustomLoading from './CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
+import { resize } from './resize';
+import ResizableTitle from './ResizableTitle';
+import { fetchGoods, fetchGoodsFilters } from '../api';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
 
-const DashBoard = ({ date, setDate }) => {
+const Statistic = memo(({ date, setDate }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
@@ -211,7 +211,7 @@ const DashBoard = ({ date, setDate }) => {
 
   return (
     <>
-      <h1 className={style.title}>Статистика</h1>
+      <h1 style={{ ...titleStyle }}>Статистика</h1>
       <PageHeader
         date={date}
         setDate={setDate}
@@ -253,6 +253,6 @@ const DashBoard = ({ date, setDate }) => {
       />
     </>
   );
-};
+});
 
-export default DashBoard;
+export default Statistic;

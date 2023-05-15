@@ -8,6 +8,7 @@ import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import FormUser from './components/FormUser/FormUser';
 import FormWbKeys from './components/FormWbKeys/FormWbKeys';
 import FormManagers from './components/FormManagers/FormManagers';
+import { titleStyle } from '../helpers';
 
 const LkPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
@@ -64,7 +65,7 @@ const LkPage = ({ user, setUser }) => {
 
   return (
     <>
-      <h1 className={style.title}>Личный кабинет</h1>
+      <h1 style={{ ...titleStyle }}>Личный кабинет</h1>
 
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
