@@ -13,7 +13,7 @@ const import_statuses = {
   '/delivery': 'INCOMES_IMPORT'
 };
 
-const Footer = ({ currentWbKey }) => {
+const Footer = () => {
   let router = useLocation();
   const [status, setStatus] = useState([]);
   const [cookie] = useCookies(['token']);
@@ -22,8 +22,7 @@ const Footer = ({ currentWbKey }) => {
     try {
       // setLoading(true);
       const res = await fetchGetDataImportStatus({
-        type,
-        wb_keys: currentWbKey
+        type
       });
       if (res.status === 200) {
         setStatus(res.data);
@@ -41,7 +40,7 @@ const Footer = ({ currentWbKey }) => {
     if (cookie.token) {
       getStatus({ type: import_statuses[router.pathname || '/'] });
     }
-  }, [router, currentWbKey]);
+  }, [router]);
 
   return (
     <footer className={style.wrapper}>

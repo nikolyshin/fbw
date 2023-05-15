@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { Button, DatePicker, InputNumber, Popover, Select } from 'antd';
+import { Button, DatePicker, InputNumber, Popover } from 'antd';
 import { useState } from 'react';
 import { dateFormatReverse } from '../helpers';
 import style from './PageHeader.module.scss';
@@ -12,14 +12,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const { RangePicker } = DatePicker;
-const { Option } = Select;
 
 const PageHeader = ({
   date,
   setDate,
-  wbKeys = [],
-  currentWbKey,
-  setCurrentWbKey,
   loadingColumns,
   columnsAll,
   columnsSelect,
@@ -88,11 +84,14 @@ const PageHeader = ({
           <div className={style.wrapper}>
             <div className={style.title}>
               Период анализа
-              <Popover content="Выбираем дату начала и дату конца для анализа" title="Период анализа">
+              <Popover
+                content="Выбираем дату начала и дату конца для анализа"
+                title="Период анализа"
+              >
                 <div className={style.question}>?</div>
               </Popover>
             </div>
-  
+
             <RangePicker
               value={[
                 date ? dayjs(date[0], dateFormatReverse) : null,
@@ -106,7 +105,7 @@ const PageHeader = ({
               width={260}
               onOpenChange={setOpenDate}
               separator="-"
-              style={{ fontSize: '14px', width: 240 }}
+              style={{ width: 240 }}
               format={dateFormatReverse}
               onChange={setDate}
               placeholder={['Дата старта', 'Дата конца']}
@@ -149,39 +148,15 @@ const PageHeader = ({
             />
           </div>
         )}
-        <div className={style.wrapper}>
-          <span className={style.title}>
-            Список поставщиков{' '}
-            <Popover content="При выборе поставщика мы ограничиваем данные в рамках данного поставщика" title="Список поставщиков">
-              <div className={style.question}>?</div>
-            </Popover>
-          </span>
-          <Select
-            mode="multiple"
-            maxTagCount={0}
-            maxTagPlaceholder={(data) => `Выбрано: ${data.length}`}
-            showArrow
-            showSearch={false}
-            defaultValue={currentWbKey}
-            placeholder="Выберите из списка"
-            style={{
-              width: 200
-            }}
-            onChange={setCurrentWbKey}
-          >
-            {wbKeys.map((item) => (
-              <Option key={item.id} value={item.id}>
-                {item.name}
-              </Option>
-            ))}
-          </Select>
-        </div>
 
         {router.pathname === '/stats' && surcharge !== null && (
           <div className={style.wrapper}>
             <span className={style.title}>
               Надбавка:{' '}
-              <Popover content="Процент прогронизуемого роста продаж на товар, мы советуем ставить 20%" title="Надбавка">
+              <Popover
+                content="Процент прогронизуемого роста продаж на товар, мы советуем ставить 20%"
+                title="Надбавка"
+              >
                 <div className={style.question}>?</div>
               </Popover>
             </span>
@@ -207,7 +182,10 @@ const PageHeader = ({
           <div className={style.wrapper}>
             <span className={style.title}>
               Планируем поставку на{' '}
-              <Popover content="Это срок на который будет производится расчет заказов , с учетом данных заказов по выбранному периоду анализа" title="Планируем поставку на">
+              <Popover
+                content="Это срок на который будет производится расчет заказов , с учетом данных заказов по выбранному периоду анализа"
+                title="Планируем поставку на"
+              >
                 <div className={style.question}>?</div>
               </Popover>
             </span>

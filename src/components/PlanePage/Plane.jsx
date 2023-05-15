@@ -19,7 +19,7 @@ import Rest from './components/Rest/Rest';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
+const Plane = ({ date, setDate }) => {
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
     JSON.parse(localStorage.getItem('planIncomes')) || 1
@@ -88,7 +88,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     try {
       setLoading(true);
       const res = await fetchWarehousesOrders({
-        wb_keys: currentWbKey,
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
         plan_period: planIncomes,
         limit: pagination?.pageSize,
@@ -133,7 +132,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     try {
       setLoadingFilters(true);
       const res = await fetchOrdersFilters({
-        wb_keys: currentWbKey,
         date_from: dayjs(date[0]).format(dateFormat),
         date_to: dayjs(date[1]).format(dateFormat)
       });
@@ -154,8 +152,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       setLoadingWh(true);
       const res = await fetchWarehouses({
         date_from: dayjs(date[0]).format(dateFormat),
-        date_to: dayjs(date[1]).format(dateFormat),
-        wb_keys: currentWbKey
+        date_to: dayjs(date[1]).format(dateFormat)
       });
       if (res.status === 200) {
         setWarehouses(res.data);
@@ -192,7 +189,6 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   useEffect(() => {
     getOrders();
   }, [
-    currentWbKey,
     date,
     companies,
     planIncomes,
@@ -487,10 +483,7 @@ const Plane = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
       </div>
 
       <PageHeader
-        currentWbKey={currentWbKey}
-        setCurrentWbKey={setCurrentWbKey}
         date={date}
-        wbKeys={wbKeys}
         setDate={setDate}
         loadingColumns={loading || loadingFilters || loadingWh}
         columnsAll={columnsOrders}

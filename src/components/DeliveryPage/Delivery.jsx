@@ -29,7 +29,7 @@ const { Option } = Select;
 const paginationSave = 'deliveryPagination';
 const filtersSave = 'deliveryFilters';
 
-const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
+const Delivery = ({ date, setDate }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const currentRow = useRef(null);
@@ -100,9 +100,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const getGoodsListFilters = async () => {
     try {
       setLoadingFilters(true);
-      const res = await fetchGoodsIncomesFilters({
-        wb_keys: currentWbKey
-      });
+      const res = await fetchGoodsIncomesFilters();
       if (res.status === 200) {
         setFilters(res.data);
       } else {
@@ -133,7 +131,6 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     try {
       setLoading(true);
       const res = await fetchGoodsIncomes({
-        wb_keys: currentWbKey,
         limit: pagination?.pageSize,
         //sort
         ordering: currentOrdering,
@@ -196,7 +193,6 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   useEffect(() => {
     getGoodsList();
   }, [
-    currentWbKey,
     currentFilters,
     currentOrdering,
     pagination.current,
@@ -348,10 +344,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     <>
       <h1 className={style.title}>Список поставок</h1>
       <PageHeader
-        currentWbKey={currentWbKey}
-        setCurrentWbKey={setCurrentWbKey}
         date={date}
-        wbKeys={wbKeys}
         setDate={setDate}
         loadingColumns={loading}
         columnsAll={columns}

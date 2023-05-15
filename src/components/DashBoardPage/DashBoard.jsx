@@ -19,13 +19,7 @@ import dayjs from 'dayjs';
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
 
-const DashBoard = ({
-  currentWbKey,
-  setCurrentWbKey,
-  wbKeys,
-  date,
-  setDate
-}) => {
+const DashBoard = ({ date, setDate }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
@@ -55,9 +49,7 @@ const DashBoard = ({
   const getListFilters = async () => {
     try {
       setLoadingFilters(true);
-      const res = await fetchGoodsFilters({
-        wb_keys: currentWbKey
-      });
+      const res = await fetchGoodsFilters();
       if (res.status === 200) {
         setFilters(res.data);
       } else {
@@ -90,7 +82,6 @@ const DashBoard = ({
       const res = await fetchGoods({
         date_from: dayjs(date[0]).format(dateFormat),
         date_to: dayjs(date[1]).format(dateFormat),
-        wb_keys: currentWbKey,
         ordering: currentOrdering,
         limit: pagination?.pageSize,
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
@@ -135,7 +126,6 @@ const DashBoard = ({
       getList();
     }
   }, [
-    currentWbKey,
     date,
     currentFilters,
     currentOrdering,
@@ -223,10 +213,7 @@ const DashBoard = ({
     <>
       <h1 className={style.title}>Статистика</h1>
       <PageHeader
-        currentWbKey={currentWbKey}
-        setCurrentWbKey={setCurrentWbKey}
         date={date}
-        wbKeys={wbKeys}
         setDate={setDate}
         loadingColumns={loading || loadingFilters}
         columnsAll={columns}

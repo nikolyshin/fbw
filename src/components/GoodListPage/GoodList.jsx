@@ -18,7 +18,7 @@ import CustomLoading from '../CustomLoading/CustomLoading';
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
+const GoodList = ({ date, setDate }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -74,9 +74,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   const getGoodsListFilters = async () => {
     try {
       setLoadingFilters(true);
-      const res = await fetchGoodsListFilters({
-        wb_keys: currentWbKey
-      });
+      const res = await fetchGoodsListFilters();
       if (res.status === 200) {
         setFilters(res.data);
       } else {
@@ -107,7 +105,6 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     try {
       setLoading(true);
       const res = await fetchGoodsList({
-        wb_keys: currentWbKey,
         limit: pagination?.pageSize,
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
 
@@ -158,7 +155,6 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
   useEffect(() => {
     getGoodsList();
   }, [
-    currentWbKey,
     currentFilters,
     currentOrdering,
     pagination.current,
@@ -355,11 +351,8 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
     <>
       <h1 className={style.title}>Товары</h1>
       <PageHeader
-        currentWbKey={currentWbKey}
-        setCurrentWbKey={setCurrentWbKey}
         date={date}
         setDate={setDate}
-        wbKeys={wbKeys}
         loadingColumns={loading || loadingFilters}
         columnsAll={columns}
         columnsSelect={columnsSelect}

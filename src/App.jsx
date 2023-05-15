@@ -21,7 +21,6 @@ dayjs.locale('ru');
 const App = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [currentWbKey, setCurrentWbKey] = useState([]);
   const [date, setDate] = useState([
     dayjs().subtract(1, 'days'),
     dayjs().subtract(1, 'days')
@@ -68,51 +67,19 @@ const App = () => {
           <Routes>
             <Route
               path="/goodlist"
-              element={
-                <GoodList
-                  currentWbKey={currentWbKey}
-                  setCurrentWbKey={setCurrentWbKey}
-                  wbKeys={user?.wb_keys}
-                  date={date}
-                  setDate={setDate}
-                />
-              }
+              element={<GoodList date={date} setDate={setDate} />}
             />
             <Route
               path="/stats"
-              element={
-                <Plane
-                  date={date}
-                  setCurrentWbKey={setCurrentWbKey}
-                  wbKeys={user?.wb_keys}
-                  currentWbKey={currentWbKey}
-                  setDate={setDate}
-                />
-              }
+              element={<Plane date={date} setDate={setDate} />}
             />
             <Route
               path="/delivery"
-              element={
-                <Delivery
-                  setCurrentWbKey={setCurrentWbKey}
-                  currentWbKey={currentWbKey}
-                  wbKeys={user?.wb_keys}
-                  date={date}
-                  setDate={setDate}
-                />
-              }
+              element={<Delivery date={date} setDate={setDate} />}
             />
             <Route
               path="/"
-              element={
-                <DashBoard
-                  setCurrentWbKey={setCurrentWbKey}
-                  wbKeys={user?.wb_keys}
-                  currentWbKey={currentWbKey}
-                  date={date}
-                  setDate={setDate}
-                />
-              }
+              element={<DashBoard date={date} setDate={setDate} />}
             />
             <Route
               path="/lk"
@@ -122,7 +89,7 @@ const App = () => {
           </Routes>
         )}
       </main>
-      <Footer currentWbKey={currentWbKey} />
+      <Footer />
     </section>
   );
 };
