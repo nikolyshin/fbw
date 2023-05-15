@@ -191,7 +191,7 @@ const Delivery = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
 
   useEffect(() => {
     getGoodsListFilters();
-  }, [currentWbKey]);
+  }, []);
 
   useEffect(() => {
     getGoodsList();

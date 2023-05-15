@@ -145,7 +145,7 @@ const DashBoard = ({
 
   useEffect(() => {
     getListFilters();
-  }, [currentWbKey]);
+  }, []);
 
   useEffect(() => {
     setColumnsSelect(columns);

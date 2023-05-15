@@ -153,7 +153,7 @@ const GoodList = ({ currentWbKey, setCurrentWbKey, wbKeys, date, setDate }) => {
 
   useEffect(() => {
     getGoodsListFilters();
-  }, [currentWbKey]);
+  }, []);
 
   useEffect(() => {
     getGoodsList();
