@@ -5,8 +5,6 @@ import { useState } from 'react';
 import { fetchCreateCompaniesUsers } from '../../../../../api';
 import CustomLoading from '../../../../CustomLoading';
 
-const { Option } = Select;
-
 const CreateManager = ({
   open,
   onCancel,
@@ -129,13 +127,10 @@ const CreateManager = ({
                   style={{
                     width: 200
                   }}
-                >
-                  {companiesWbKeys?.map((item) => (
-                    <Option key={item.id} value={item.id}>
-                      {item.name}
-                    </Option>
-                  ))}
-                </Select>
+                  options={companiesWbKeys?.map((item) => {
+                    return { value: item.id, label: item.name };
+                  })}
+                />
               </Form.Item>
             </div>
           </div>

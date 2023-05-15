@@ -24,8 +24,6 @@ import ModalSuccess from './ModalSuccess/ModalSuccess';
 import CustomLoading from './CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
 
-const { Option } = Select;
-
 const paginationSave = 'deliveryPagination';
 const filtersSave = 'deliveryFilters';
 
@@ -322,13 +320,13 @@ const Delivery = memo(() => {
             onChange={(value) => {
               changeDetail({ id: record.id, status: value });
             }}
-          >
-            {Object.entries(filters?.status || []).map((item, i) => (
-              <Option key={i} value={item[0]}>
-                {item[1]}
-              </Option>
-            ))}
-          </Select>
+            options={Object.entries(filters?.status || []).map((item, i) => {
+              return {
+                value: item[0],
+                label: item[1]
+              };
+            })}
+          />
         )
       },
       {

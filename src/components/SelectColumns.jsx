@@ -1,6 +1,4 @@
 import { Select } from 'antd';
-import React from 'react';
-const { Option } = Select;
 
 const SelectColumns = ({
   columnsAll,
@@ -37,36 +35,14 @@ const SelectColumns = ({
           setColumnsSelect(items);
         }
       }}
-    >
-      <Option
-        style={{
-          fontSize: '13px'
-        }}
-        value="all"
-      >
-        Выбрать все
-      </Option>
-      <Option
-        style={{
-          fontSize: '13px'
-        }}
-        value="none"
-      >
-        Снять все
-      </Option>
-
-      {columnsAll.map((item) => (
-        <Option
-          style={{
-            fontSize: '13px'
-          }}
-          key={item.dataIndex}
-          value={item.dataIndex}
-        >
-          {item.title}
-        </Option>
-      ))}
-    </Select>
+      options={[
+        { value: 'all', label: 'Выбрать все' },
+        { value: 'none', label: 'Снять все' },
+        ...columnsAll.map((item) => {
+          return { value: item.dataIndex, label: item.title };
+        })
+      ]}
+    />
   );
 };
 

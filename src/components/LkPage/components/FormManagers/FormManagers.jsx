@@ -13,8 +13,6 @@ import { useEffect } from 'react';
 import CreateManager from '../Create/CreateManager/CreateManager';
 import CustomButton from '../../../CustomButton/CustomButton';
 
-const { Option } = Select;
-
 const FormManagers = ({
   usersList,
   user,
@@ -165,13 +163,10 @@ const FormManagers = ({
                         style={{
                           width: 200
                         }}
-                      >
-                        {companiesWbKeys.map((item) => (
-                          <Option key={item.id} value={item.id}>
-                            {item.name}
-                          </Option>
-                        ))}
-                      </Select>
+                        options={companiesWbKeys.map((item) => {
+                          return { value: item.id, label: item.name };
+                        })}
+                      />
                     </Form.Item>
                   </div>
 
