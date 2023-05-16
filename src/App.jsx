@@ -8,7 +8,7 @@ import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
-import GoodList from './components/GoodList';
+import GoodList from './components/Payment';
 import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
 import Statistic from './components/Statistic';
@@ -16,6 +16,7 @@ import Statistic from './components/Statistic';
 import Footer from './components/Footer/Footer';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
+import Payment from './components/Payment';
 
 dayjs.locale('ru');
 
@@ -79,6 +80,18 @@ const App = () => {
             <Route
               path="/lk"
               element={<LkPage user={user} setUser={setUser} />}
+            />
+            <Route
+              path="/payment-result"
+              element={<Payment user={user} setUser={setUser} />}
+            />
+            <Route
+              path="/payment-success"
+              element={<Payment user={user} setUser={setUser} />}
+            />
+            <Route
+              path="/payment-fail"
+              element={<Payment user={user} setUser={setUser} />}
             />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
