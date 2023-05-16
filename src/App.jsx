@@ -8,7 +8,7 @@ import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
-import GoodList from './components/Payment';
+import GoodList from './components/GoodList';
 import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
 import Statistic from './components/Statistic';
@@ -81,18 +81,9 @@ const App = () => {
               path="/lk"
               element={<LkPage user={user} setUser={setUser} />}
             />
-            <Route
-              path="/payment-result"
-              element={<Payment user={user} setUser={setUser} />}
-            />
-            <Route
-              path="/payment-success"
-              element={<Payment user={user} setUser={setUser} />}
-            />
-            <Route
-              path="/payment-fail"
-              element={<Payment user={user} setUser={setUser} />}
-            />
+            <Route path="/payment-result" element={<Payment />} />
+            <Route path="/payment-success" element={<Payment />} />
+            <Route path="/payment-fail" element={<Payment />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         )}

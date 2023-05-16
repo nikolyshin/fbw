@@ -11,7 +11,7 @@ const Payment = () => {
       return 'Выполняется процесс оплаты.';
     } else if (router.pathname === '/payment-success') {
       return 'Ваша подписка успешно оплачена.';
-    } else {
+    } else if (router.pathname === '/payment-fail') {
       return 'Проблема при оплате подписки, попробуйте оплатить снова.';
     }
   }, [router]);
