@@ -362,7 +362,7 @@ const Plane = memo(({ date, setDate }) => {
         width: 150
       },
       {
-        title: names.sales,
+        title: 'Выкупы',
         dataIndex: 'sales',
         sorter: true,
         width: 150
@@ -394,7 +394,7 @@ const Plane = memo(({ date, setDate }) => {
               width: 50
             },
             {
-              title: 'Прод',
+              title: 'Вык',
               dataIndex: `sales_${item.id}`,
               width: 50
             },

@@ -192,7 +192,7 @@ const Statistic = memo(({ date, setDate }) => {
         })
       },
       {
-        title: names.sales,
+        title: 'Заказы',
         dataIndex: 'sales',
         width: 90,
         fixed: 'left',
