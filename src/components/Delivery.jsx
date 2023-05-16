@@ -220,11 +220,9 @@ const Delivery = memo(() => {
             max={filters?.date?.max_value}
           />
         ),
-        render: (date) => {
-          return (
-            <span>{date ? dayjs(date).format(dateFormatReverse) : null}</span>
-          );
-        }
+        render: (date) => (
+          <span>{date ? dayjs(date).format(dateFormatReverse) : null}</span>
+        )
       },
       {
         title: names.warehouse_name,
@@ -246,9 +244,9 @@ const Delivery = memo(() => {
         width: 100,
         dataIndex: 'date_close',
         filteredValue: currentFilters.date_close,
-        render: (date) => {
-          return <p>{date ? dayjs(date).format(dateFormatReverse) : null}</p>;
-        },
+        render: (date) => (
+          <p>{date ? dayjs(date).format(dateFormatReverse) : null}</p>
+        ),
         filterDropdown: (props) => (
           <FilterRangeDate
             {...props}
@@ -263,6 +261,7 @@ const Delivery = memo(() => {
         dataIndex: 'income_id',
         render: (_, record) => (
           <InputNumber
+            key={record.id}
             size="small"
             style={{
               width: '100%'
@@ -271,6 +270,9 @@ const Delivery = memo(() => {
             placeholder={names.income_id}
             defaultValue={record.income_id}
             onPressEnter={(e) => {
+              changeDetail({ id: record.id, income_id: e.target?.value });
+            }}
+            onBlur={(e) => {
               changeDetail({ id: record.id, income_id: e.target?.value });
             }}
           />
@@ -282,6 +284,7 @@ const Delivery = memo(() => {
         width: 150,
         render: (_, record) => (
           <DatePicker
+            key={record.id}
             size="small"
             style={{
               width: '100%'
@@ -311,6 +314,7 @@ const Delivery = memo(() => {
         }),
         render: (_, record) => (
           <Select
+            key={record.id}
             defaultValue={record.status}
             placeholder="Выберите статус"
             size="small"
