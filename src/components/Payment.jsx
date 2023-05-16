@@ -1,6 +1,6 @@
 import { Button } from 'antd';
 import { useMemo } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { titleStyle } from './helpers';
 
 const Payment = () => {
@@ -28,7 +28,9 @@ const Payment = () => {
         }}
       >
         <p style={{ ...titleStyle }}>{text}</p>
-        <Button type="primary">Перейти в сервис</Button>
+        <Link to="/">
+          <Button type="primary">Перейти в сервис</Button>
+        </Link>
       </div>
     </>
   );
