@@ -58,7 +58,7 @@ const App = () => {
         {cookie.token ? (
           <AppHeader user={user} />
         ) : (
-          <img src="/logo.png" alt="main logo" width={200} />
+          <img src="/logo.svg" alt="main logo" width={200} />
         )}
       </header>
 

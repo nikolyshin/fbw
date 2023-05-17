@@ -51,7 +51,7 @@ const AppHeader = ({ user }) => {
     <>
       <ModalLogout show={isModalVisible} setShow={setIsModalVisible} />
       <div className={style.wrapper}>
-        <Logo />
+        <Logo style={{ width: '200px' }} />
 
         <div className={style.buttonsWrapper}>
           {menuItems.map((item) => (
