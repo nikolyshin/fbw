@@ -14,6 +14,12 @@
   gap: 20px;
 }
 
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
 .contentWrapper {
   position: relative;
   display: grid;

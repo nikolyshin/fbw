@@ -86,6 +86,14 @@ export const fetchCreateCompaniesUsers = ({ company_id, data }) => {
     });
 };
 
+export const fetchGetCompaniesWbKeysStatus = ({ company_id, wbkey_id }) => {
+  return client
+    .get(`/companies/${company_id}/wbkeys/${wbkey_id}`)
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
 //
 
 export const fetchToken = (data) => {

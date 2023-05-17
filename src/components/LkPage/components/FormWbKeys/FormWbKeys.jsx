@@ -1,7 +1,13 @@
-import { Button, Form, Input, Modal } from 'antd';
+import { Form, Input, Modal, Popover, Tooltip } from 'antd';
 import { useRef, useState } from 'react';
 
-import { CloseOutlined, CheckOutlined, PlusOutlined } from '@ant-design/icons';
+import {
+  CloseOutlined,
+  CheckOutlined,
+  PlusOutlined,
+  CheckSquareFilled,
+  WarningFilled
+} from '@ant-design/icons';
 import style from './FormWbKeys.module.scss';
 import { useForm } from 'antd/lib/form/Form';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
@@ -109,91 +115,143 @@ const FormWbKeys = ({
           {(fields) => (
             <div className={style.cabinetsWrapper}>
               {fields.map((field) => (
-                <div className={style.contentWrapper} key={field.key}>
-                  <div>
-                    <span className={style.label}>Имя</span>
-                    <Form.Item
-                      {...field}
-                      name={[field.name, 'name']}
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Введите Имя!'
-                        }
-                      ]}
-                    >
-                      <Input className="inputLogin" />
-                    </Form.Item>
-                  </div>
-                  <div>
-                    <span className={style.label}>API_KEY</span>
-                    <Form.Item
-                      {...field}
-                      name={[field.name, 'api_key']}
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Введите API_KEY!'
-                        }
-                      ]}
-                    >
-                      <Input className="inputLogin" />
-                    </Form.Item>
-                  </div>
-
-                  <div>
-                    <span className={style.label}>STAT_KEY</span>
-                    <Form.Item
-                      {...field}
-                      name={[field.name, 'stat_key']}
-                      rules={[
-                        {
-                          required: true,
-                          message: 'Введите STAT_KEY!'
-                        }
-                      ]}
-                    >
-                      <Input className="inputLogin" />
-                    </Form.Item>
-                  </div>
-                  <div className={style.buttonsWrapper}>
-                    <CustomButton
-                      color="red"
-                      text="Удалить"
-                      onClick={() => {
-                        setOpenModalDelete(true);
-                        currentWbKeyRef.current = form.getFieldsValue(
-                          field.name
-                        ).wbKeys[field.name].id;
+                <div className={style.line}>
+                  {form.getFieldsValue(field.name).wbKeys[field.name]
+                    .success ? (
+                    <CheckSquareFilled
+                      style={{
+                        color: 'green',
+                        fontSize: '20px',
+                        marginBottom: '10px'
                       }}
-                      icon={
-                        <CloseOutlined
-                          style={{
-                            color: '#D7271C'
-                          }}
-                        />
+                    />
+                  ) : (
+                    <Popover
+                      content={
+                        <>
+                          <p>{`Товары-${
+                            form.getFieldsValue(field.name).wbKeys[field.name]
+                              .goods
+                              ? 'Загружены'
+                              : 'В процессе'
+                          }`}</p>
+                          <p>{`Заказы-${
+                            form.getFieldsValue(field.name).wbKeys[field.name]
+                              .orders
+                              ? 'Загружены'
+                              : 'В процессе'
+                          }`}</p>
+                          <p>{`Продажи-${
+                            form.getFieldsValue(field.name).wbKeys[field.name]
+                              .sales
+                              ? 'Загружены'
+                              : 'В процессе'
+                          }`}</p>
+                          <p>{`Остатки-${
+                            form.getFieldsValue(field.name).wbKeys[field.name]
+                              .stocks
+                              ? 'Загружены'
+                              : 'В процессе'
+                          }`}</p>
+                        </>
                       }
-                    />
-                    <CustomButton
-                      icon={<CheckOutlined />}
-                      color="green"
-                      type="primary"
-                      text="Сохранить"
-                      onClick={() => {
-                        form
-                          .validateFields()
-                          .then((values) => {
-                            if ('id' in values.wbKeys[field.name]) {
-                              changeWbKeys({
-                                data: values.wbKeys[field.name]
-                              });
-                            }
-                          })
-                          .catch((info) => {
-                            console.log('Validate Failed:', info);
-                          });
-                      }}
-                    />
+                    >
+                      <WarningFilled
+                        style={{
+                          color: 'orange',
+                          fontSize: '20px',
+                          marginBottom: '10px'
+                        }}
+                      />
+                    </Popover>
+                  )}
+
+                  <div className={style.contentWrapper} key={field.key}>
+                    <div>
+                      <span className={style.label}>Имя</span>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'name']}
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Введите Имя!'
+                          }
+                        ]}
+                      >
+                        <Input className="inputLogin" />
+                      </Form.Item>
+                    </div>
+                    <div>
+                      <span className={style.label}>API_KEY</span>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'api_key']}
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Введите API_KEY!'
+                          }
+                        ]}
+                      >
+                        <Input className="inputLogin" />
+                      </Form.Item>
+                    </div>
+
+                    <div>
+                      <span className={style.label}>STAT_KEY</span>
+                      <Form.Item
+                        {...field}
+                        name={[field.name, 'stat_key']}
+                        rules={[
+                          {
+                            required: true,
+                            message: 'Введите STAT_KEY!'
+                          }
+                        ]}
+                      >
+                        <Input className="inputLogin" />
+                      </Form.Item>
+                    </div>
+                    <div className={style.buttonsWrapper}>
+                      <CustomButton
+                        color="red"
+                        text="Удалить"
+                        onClick={() => {
+                          setOpenModalDelete(true);
+                          currentWbKeyRef.current = form.getFieldsValue(
+                            field.name
+                          ).wbKeys[field.name].id;
+                        }}
+                        icon={
+                          <CloseOutlined
+                            style={{
+                              color: '#D7271C'
+                            }}
+                          />
+                        }
+                      />
+                      <CustomButton
+                        icon={<CheckOutlined />}
+                        color="green"
+                        type="primary"
+                        text="Сохранить"
+                        onClick={() => {
+                          form
+                            .validateFields()
+                            .then((values) => {
+                              if ('id' in values.wbKeys[field.name]) {
+                                changeWbKeys({
+                                  data: values.wbKeys[field.name]
+                                });
+                              }
+                            })
+                            .catch((info) => {
+                              console.log('Validate Failed:', info);
+                            });
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
               ))}

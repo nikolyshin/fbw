@@ -1,7 +1,11 @@
 import { Spin } from 'antd';
 import { useEffect } from 'react';
 import { useState } from 'react';
-import { fetchGetCompaniesWbKeys, fetchUsersList } from '../../api';
+import {
+  fetchGetCompaniesWbKeys,
+  fetchGetCompaniesWbKeysStatus,
+  fetchUsersList
+} from '../../api';
 import CustomLoading from '../CustomLoading';
 import style from './LkPage.module.scss';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
@@ -17,6 +21,26 @@ const LkPage = ({ user, setUser }) => {
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
   const [usersList, setUsersList] = useState([]);
 
+  const getStatus = async (data) => {
+    try {
+      setLoading(true);
+
+      const res = await fetchGetCompaniesWbKeysStatus({
+        company_id: user.company?.id,
+        wbkey_id: data.id
+      });
+      if (res.status === 200) {
+        setCompaniesWbKeys((prev) => [...prev, { ...res.data, ...data }]);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const getCabinets = async () => {
     try {
       setLoading(true);
@@ -24,7 +48,9 @@ const LkPage = ({ user, setUser }) => {
         company_id: user.company?.id
       });
       if (res.status === 200) {
-        setCompaniesWbKeys(res.data);
+        res.data.forEach((el) => {
+          getStatus(el);
+        });
       } else {
         setError(res.data?.detail);
       }
@@ -40,11 +66,6 @@ const LkPage = ({ user, setUser }) => {
       setLoading(true);
       const res = await fetchUsersList({ company_id: user.company?.id });
       if (res.status === 200) {
-        // console.log(
-        //   res.data.map((item) => {
-        //     return { ...item, wb_keys: Object.keys(item.wb_keys) };
-        //   })
-        // );
         setUsersList(res.data);
       } else {
         setError(res.data?.detail);

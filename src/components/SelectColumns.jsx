@@ -10,9 +10,7 @@ const SelectColumns = ({
     <Select
       mode="multiple"
       maxTagCount={0}
-      maxTagPlaceholder={(data) => {
-        return `Выбрано: ${data.length}`;
-      }}
+      maxTagPlaceholder={(data) => `Выбрано: ${data.length}`}
       loading={loading}
       allowClear
       showArrow
