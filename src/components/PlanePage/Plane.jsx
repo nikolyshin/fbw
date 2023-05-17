@@ -45,9 +45,9 @@ const Plane = memo(({ date, setDate }) => {
   const [error, setError] = useState('');
   const [columnsOrders, setColumnsOrders] = useState([]);
   const [columnsWh, setColumnsWh] = useState([]);
-  // const [inputsValues, setInputsValues] = useState(
-  //   JSON.parse(localStorage.getItem('incomes')) || []
-  // );
+  const [inputsValues, setInputsValues] = useState(
+    JSON.parse(localStorage.getItem('incomes')) || []
+  );
   const [dataSource, setDataSource] = useState([]);
   const [warehouses, setWarehouses] = useState([]);
   const [columnsSelectOrders, setColumnsSelectOrders] = useState([]);
@@ -73,7 +73,7 @@ const Plane = memo(({ date, setDate }) => {
     }
 
     localStorage.setItem('incomes', JSON.stringify(items));
-    // setInputsValues(items);
+    setInputsValues(items);
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
@@ -218,16 +218,22 @@ const Plane = memo(({ date, setDate }) => {
       const arr = [];
       goods.forEach((item) => {
         const obj = { ...item };
+        const findedItem = inputsValues.filter(
+          (inputValue) => inputValue.item_id === item.id
+        );
         item.stocks.forEach((el) => {
           obj[`orders_${el.warehouse_id}`] = el.orders;
           obj[`sales_${el.warehouse_id}`] = el.sales;
           obj[`count_${el.warehouse_id}`] = el.quantity;
           obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
           obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
-          obj[`fact_${el.warehouse_id}`] = el.incomes;
           obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
           obj[`on_road_goods_${el.warehouse_id}`] = el.on_road_goods;
         });
+        findedItem.forEach((element) => {
+          obj[`fact_${element.warehouse_id}`] = element.quantity || '';
+        });
+
         arr.push(obj);
       });
       setDataSource(arr);
@@ -410,27 +416,18 @@ const Plane = memo(({ date, setDate }) => {
               {
                 title: 'Факт',
                 dataIndex: `fact_${item.id}`,
-                key: `fact_${item.id}`,
                 width: 50,
                 className: 'inputColumn',
                 onCell: () => ({
                   style: { background: 'rgba(231, 237, 165, 0.37)' }
                 }),
-                render: (_, record) => (
+                render: (data, record) => (
                   <InputNumber
                     key={record.id}
                     className={style.inputFact}
                     controls={false}
                     min={0}
-                    defaultValue={
-                      JSON.parse(localStorage.getItem('incomes')) ||
-                      [].filter(
-                        (inputValue) =>
-                          inputValue.item_id === record.id &&
-                          inputValue.warehouse_id === item.id
-                      )[0]?.quantity ||
-                      ''
-                    }
+                    defaultValue={data}
                     onChange={(value) => {
                       handlerCreateIncomes({ value, record, item });
                     }}
@@ -472,7 +469,7 @@ const Plane = memo(({ date, setDate }) => {
       if (res.status === 201) {
         localStorage.removeItem('incomes');
         setShowModal(true);
-        // setInputsValues([]);
+        setInputsValues([]);
       } else {
         setError(true);
       }
