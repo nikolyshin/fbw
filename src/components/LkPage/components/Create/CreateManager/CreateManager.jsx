@@ -40,8 +40,8 @@ const CreateManager = ({
   return (
     <Modal
       open={open}
-      title="Создание нового пользователя"
-      okText="Создать"
+      title="Добавить менеджера"
+      okText="Добавить"
       width={700}
       onCancel={onCancel}
       onOk={() => {
