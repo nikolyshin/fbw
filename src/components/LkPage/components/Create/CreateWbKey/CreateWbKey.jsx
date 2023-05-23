@@ -8,8 +8,8 @@ const CreateWbKey = ({ open, onCreate, onCancel }) => {
   return (
     <Modal
       open={open}
-      title="Создание нового пользователя"
-      okText="Создать"
+      title="Добавить кабинет"
+      okText="Добавить"
       width={700}
       onCancel={onCancel}
       onOk={() => {

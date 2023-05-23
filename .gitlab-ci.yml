@@ -19,10 +19,24 @@
 stages:          # List of stages for jobs, and their order of execution
   - build
 
-build-job:       # This job runs in the build stage, which runs first.
+build-job-prod:       # This job runs in the build stage, which runs first.
   #image: node:latest
   stage: build
   script:
+      - unset CI
+      - npm i
+      - npm run build
+      - sshpass -p "$PASSWORD_ROOT" scp -r build $USER_TW@$IP_TW:/root
+  only:
+    - main
+  tags:
+    - main-runner
+
+build-job-dev:       # This job runs in the build stage, which runs first.
+  #image: node:latest
+  stage: build
+  script:
+      - export REACT_APP_BACKEND_HOST=$BACKEND_HOST_DEV
       - unset CI
       - npm i
       - npm run build
