@@ -111,7 +111,14 @@ const FormWbKeys = ({
         autoComplete="off"
       >
         <h2 className={style.subtitle}>Кабинеты</h2>
-        <a target="_blank" href="https://disk.yandex.ru/i/PkES4ru01t1aTg" style="float: left;margin-top: -27px;margin-left: 150px;">Инструкция по добавлению ключей</a>
+        <a
+                href={`https://disk.yandex.ru/i/PkES4ru01t1aTg`}
+                target="_blank"
+                rel="noreferrer"
+                className={style.instructionLink}
+        >
+                {'Инструкция по добавлению'}
+        </a>
         <Form.List name="wbKeys">
           {(fields) => (
             <div className={style.cabinetsWrapper}>
