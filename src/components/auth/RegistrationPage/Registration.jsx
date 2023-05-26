@@ -1,4 +1,4 @@
-import { Button, Form, Input, Spin, Alert } from 'antd';
+import { Button, Form, Input, Spin, Alert, Checkbox } from 'antd';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
@@ -51,120 +51,138 @@ const Registration = ({ setStep }) => {
 
   return (
     <>
-      <h1 className={style.title}>Войдите в аккаунт</h1>
-      <div className={style.wrapper}>
-        <Spin indicator={<CustomLoading />} spinning={loading}>
-          <Form
-            className={style.form}
-            name="login"
-            onFinish={onFinish}
-            onFinishFailed={onFinishFailed}
-            autoComplete="off"
-          >
-            <div className={style.contentWrapper}>
-              <Form.Item>
-                <div className={style.buttonsWrapper}>
-                  <Button htmlType="submit" onClick={() => setStep('login')}>
-                    Войти
-                  </Button>
+      <div className={style.container}>
+        <div className={style.left}>
+          <h1 className={style.title}>Войдите в аккаунт</h1>
+          <div className={style.wrapper}>
+            <Spin indicator={<CustomLoading />} spinning={loading}>
+              <Form
+                name="login"
+                onFinish={onFinish}
+                onFinishFailed={onFinishFailed}
+                autoComplete="off"
+              >
+                <div className={style.contentWrapper}>
+                  <div>
+                    <span className={style.label}>Email</span>
+                    <Form.Item
+                      name="email"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Введите Email!'
+                        }
+                      ]}
+                    >
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Компания</span>
+                    <Form.Item
+                      name="company"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Введите название компании!'
+                        }
+                      ]}
+                    >
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>username</span>
+                    <Form.Item name="username">
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Фамилия</span>
+                    <Form.Item
+                      name="last_name"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Введите фамилию!'
+                        }
+                      ]}
+                    >
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Имя</span>
+                    <Form.Item
+                      name="first_name"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Введите имя!'
+                        }
+                      ]}
+                    >
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Отчество</span>
+                    <Form.Item name="middle_name">
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+
+                  <div>
+                    <span className={style.label}>Пароль</span>
+                    <Form.Item
+                      name="password"
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Введите пароль!'
+                        }
+                      ]}
+                    >
+                      <Input.Password className="inputLogin" />
+                    </Form.Item>
+                  </div>
                 </div>
-              </Form.Item>
 
-              <div>
-                <span className={style.label}>Email</span>
-                <Form.Item
-                  name="email"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите Email!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
+                <Form.Item>
+                  <div className={style.checkboxWrapper}>
+                    <Checkbox>
+                      Я соглашаюсь с{' '}
+                      <a
+                        target="_blank"
+                        href="https://mp-log.ru/policy"
+                        rel="noreferrer"
+                      >
+                        политикой конфиденциальности
+                      </a>
+                    </Checkbox>
+                  </div>
                 </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Компания</span>
-                <Form.Item
-                  name="company"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите название компании!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>username</span>
-                <Form.Item name="username">
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Фамилия</span>
-                <Form.Item
-                  name="last_name"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите фамилию!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Имя</span>
-                <Form.Item
-                  name="first_name"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите имя!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
-              <div>
-                <span className={style.label}>Отчество</span>
-                <Form.Item name="middle_name">
-                  <Input className="inputLogin" />
-                </Form.Item>
-              </div>
 
-              <div>
-                <span className={style.label}>Пароль</span>
-                <Form.Item
-                  name="password"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите пароль!'
-                    }
-                  ]}
-                >
-                  <Input.Password className="inputLogin" />
+                <Form.Item>
+                  <div className={style.buttonsWrapper}>
+                    <Button htmlType="submit" type="primary">
+                      Зарегистрироваться
+                    </Button>
+                  </div>
                 </Form.Item>
+              </Form>
+              {!!error && <Alert closable message={error} type="error" />}
+            </Spin>
+            <div className={style.wrapperBottom}>
+              <p className={style.bottomText}>Уже есть аккаунт?</p>
+              <div className={style.buttonsWrapper}>
+                <Button onClick={() => setStep('login')}>Войти</Button>
               </div>
             </div>
+          </div>
+        </div>
 
-            <Form.Item>
-              <div className={style.buttonsWrapper}>
-                <Button htmlType="submit" type="primary">
-                  Зарегистрироваться
-                </Button>
-              </div>
-            </Form.Item>
-          </Form>
-          {!!error && <Alert closable message={error} type="error" />}
-        </Spin>
+        <img src="/registration.png" alt="registration promo" />
       </div>
     </>
   );

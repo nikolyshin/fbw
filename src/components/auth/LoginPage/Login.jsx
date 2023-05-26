@@ -39,63 +39,68 @@ const Login = ({ setStep }) => {
   return (
     <>
       <h1 className={style.title}>Войдите в аккаунт</h1>
-      <div className={style.wrapper}>
-        <Spin indicator={<CustomLoading />} spinning={loading}>
-          <Form
-            className={style.form}
-            name="login"
-            onFinish={onFinish}
-            onFinishFailed={onFinishFailed}
-            autoComplete="off"
-          >
-            <div className={style.contentWrapper}>
-              <div>
-                <span className={style.label}>Email</span>
-                <Form.Item
-                  name="email"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите Email!'
-                    }
-                  ]}
-                >
-                  <Input className="inputLogin" />
-                </Form.Item>
+      <div className={style.container}>
+        <div className={style.wrapper}>
+          <Spin indicator={<CustomLoading />} spinning={loading}>
+            <Form
+              className={style.form}
+              name="login"
+              onFinish={onFinish}
+              onFinishFailed={onFinishFailed}
+              autoComplete="off"
+            >
+              <div className={style.contentWrapper}>
+                <div>
+                  <span className={style.label}>Email</span>
+                  <Form.Item
+                    name="email"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите Email!'
+                      }
+                    ]}
+                  >
+                    <Input className="inputLogin" />
+                  </Form.Item>
+                </div>
+
+                <div>
+                  <span className={style.label}>Пароль</span>
+                  <Form.Item
+                    name="password"
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите пароль!'
+                      }
+                    ]}
+                  >
+                    <Input.Password className="inputLogin" />
+                  </Form.Item>
+                </div>
               </div>
 
-              <div>
-                <span className={style.label}>Пароль</span>
-                <Form.Item
-                  name="password"
-                  rules={[
-                    {
-                      required: true,
-                      message: 'Введите пароль!'
-                    }
-                  ]}
-                >
-                  <Input.Password className="inputLogin" />
-                </Form.Item>
-              </div>
-            </div>
-
-            <Form.Item>
-              <div className={style.buttonsWrapper}>
-                <Button type="primary" htmlType="submit">
-                  Войти
-                </Button>
-                <Button
-                  htmlType="submit"
-                  onClick={() => setStep('registration')}
-                >
-                  Зарегистрироваться
-                </Button>
-              </div>
-            </Form.Item>
-            {!!error && <Alert closable message={error} type="error" />}
-          </Form>
-        </Spin>
+              <Form.Item>
+                <div className={style.buttonsWrapper}>
+                  <Button type="primary" htmlType="submit">
+                    Войти
+                  </Button>
+                </div>
+              </Form.Item>
+              {!!error && <Alert closable message={error} type="error" />}
+            </Form>
+          </Spin>
+        </div>
+        <div className={style.wrapperBottom}>
+          <p className={style.bottomText}>
+            Еще нет аккаунта? Зарегистрируйтесь и получите доступ на 14 дней
+            бесплатно
+          </p>
+          <Button htmlType="submit" onClick={() => setStep('registration')}>
+            Зарегистрироваться
+          </Button>
+        </div>
       </div>
     </>
   );
