@@ -1,6 +1,7 @@
 import { Button, Form, Input, Spin, Alert } from 'antd';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
+import { useNavigate } from 'react-router-dom';
 import { fetchToken } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Login.module.scss';
@@ -9,6 +10,7 @@ const Login = ({ setStep }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [cookies, setCookie] = useCookies();
+  const navigate = useNavigate();
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -22,7 +24,8 @@ const Login = ({ setStep }) => {
         password
       });
       if (res.status === 200) {
-        setCookie('token', res.data?.access,{maxAge:86400});
+        setCookie('token', res.data?.access, { maxAge: 86400 });
+        navigate('/');
       } else {
         setError(res.data?.detail);
       }

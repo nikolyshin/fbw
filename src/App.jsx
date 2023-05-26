@@ -17,6 +17,7 @@ import Footer from './components/Footer/Footer';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import Payment from './components/Payment';
+import ProtectedRoute from './components/ProtectedRoute';
 
 dayjs.locale('ru');
 
@@ -63,30 +64,31 @@ const App = () => {
       </header>
 
       <main className="content">
-        {!cookie.token ? (
-          <Auth />
-        ) : (
-          <Routes>
-            <Route path="/goodlist" element={<GoodList />} />
+        <Routes>
+          <Route path="login" element={<Auth />} />
+          <Route element={<ProtectedRoute user={cookie.token} />}>
+            <Route path="goodlist" element={<GoodList />} />
             <Route
-              path="/stats"
+              path="stats"
               element={<Plane date={date} setDate={setDate} />}
             />
-            <Route path="/delivery" element={<Delivery />} />
+            <Route path="delivery" element={<Delivery />} />
             <Route
               path="/"
               element={<Statistic date={date} setDate={setDate} />}
             />
             <Route
-              path="/lk"
+              path="lk"
               element={<LkPage user={user} setUser={setUser} />}
             />
-            <Route path="/payment-result" element={<Payment />} />
-            <Route path="/payment-success" element={<Payment />} />
-            <Route path="/payment-fail" element={<Payment />} />
-            <Route path="*" element={<PageNotFound />} />
-          </Routes>
-        )}
+          </Route>
+
+          <Route path="payment-result" element={<Payment />} />
+          <Route path="payment-success" element={<Payment />} />
+          <Route path="payment-fail" element={<Payment />} />
+
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
       </main>
       <Footer />
     </section>

@@ -1,6 +1,7 @@
 import { Button, Form, Input, Spin, Alert } from 'antd';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
+import { useNavigate } from 'react-router-dom';
 import { fetchRegistration } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Registration.module.scss';
@@ -9,6 +10,7 @@ const Registration = ({ setStep }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [cookies, setCookie] = useCookies();
+  const navigate = useNavigate();
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -36,6 +38,7 @@ const Registration = ({ setStep }) => {
       });
       if (res.status === 201) {
         setCookie('token', res.data?.access, { maxAge: 86400 });
+        navigate('/');
       } else {
         setError(res.data?.detail);
       }
