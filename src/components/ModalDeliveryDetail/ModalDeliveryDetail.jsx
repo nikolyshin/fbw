@@ -3,7 +3,6 @@ import { dateFormatReverse, names } from '../helpers';
 import { utils, writeFileXLSX } from 'xlsx';
 import dayjs from 'dayjs';
 import CustomLoading from '../CustomLoading/CustomLoading';
-import { useEffect } from 'react';
 
 const ModalDeliveryDetail = ({
   row,
@@ -13,9 +12,6 @@ const ModalDeliveryDetail = ({
   changeDetail,
   loading
 }) => {
-  useEffect(() => {
-    console.log(data);
-  }, [data]);
 
   const handleOk = () => {
     setShow(false);
