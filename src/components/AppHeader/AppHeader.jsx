@@ -41,9 +41,9 @@ const AppHeader = ({ user }) => {
     },
     {
       text: 'Личный кабинет',
-      key: 'lk',
+      key: 'moi-dannye',
       img: <ProfileIcon />,
-      link: '/lk'
+      link: '/moi-dannye'
     }
   ];
 

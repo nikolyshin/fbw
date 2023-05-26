@@ -9,7 +9,6 @@ import Auth from './components/auth/Auth';
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
 import GoodList from './components/GoodList';
-import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
 import Statistic from './components/Statistic';
 
@@ -18,6 +17,10 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import Payment from './components/Payment';
 import ProtectedRoute from './components/ProtectedRoute';
+import PersonalDataPage from './components/LkPage/pages/PersonalDataPage/PersonalDataPage';
+import CabinetsPage from './components/LkPage/pages/CabinetsPage/CabinetsPage';
+import ManagersPage from './components/LkPage/pages/ManagersPage/ManagersPage';
+import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
 
 dayjs.locale('ru');
 
@@ -78,8 +81,17 @@ const App = () => {
               element={<Statistic date={date} setDate={setDate} />}
             />
             <Route
-              path="lk"
-              element={<LkPage user={user} setUser={setUser} />}
+              path="moi-dannye"
+              element={<PersonalDataPage user={user} setUser={setUser} />}
+            />
+            <Route
+              path="tarify"
+              element={<TarifsPage user={user} setUser={setUser} />}
+            />
+            <Route path="cabinety" element={<CabinetsPage user={user} />} />
+            <Route
+              path="menedgery"
+              element={<ManagersPage user={user} setUser={setUser} />}
             />
           </Route>
 
