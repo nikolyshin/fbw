@@ -31,10 +31,8 @@ const LKLayout = ({ children }) => {
       <div className={style.left}>
         <div className={style.buttonsWrapper}>
           {buttons.map((item) => (
-            <Link to={item.link}>
-              <Button block key={item.key}>
-                {item.text}
-              </Button>
+            <Link key={item.key} to={item.link}>
+              <Button block>{item.text}</Button>
             </Link>
           ))}
         </div>

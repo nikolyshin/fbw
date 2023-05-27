@@ -10,6 +10,7 @@ import {
   fetchGetCompaniesWbKeysStatus
 } from '../../../../api';
 import LKLayout from '../LKLayout/LKLayout';
+import { titleStyle } from '../../../helpers';
 
 const CabinetsPage = ({ user }) => {
   const [loading, setLoading] = useState(false);
@@ -26,7 +27,18 @@ const CabinetsPage = ({ user }) => {
         wbkey_id: data.id
       });
       if (res.status === 200) {
-        setCompaniesWbKeys((prev) => [...prev, { ...res.data, ...data }]);
+        setCompaniesWbKeys((prev) => {
+          return prev.map((item) => {
+            if (item.id === data.id) {
+              return {
+                ...res.data,
+                ...data
+              };
+            } else {
+              return item;
+            }
+          });
+        });
       } else {
         setError(res.data?.detail);
       }
@@ -44,6 +56,7 @@ const CabinetsPage = ({ user }) => {
         company_id: user.company?.id
       });
       if (res.status === 200) {
+        setCompaniesWbKeys(res.data);
         res.data.forEach((el) => {
           getStatus(el);
         });
@@ -65,6 +78,17 @@ const CabinetsPage = ({ user }) => {
 
   return (
     <LKLayout>
+      <div className={style.titleWrapper}>
+        <h1 style={{ ...titleStyle }}>Кабинеты</h1>
+        <a
+          href="https://disk.yandex.ru/i/PkES4ru01t1aTg"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Инструкция по добавлению
+        </a>
+      </div>
+
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
           {user?.role === 'Администратор' ? (
@@ -76,7 +100,7 @@ const CabinetsPage = ({ user }) => {
               setLoading={setLoading}
             />
           ) : (
-            <p></p>
+            <p>Ваши права не позволяют изменять данные</p>
           )}
         </div>
       </Spin>
