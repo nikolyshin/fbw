@@ -21,6 +21,7 @@ import PersonalDataPage from './components/LkPage/pages/PersonalDataPage/Persona
 import CabinetsPage from './components/LkPage/pages/CabinetsPage/CabinetsPage';
 import ManagersPage from './components/LkPage/pages/ManagersPage/ManagersPage';
 import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
+import Confirm from './components/Confirm';
 
 dayjs.locale('ru');
 
@@ -98,6 +99,7 @@ const App = () => {
           <Route path="payment-result" element={<Payment />} />
           <Route path="payment-success" element={<Payment />} />
           <Route path="payment-fail" element={<Payment />} />
+          <Route path="confirm/:id" element={<Confirm />} />
 
           <Route path="*" element={<PageNotFound />} />
         </Routes>

@@ -44,6 +44,12 @@ export const fetchUsers = (data) => {
     });
 };
 
+export const fetchUsersConfirm = (data) => {
+  return client.post(`/users/confirm`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
 export const fetchUsersPatch = ({ id, data }) => {
   return client.patch(`/users/${id}`, data).then((response) => {
     return { data: response.data, status: response.status };
