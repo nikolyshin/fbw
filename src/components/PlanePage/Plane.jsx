@@ -224,6 +224,7 @@ const Plane = memo(({ date, setDate }) => {
         obj[`orders_${el.warehouse_id}`] = el.orders;
         obj[`sales_${el.warehouse_id}`] = el.sales;
         obj[`count_${el.warehouse_id}`] = el.quantity;
+        obj[`days_${el.warehouse_id}`] = el.days;
         obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
         obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
         obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
@@ -391,6 +392,11 @@ const Plane = memo(({ date, setDate }) => {
                   borderLeft: '2px solid #48566A'
                 }
               })
+            },
+            {
+              title: 'Дней',
+              dataIndex: `days_${item.id}`,
+              width: 50
             },
             {
               title: 'Зак',

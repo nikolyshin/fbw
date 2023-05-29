@@ -1,4 +1,4 @@
-import { Button, Form, Input, Spin, Alert, Checkbox } from 'antd';
+import { Button, Form, Input, Spin, Alert, Checkbox, Popover } from 'antd';
 import React, { useState } from 'react';
 import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
@@ -64,13 +64,13 @@ const Registration = ({ setStep }) => {
               >
                 <div className={style.contentWrapper}>
                   <div>
-                    <span className={style.label}>Email</span>
+                    <span className={style.label}>E-mail</span>
                     <Form.Item
                       name="email"
                       rules={[
                         {
                           required: true,
-                          message: 'Введите Email!'
+                          message: 'Введите E-mail'
                         }
                       ]}
                     >
@@ -84,7 +84,7 @@ const Registration = ({ setStep }) => {
                       rules={[
                         {
                           required: true,
-                          message: 'Введите название компании!'
+                          message: 'Введите название компании'
                         }
                       ]}
                     >
@@ -92,7 +92,14 @@ const Registration = ({ setStep }) => {
                     </Form.Item>
                   </div>
                   <div>
-                    <span className={style.label}>username</span>
+                    <span className={style.label}>Telegram/Whatsapp 
+                    <Popover
+                      content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
+                      title="Telegram/Whatsapp"
+                    >
+                      <div className={style.question}>?</div>
+                    </Popover>
+                    </span>
                     <Form.Item name="username">
                       <Input className="inputLogin" />
                     </Form.Item>
@@ -104,7 +111,7 @@ const Registration = ({ setStep }) => {
                       rules={[
                         {
                           required: true,
-                          message: 'Введите фамилию!'
+                          message: 'Введите фамилию'
                         }
                       ]}
                     >
@@ -118,7 +125,7 @@ const Registration = ({ setStep }) => {
                       rules={[
                         {
                           required: true,
-                          message: 'Введите имя!'
+                          message: 'Введите имя'
                         }
                       ]}
                     >
@@ -139,7 +146,7 @@ const Registration = ({ setStep }) => {
                       rules={[
                         {
                           required: true,
-                          message: 'Введите пароль!'
+                          message: 'Введите пароль'
                         }
                       ]}
                     >

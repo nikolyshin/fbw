@@ -1,4 +1,4 @@
-import { Button, Form, Input } from 'antd';
+import { Button, Form, Input, Popover } from 'antd';
 import { useState } from 'react';
 import { fetchUsersPatch } from '../../../../api';
 import CustomButton from '../../../CustomButton/CustomButton';
@@ -82,7 +82,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
                 rules={[
                   {
                     required: true,
-                    message: 'Введите фамилию!'
+                    message: 'Введите фамилию'
                   }
                 ]}
               >
@@ -97,7 +97,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
                 rules={[
                   {
                     required: true,
-                    message: 'Введите имя!'
+                    message: 'Введите имя'
                   }
                 ]}
               >
@@ -112,14 +112,14 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
               </Form.Item>
             </div>
             <div>
-              <span className={style.label}>Email</span>
+              <span className={style.label}>E-mail</span>
               <Form.Item
                 name="email"
                 initialValue={user.email}
                 rules={[
                   {
                     required: true,
-                    message: 'Введите Email!'
+                    message: 'Введите E-mail'
                   }
                 ]}
               >
@@ -127,7 +127,14 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
               </Form.Item>
             </div>
             <div>
-              <span className={style.label}>username</span>
+              <span className={style.label}>Telegram/Whatsapp
+              <Popover
+                content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
+                title="Telegram/Whatsapp"
+              >
+                <div className={style.question}>?</div>
+              </Popover>
+              </span>
               <Form.Item name="username" initialValue={user.username}>
                 <Input className="inputLogin" />
               </Form.Item>

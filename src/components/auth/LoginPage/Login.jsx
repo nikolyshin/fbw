@@ -51,13 +51,13 @@ const Login = ({ setStep }) => {
             >
               <div className={style.contentWrapper}>
                 <div>
-                  <span className={style.label}>Email</span>
+                  <span className={style.label}>E-mail</span>
                   <Form.Item
                     name="email"
                     rules={[
                       {
                         required: true,
-                        message: 'Введите Email!'
+                        message: 'Введите E-mail'
                       }
                     ]}
                   >
@@ -72,7 +72,7 @@ const Login = ({ setStep }) => {
                     rules={[
                       {
                         required: true,
-                        message: 'Введите пароль!'
+                        message: 'Введите пароль'
                       }
                     ]}
                   >
