@@ -93,10 +93,10 @@ const Login = ({ setStep }) => {
           </Spin>
         </div>
         <div className={style.wrapperBottom}>
-          <p className={style.bottomText}>
-            Еще нет аккаунта? Зарегистрируйтесь и получите доступ на 14 дней
-            бесплатно
-          </p>
+          <span className={style.bottomText}>
+            Еще нет аккаунта? Зарегистрируйтесь и получите{' '}
+            <p className={style.extraText}>доступ на 14 дней бесплатно</p>
+          </span>
           <Button htmlType="submit" onClick={() => setStep('registration')}>
             Зарегистрироваться
           </Button>

@@ -10,6 +10,7 @@ const Registration = ({ setStep }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [cookies, setCookie] = useCookies();
+  const [checked, setChecked] = useState(false);
   const navigate = useNavigate();
 
   const onFinishFailed = (errorInfo) => {
@@ -92,13 +93,14 @@ const Registration = ({ setStep }) => {
                     </Form.Item>
                   </div>
                   <div>
-                    <span className={style.label}>Telegram/Whatsapp 
-                    <Popover
-                      content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
-                      title="Telegram/Whatsapp"
-                    >
-                      <div className={style.question}>?</div>
-                    </Popover>
+                    <span className={style.label}>
+                      Telegram/Whatsapp
+                      <Popover
+                        content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
+                        title="Telegram/Whatsapp"
+                      >
+                        <div className={style.question}>?</div>
+                      </Popover>
                     </span>
                     <Form.Item name="username">
                       <Input className="inputLogin" />
@@ -157,7 +159,12 @@ const Registration = ({ setStep }) => {
 
                 <Form.Item>
                   <div className={style.checkboxWrapper}>
-                    <Checkbox>
+                    <Checkbox
+                      checked={checked}
+                      onChange={(e) => {
+                        setChecked(e.target.checked);
+                      }}
+                    >
                       Я соглашаюсь с{' '}
                       <a
                         target="_blank"
@@ -172,7 +179,11 @@ const Registration = ({ setStep }) => {
 
                 <Form.Item>
                   <div className={style.buttonsWrapper}>
-                    <Button htmlType="submit" type="primary">
+                    <Button
+                      disabled={!checked}
+                      htmlType="submit"
+                      type="primary"
+                    >
                       Зарегистрироваться
                     </Button>
                   </div>
