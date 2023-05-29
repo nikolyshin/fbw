@@ -1,6 +1,16 @@
 .currentTarif {
   display: flex;
   gap: 40px;
+  color: rgba(39, 43, 50, 0.6);
+}
+
+.text {
+  display: flex;
+  white-space: pre;
+}
+
+.extraText {
+  color: #272b32;
 }
 
 .othersTarif {

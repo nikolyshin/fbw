@@ -9,8 +9,9 @@ import {
 import CustomLoading from '../../../CustomLoading';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './TarifsPage.module.scss';
-import { titleStyle } from '../../../helpers';
+import { dateFormat, titleStyle } from '../../../helpers';
 import LKLayout from '../LKLayout/LKLayout';
+import dayjs from 'dayjs';
 
 const buttons = [
   {
@@ -106,11 +107,24 @@ const TarifsPage = ({ user, setUser }) => {
       <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Тарифы и оплата</h1>
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.currentTarif}>
-          <p>Текущий тариф: Лайт 3 000 ₽/мес.</p>
-          <p>Дата окончания: 25 июня 2023</p>
-          <p>Доступных ключей: 2 из 5</p>
+          <span className={style.text}>
+            Текущий тариф: <p className={style.extraText}>Лайт</p>
+          </span>
+          <span className={style.text}>
+            Дата окончания:{' '}
+            <p className={style.extraText}>
+              {dayjs(user?.subscription_expiration).format('DD MMMM YYYY')}
+            </p>
+          </span>
+          <span className={style.text}>
+            Доступных ключей:{' '}
+            <p className={style.extraText}>
+              {user?.wb_keys?.length}{' '}
+              {user?.api_key_limit ? `из ${user?.api_key_limit}` : ''}
+            </p>
+          </span>
         </div>
-        <div className={style.othersTarif}>
+        {/* <div className={style.othersTarif}>
           <h2 className={style.subHeader}>Выберите свой план</h2>
           <div className={style.buttonsWrapper}>
             {buttons.map((item) => (
@@ -119,14 +133,14 @@ const TarifsPage = ({ user, setUser }) => {
               </Button>
             ))}
           </div>
-          {/* <div className={style.promo}>
+          <div className={style.promo}>
             {buttons.map((item) => (
               <Button block key={item.value}>
                 {item.name}
               </Button>
             ))}
-          </div> */}
-        </div>
+          </div>
+        </div> */}
       </Spin>
       <ModalSuccess
         type="error"
