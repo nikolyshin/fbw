@@ -82,16 +82,16 @@ const App = () => {
               element={<Statistic date={date} setDate={setDate} />}
             />
             <Route
-              path="moi-dannye"
+              path="personal"
               element={<PersonalDataPage user={user} setUser={setUser} />}
             />
             <Route
-              path="tarify"
+              path="subscription"
               element={<TarifsPage user={user} setUser={setUser} />}
             />
-            <Route path="cabinety" element={<CabinetsPage user={user} />} />
+            <Route path="cabinets" element={<CabinetsPage user={user} />} />
             <Route
-              path="menedgery"
+              path="managers"
               element={<ManagersPage user={user} setUser={setUser} />}
             />
           </Route>

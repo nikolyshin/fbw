@@ -5,23 +5,23 @@ import style from './LKLayout.module.scss';
 const buttons = [
   {
     text: 'Мои данные',
-    key: 'moi-dannye',
-    link: '/moi-dannye'
+    key: 'personal',
+    link: '/personal'
   },
   {
     text: 'Тарифы и оплата',
-    key: 'tarify',
-    link: '/tarify'
+    key: 'subscription',
+    link: '/subscription'
   },
   {
     text: 'Кабинеты',
-    key: 'cabinety',
-    link: '/cabinety'
+    key: 'cabinets',
+    link: '/cabinets'
   },
   {
     text: 'Менеджеры',
-    key: 'menedgery',
-    link: '/menedgery'
+    key: 'managers',
+    link: '/managers'
   }
 ];
 
