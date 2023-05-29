@@ -1,6 +1,15 @@
-import { Button, Form, Input, Spin, Alert, Checkbox, Popover } from 'antd';
+import {
+  Button,
+  Form,
+  Input,
+  Spin,
+  Alert,
+  Checkbox,
+  Popover,
+  Modal
+} from 'antd';
+import { useForm } from 'antd/lib/form/Form';
 import React, { useState } from 'react';
-import { useCookies } from 'react-cookie';
 import { useNavigate } from 'react-router-dom';
 import { fetchRegistration } from '../../../api';
 import CustomLoading from '../../CustomLoading';
@@ -9,9 +18,10 @@ import style from './Registration.module.scss';
 const Registration = ({ setStep }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [cookies, setCookie] = useCookies();
+  const [openModalSuccess, setOpenModalSuccess] = useState(false);
   const [checked, setChecked] = useState(false);
   const navigate = useNavigate();
+  const [form] = useForm();
 
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
@@ -38,10 +48,9 @@ const Registration = ({ setStep }) => {
         password
       });
       if (res.status === 201) {
-        setCookie('token', res.data?.access, { maxAge: 86400 });
-        navigate('/');
+        setOpenModalSuccess(true);
       } else {
-        setError(res.data?.detail);
+        setError(...Object.values(res.data));
       }
     } catch (error) {
       console.log(error);
@@ -58,6 +67,7 @@ const Registration = ({ setStep }) => {
           <div className={style.wrapper}>
             <Spin indicator={<CustomLoading />} spinning={loading}>
               <Form
+                form={form}
                 name="login"
                 onFinish={onFinish}
                 onFinishFailed={onFinishFailed}
@@ -187,9 +197,16 @@ const Registration = ({ setStep }) => {
                       Зарегистрироваться
                     </Button>
                   </div>
+                  {!!error && (
+                    <Alert
+                      className={style.alert}
+                      closable
+                      message={error}
+                      type="error"
+                    />
+                  )}
                 </Form.Item>
               </Form>
-              {!!error && <Alert closable message={error} type="error" />}
             </Spin>
             <div className={style.wrapperBottom}>
               <p className={style.bottomText}>Уже есть аккаунт?</p>
@@ -202,6 +219,27 @@ const Registration = ({ setStep }) => {
 
         <img src="/registration.png" alt="registration promo" />
       </div>
+      <Modal
+        title="Cпасибо за регистрацию!"
+        open={openModalSuccess}
+        cancelButtonProps={{ style: { display: 'none' } }}
+        onOk={() => {
+          navigate('/');
+        }}
+        onCancel={() => {
+          setOpenModalSuccess(false);
+          navigate('/');
+        }}
+        okText={'Спасибо, иду проверять почту'}
+        cancelText={false}
+      >
+        <p>
+          Мы отправили ссылку для подтверждения аккаунта на вашу почту{' '}
+          {form.getFieldValue('email')}. Если письмо не пришло в течение 5
+          минут, проверьте папку спам. Если вы неверно указали email, отправьте
+          форму повторно.
+        </p>
+      </Modal>
     </>
   );
 };

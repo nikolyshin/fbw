@@ -85,7 +85,7 @@ const ManagersPage = ({ user, setUser }) => {
 
   return (
     <LKLayout>
-      <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Мои данные</h1>
+      <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Менеджеры</h1>
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
           {user?.role === 'Администратор' && (
