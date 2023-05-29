@@ -41,9 +41,9 @@ const AppHeader = ({ user }) => {
     },
     {
       text: 'Личный кабинет',
-      key: 'lk',
+      key: 'personal',
       img: <ProfileIcon />,
-      link: '/lk'
+      link: '/personal'
     }
   ];
 
@@ -64,7 +64,10 @@ const AppHeader = ({ user }) => {
           ))}
         </div>
         <div className={style.rightWrapper}>
-          <span className={style.user}>{user?.username}</span>
+          <span className={style.user}>
+            {user?.last_name} {user?.first_name[0] + '.'}{' '}
+            {user?.middle_name[0] ? user?.middle_name[0] + '.' : ''}
+          </span>
           <button
             className={style.buttonLogout}
             onClick={() => {

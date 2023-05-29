@@ -9,7 +9,6 @@ import Auth from './components/auth/Auth';
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
 import GoodList from './components/GoodList';
-import LkPage from './components/LkPage/LkPage';
 import Plane from './components/PlanePage/Plane';
 import Statistic from './components/Statistic';
 
@@ -17,6 +16,12 @@ import Footer from './components/Footer/Footer';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import Payment from './components/Payment';
+import ProtectedRoute from './components/ProtectedRoute';
+import PersonalDataPage from './components/LkPage/pages/PersonalDataPage/PersonalDataPage';
+import CabinetsPage from './components/LkPage/pages/CabinetsPage/CabinetsPage';
+import ManagersPage from './components/LkPage/pages/ManagersPage/ManagersPage';
+import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
+import Confirm from './components/Confirm';
 
 dayjs.locale('ru');
 
@@ -63,30 +68,41 @@ const App = () => {
       </header>
 
       <main className="content">
-        {!cookie.token ? (
-          <Auth />
-        ) : (
-          <Routes>
-            <Route path="/goodlist" element={<GoodList />} />
+        <Routes>
+          <Route path="login" element={<Auth />} />
+          <Route element={<ProtectedRoute user={cookie.token} />}>
+            <Route path="goodlist" element={<GoodList />} />
             <Route
-              path="/stats"
+              path="stats"
               element={<Plane date={date} setDate={setDate} />}
             />
-            <Route path="/delivery" element={<Delivery />} />
+            <Route path="delivery" element={<Delivery />} />
             <Route
               path="/"
               element={<Statistic date={date} setDate={setDate} />}
             />
             <Route
-              path="/lk"
-              element={<LkPage user={user} setUser={setUser} />}
+              path="personal"
+              element={<PersonalDataPage user={user} setUser={setUser} />}
             />
-            <Route path="/payment-result" element={<Payment />} />
-            <Route path="/payment-success" element={<Payment />} />
-            <Route path="/payment-fail" element={<Payment />} />
-            <Route path="*" element={<PageNotFound />} />
-          </Routes>
-        )}
+            <Route
+              path="subscription"
+              element={<TarifsPage user={user} setUser={setUser} />}
+            />
+            <Route path="cabinets" element={<CabinetsPage user={user} />} />
+            <Route
+              path="managers"
+              element={<ManagersPage user={user} setUser={setUser} />}
+            />
+          </Route>
+
+          <Route path="payment-result" element={<Payment />} />
+          <Route path="payment-success" element={<Payment />} />
+          <Route path="payment-fail" element={<Payment />} />
+          <Route path="confirm/:id" element={<Confirm />} />
+
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
       </main>
       <Footer />
     </section>

@@ -1,0 +1,36 @@
+.currentTarif {
+  display: flex;
+  gap: 40px;
+  color: rgba(39, 43, 50, 0.6);
+}
+
+.text {
+  display: flex;
+  white-space: pre;
+}
+
+.extraText {
+  color: #272b32;
+}
+
+.othersTarif {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 70px;
+}
+
+.subHeader {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+  color: #272b32;
+}
+
+.buttonsWrapper {
+  display: flex;
+  gap: 10px;
+}

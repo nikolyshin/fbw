@@ -1,3 +1,8 @@
+.wrapper {
+  display: flex;
+  gap: 30px;
+}
+
 .attention {
   display: flex;
   align-items: center;
@@ -8,6 +13,11 @@
   color: #48566a;
   margin-bottom: 13px;
   border-radius: 50%;
+}
+
+.image {
+  border-radius: 10px;
+  height: 350px;
 }
 
 .infoBlock {

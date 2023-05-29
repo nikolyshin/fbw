@@ -1,25 +1,41 @@
+.container {
+  display: flex;
+  gap: 100px;
+  justify-content: space-between;
+  height: calc(100% - 80px);
+}
+
 .title {
   font-size: 32px;
   color: #1a1a1a;
+  margin-bottom: 30px;
+}
+
+.alert {
+  margin-top: 16px;
 }
 
 .wrapper {
   display: flex;
-  justify-content: center;
-  margin-top: 30px;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 262px;
+.left {
+  width: 100%;
+}
+
+.checkboxWrapper {
+  margin-top: 40px;
+  margin-bottom: 30px;
 }
 
 .contentWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 25px;
+  row-gap: 20px;
 }
 
 .buttonsWrapper {
@@ -29,5 +45,48 @@
 }
 
 .label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 14px;
+  color: #272b32;
   margin-bottom: 8px;
+}
+
+.wrapperBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.bottomText {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 15px;
+  color: #272b32;
+  text-align: center;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+  background: #48566a;
+  opacity: 0.4;
+  color: #f2f2f2;
+  border-radius: 50%;
+  font-size: 9px;
+  transition: all 0.2s;
+  &:hover {
+    background: #d4d19d;
+    color: #272b32;
+    opacity: 1;
+  }
 }

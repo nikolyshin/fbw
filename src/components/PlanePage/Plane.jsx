@@ -214,30 +214,29 @@ const Plane = memo(({ date, setDate }) => {
   }, []);
 
   useEffect(() => {
-    if (!!goods?.length) {
-      const arr = [];
-      goods.forEach((item) => {
-        const obj = { ...item };
-        const findedItem = inputsValues.filter(
-          (inputValue) => inputValue.item_id === item.id
-        );
-        item.stocks.forEach((el) => {
-          obj[`orders_${el.warehouse_id}`] = el.orders;
-          obj[`sales_${el.warehouse_id}`] = el.sales;
-          obj[`count_${el.warehouse_id}`] = el.quantity;
-          obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
-          obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
-          obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
-          obj[`on_road_goods_${el.warehouse_id}`] = el.on_road_goods;
-        });
-        findedItem.forEach((element) => {
-          obj[`fact_${element.warehouse_id}`] = element.quantity || '';
-        });
-
-        arr.push(obj);
+    const arr = [];
+    goods?.forEach((item) => {
+      const obj = { ...item };
+      const findedItem = inputsValues.filter(
+        (inputValue) => inputValue.item_id === item.id
+      );
+      item.stocks.forEach((el) => {
+        obj[`orders_${el.warehouse_id}`] = el.orders;
+        obj[`sales_${el.warehouse_id}`] = el.sales;
+        obj[`count_${el.warehouse_id}`] = el.quantity;
+        obj[`days_${el.warehouse_id}`] = el.days;
+        obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
+        obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
+        obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
+        obj[`on_road_goods_${el.warehouse_id}`] = el.on_road_goods;
       });
-      setDataSource(arr);
-    }
+      findedItem.forEach((element) => {
+        obj[`fact_${element.warehouse_id}`] = element.quantity || '';
+      });
+
+      arr.push(obj);
+    });
+    setDataSource(arr);
   }, [goods]);
 
   useEffect(() => {
@@ -377,78 +376,81 @@ const Plane = memo(({ date, setDate }) => {
   }, [filters]);
 
   useEffect(() => {
-    if (warehouses?.length) {
-      setColumnsWh(
-        warehouses.map((item) => {
-          return {
-            title: item.name,
-            dataIndex: `warehouse_${item.id}`,
-            children: [
-              {
-                title: 'Кол-во',
-                dataIndex: `count_${item.id}`,
-                width: 50,
-                onCell: (record) => ({
-                  style: {
-                    background: record[`stock_color_${item.id}`],
-                    borderLeft: '2px solid #48566A'
-                  }
-                })
-              },
-              {
-                title: 'Зак',
-                dataIndex: `orders_${item.id}`,
-                width: 50
-              },
-              {
-                title: 'Вык',
-                dataIndex: `sales_${item.id}`,
-                width: 50
-              },
-              {
-                title: 'План',
-                dataIndex: `plane_${item.id}`,
-                width: 50,
-                onCell: () => ({
-                  style: { background: '#DAE2D7' }
-                })
-              },
-              {
-                title: 'Факт',
-                dataIndex: `fact_${item.id}`,
-                width: 50,
-                className: 'inputColumn',
-                onCell: () => ({
-                  style: { background: 'rgba(231, 237, 165, 0.37)' }
-                }),
-                render: (data, record) => (
-                  <InputNumber
-                    key={record.id}
-                    className={style.inputFact}
-                    controls={false}
-                    min={0}
-                    defaultValue={data}
-                    onChange={(value) => {
-                      handlerCreateIncomes({ value, record, item });
-                    }}
-                  />
-                )
-              },
-              {
-                title: 'Сбор',
-                dataIndex: `on_build_goods_${item.id}`,
-                width: 50
-              },
-              {
-                title: 'В пути',
-                dataIndex: `on_road_goods_${item.id}`,
-                width: 50
-              }
-            ]
-          };
-        })
-      );
-    }
+    setColumnsWh(
+      warehouses.map((item) => {
+        return {
+          title: item.name,
+          dataIndex: `warehouse_${item.id}`,
+          children: [
+            {
+              title: 'Кол-во',
+              dataIndex: `count_${item.id}`,
+              width: 50,
+              onCell: (record) => ({
+                style: {
+                  background: record[`stock_color_${item.id}`],
+                  borderLeft: '2px solid #48566A'
+                }
+              })
+            },
+            {
+              title: 'Дней',
+              dataIndex: `days_${item.id}`,
+              width: 50
+            },
+            {
+              title: 'Зак',
+              dataIndex: `orders_${item.id}`,
+              width: 50
+            },
+            {
+              title: 'Вык',
+              dataIndex: `sales_${item.id}`,
+              width: 50
+            },
+            {
+              title: 'План',
+              dataIndex: `plane_${item.id}`,
+              width: 50,
+              onCell: () => ({
+                style: { background: '#DAE2D7' }
+              })
+            },
+            {
+              title: 'Факт',
+              dataIndex: `fact_${item.id}`,
+              width: 50,
+              className: 'inputColumn',
+              onCell: () => ({
+                style: { background: 'rgba(231, 237, 165, 0.37)' }
+              }),
+              render: (data, record) => (
+                <InputNumber
+                  key={record.id}
+                  className={style.inputFact}
+                  controls={false}
+                  min={0}
+                  defaultValue={data}
+                  onChange={(value) => {
+                    handlerCreateIncomes({ value, record, item });
+                  }}
+                />
+              )
+            },
+            {
+              title: 'Сбор',
+              dataIndex: `on_build_goods_${item.id}`,
+              width: 50
+            },
+            {
+              title: 'В пути',
+              dataIndex: `on_road_goods_${item.id}`,
+              width: 50
+            }
+          ]
+        };
+      })
+    );
   }, [warehouses]);
 
   useEffect(() => {
@@ -456,9 +458,7 @@ const Plane = memo(({ date, setDate }) => {
   }, [columnsOrders]);
 
   useEffect(() => {
-    if (columnsWh.length) {
-      setColumnsSelectWh(columnsWh);
-    }
+    setColumnsSelectWh(columnsWh);
   }, [columnsWh]);
 
   const createIncomes = async () => {

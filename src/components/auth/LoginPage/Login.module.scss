@@ -3,6 +3,14 @@
   color: #1a1a1a;
 }
 
+.container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100% - 80px);
+}
+
 .wrapper {
   display: flex;
   justify-content: center;
@@ -32,3 +40,24 @@
   margin-bottom: 8px;
 }
 
+.wrapperBottom {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.bottomText {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 160%;
+  text-align: center;
+  color: #272b32;
+  .extraText {
+    color: #314153;
+    font-weight: 600;
+  }
+}

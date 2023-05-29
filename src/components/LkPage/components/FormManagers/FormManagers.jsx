@@ -81,7 +81,6 @@ const FormManagers = ({
         form={form}
         autoComplete="off"
       >
-        <h2 className={style.subtitle}>Менеджеры</h2>
         <Form.List name="usersList">
           {(fields) => (
             <div className={style.cabinetsWrapper}>

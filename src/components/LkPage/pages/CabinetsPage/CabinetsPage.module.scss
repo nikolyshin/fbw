@@ -1,0 +1,13 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  max-width: 850px;
+}
+
+.titleWrapper {
+  display: flex;
+  gap: 150px;
+  align-items: center;
+  margin-bottom: 30px;
+}
