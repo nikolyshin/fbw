@@ -35,7 +35,7 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
       title="Лимиты остатков на складе"
       okText="Сохранить"
       loading={loading}
-      width={700}
+      width={900}
       onCancel={() => setOpen(false)}
       onOk={() => {
         form
@@ -48,43 +48,49 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
           });
       }}
     >
-      <div className={style.infoBlock}>
-        <div className={style.attention}>i</div>
-        Чтобы не пропустить когда товар закончится, вы можете задать лимиты для
-        остатков на складе. Каждому лимиту соответствует свой цвет. Если
-        значение в этих ячейках в таблице больше этого значения, то ячейка
-        «кол-во» окрасится в заданный цвет.
+      <div className={style.wrapper}>
+        <img className={style.image} src="/limits.png" alt="limits" />
+        <div>
+          <div className={style.infoBlock}>
+            <div className={style.attention}>i</div>
+            Чтобы не пропустить когда товар закончится, вы можете задать лимиты
+            для остатков на складе. Каждому лимиту соответствует свой цвет. Если
+            значение в этих ячейках в таблице больше этого значения, то ячейка
+            «кол-во» окрасится в заданный цвет.
+          </div>
+          <div className={style.blockForChange}>
+            <p className={style.title}>Изменить лимиты:</p>
+            <Form form={form} autoComplete="off" className={style.list}>
+              {limits.map((item) => (
+                <div key={item} className={style.element}>
+                  <Form.Item
+                    name={`${item}`}
+                    rules={[
+                      {
+                        required: true,
+                        message: 'Введите значение!'
+                      }
+                    ]}
+                    initialValue={companies[item]}
+                  >
+                    <InputNumber
+                      controls={false}
+                      min={0}
+                      style={{ width: '70px' }}
+                      bordered={false}
+                    />
+                  </Form.Item>
+                  <div
+                    className={style.color}
+                    style={{ backgroundColor: companies[`${item}_color`] }}
+                  />
+                </div>
+              ))}
+            </Form>
+          </div>
+        </div>
       </div>
-      <div className={style.blockForChange}>
-        <p className={style.title}>Изменить лимиты:</p>
-        <Form form={form} autoComplete="off" className={style.list}>
-          {limits.map((item) => (
-            <div key={item} className={style.element}>
-              <Form.Item
-                name={`${item}`}
-                rules={[
-                  {
-                    required: true,
-                    message: 'Введите значение!'
-                  }
-                ]}
-                initialValue={companies[item]}
-              >
-                <InputNumber
-                  controls={false}
-                  min={0}
-                  style={{ width: '70px' }}
-                  bordered={false}
-                />
-              </Form.Item>
-              <div
-                className={style.color}
-                style={{ backgroundColor: companies[`${item}_color`] }}
-              />
-            </div>
-          ))}
-        </Form>
-      </div>
+
       {!!error && <Alert closable message={error} type="error" />}
     </Modal>
   );
