@@ -6,7 +6,7 @@ import { fetchToken } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Login.module.scss';
 
-const Login = ({ setStep }) => {
+const Login = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [cookies, setCookie] = useCookies();
@@ -97,7 +97,7 @@ const Login = ({ setStep }) => {
             Еще нет аккаунта? Зарегистрируйтесь и получите{' '}
             <p className={style.extraText}>доступ на 14 дней бесплатно</p>
           </span>
-          <Button htmlType="submit" onClick={() => setStep('registration')}>
+          <Button htmlType="submit" onClick={() => navigate('/registration')}>
             Зарегистрироваться
           </Button>
         </div>

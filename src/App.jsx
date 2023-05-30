@@ -4,7 +4,6 @@ import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
@@ -22,6 +21,8 @@ import CabinetsPage from './components/LkPage/pages/CabinetsPage/CabinetsPage';
 import ManagersPage from './components/LkPage/pages/ManagersPage/ManagersPage';
 import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
 import Confirm from './components/Confirm';
+import Login from './components/auth/LoginPage/Login';
+import Registration from './components/auth/RegistrationPage/Registration';
 
 dayjs.locale('ru');
 
@@ -69,7 +70,8 @@ const App = () => {
 
       <main className="content">
         <Routes>
-          <Route path="login" element={<Auth />} />
+          <Route path="login" element={<Login />} />
+          <Route path="registration" element={<Registration />} />
           <Route element={<ProtectedRoute user={cookie.token} />}>
             <Route path="goodlist" element={<GoodList />} />
             <Route
