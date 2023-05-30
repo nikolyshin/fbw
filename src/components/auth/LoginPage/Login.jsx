@@ -24,7 +24,7 @@ const Login = () => {
         password
       });
       if (res.status === 200) {
-        setCookie('token', res.data?.access, { maxAge: 86400 });
+        setCookie('token', res.data?.access, { maxAge: 86400, path: '/' });
         navigate('/');
       } else {
         setError(res.data?.detail);
