@@ -18,7 +18,7 @@ const Confirm = () => {
       setLoading(true);
       const res = await fetchUsersConfirm({ code: id });
       if (res.status === 200) {
-        setCookie('token', res.data?.access, { maxAge: 86400 });
+        setCookie('token', res.data?.access, { maxAge: 86400, path: '/' });
         navigate('/');
       } else {
         setError(...Object.values(res.data));

@@ -64,10 +64,12 @@ const AppHeader = ({ user }) => {
           ))}
         </div>
         <div className={style.rightWrapper}>
-          <span className={style.user}>
-            {user?.last_name} {user?.first_name[0] + '.'}{' '}
-            {user?.middle_name[0] ? user?.middle_name[0] + '.' : ''}
-          </span>
+          {!!user && (
+            <span className={style.user}>
+              {user?.last_name} {user?.first_name[0] + '.'}{' '}
+              {user?.middle_name[0] ? user?.middle_name[0] + '.' : ''}
+            </span>
+          )}
           <button
             className={style.buttonLogout}
             onClick={() => {
