@@ -12,6 +12,7 @@ import style from './TarifsPage.module.scss';
 import { dateFormat, titleStyle } from '../../../helpers';
 import LKLayout from '../LKLayout/LKLayout';
 import dayjs from 'dayjs';
+import { useNavigate } from 'react-router-dom';
 
 const buttons = [
   {
@@ -35,6 +36,7 @@ const buttons = [
 const TarifsPage = ({ user, setUser }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
   const [usersList, setUsersList] = useState([]);
@@ -96,6 +98,9 @@ const TarifsPage = ({ user, setUser }) => {
   };
 
   useEffect(() => {
+    if (user?.role !== 'Администратор') {
+      navigate('/personal');
+    }
     if (user?.company?.id) {
       getCabinets();
       getUsersList();
@@ -103,7 +108,7 @@ const TarifsPage = ({ user, setUser }) => {
   }, [user]);
 
   return (
-    <LKLayout>
+    <LKLayout user={user}>
       <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Тарифы и оплата</h1>
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.currentTarif}>
