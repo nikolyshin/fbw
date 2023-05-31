@@ -201,9 +201,9 @@ const Statistic = memo(({ date, setDate }) => {
       ...arrDates.map((day, i) => {
         return {
           key: i,
-          title: dayjs(day).format(dateFormatReverse),
+          title: dayjs(day).format('DD-MM'),
           dataIndex: dayjs(day).format(dateFormat),
-          width: 80
+          width: 30
         };
       })
     ]);
