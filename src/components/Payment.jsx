@@ -1,10 +1,30 @@
-import { Button } from 'antd';
-import { useMemo } from 'react';
+import { Button, Spin } from 'antd';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { fetchPaymentSuccess } from '../api';
+import CustomLoading from './CustomLoading';
 import { titleStyle } from './helpers';
+import ModalSuccess from './ModalSuccess/ModalSuccess';
 
 const Payment = () => {
   let router = useLocation();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+
+  const getPaymentSuccess = async () => {
+    try {
+      setLoading(true);
+      const res = await fetchPaymentSuccess(router.search);
+      if (res.status === 200) {
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const text = useMemo(() => {
     if (router.pathname === '/payment-result') {
@@ -16,8 +36,14 @@ const Payment = () => {
     }
   }, [router]);
 
+  useEffect(() => {
+    if (router.pathname === '/payment-success') {
+      getPaymentSuccess();
+    }
+  }, [router]);
+
   return (
-    <>
+    <Spin indicator={<CustomLoading />} spinning={loading}>
       <h1 style={{ ...titleStyle }}>Статус оплаты</h1>
       <div
         style={{
@@ -32,7 +58,14 @@ const Payment = () => {
           <Button type="primary">Перейти в сервис</Button>
         </Link>
       </div>
-    </>
+      <ModalSuccess
+        type="error"
+        show={!!error}
+        setShow={setError}
+        title="Произошла ошибка"
+        subtitle={error}
+      />
+    </Spin>
   );
 };
 
