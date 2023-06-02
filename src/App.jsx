@@ -23,6 +23,7 @@ import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
 import Confirm from './components/Confirm';
 import Login from './components/auth/LoginPage/Login';
 import Registration from './components/auth/RegistrationPage/Registration';
+import PaymentSuccess from './components/PaymentSuccess';
 
 dayjs.locale('ru');
 
@@ -96,7 +97,7 @@ const App = () => {
           </Route>
 
           <Route path="payment-result" element={<Payment />} />
-          <Route path="payment-success" element={<Payment />} />
+          <Route path="payment-success" element={<PaymentSuccess />} />
           <Route path="payment-fail" element={<Payment />} />
           <Route path="confirm/:id" element={<Confirm />} />
 
