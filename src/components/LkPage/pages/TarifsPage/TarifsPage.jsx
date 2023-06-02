@@ -1,92 +1,52 @@
 import { Button, Spin } from 'antd';
 import { useEffect } from 'react';
 import { useState } from 'react';
-import {
-  fetchGetCompaniesWbKeys,
-  fetchGetCompaniesWbKeysStatus,
-  fetchUsersList
-} from '../../../../api';
+import { fetchPayment } from '../../../../api';
 import CustomLoading from '../../../CustomLoading';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './TarifsPage.module.scss';
-import { dateFormat, titleStyle } from '../../../helpers';
+import { titleStyle } from '../../../helpers';
 import LKLayout from '../LKLayout/LKLayout';
 import dayjs from 'dayjs';
 import { useNavigate } from 'react-router-dom';
+import CustomButton from '../../../CustomButton/CustomButton';
 
 const buttons = [
   {
     name: '1 месяц',
-    value: '1'
+    value: '1',
+    disabled: false
   },
   {
     name: '3 месяца',
-    value: '3'
+    value: '3',
+    disabled: true
   },
   {
     name: '6 месяцев',
-    value: '6'
+    value: '6',
+    disabled: true
   },
   {
     name: '1 год',
-    value: '365'
+    value: '365',
+    disabled: true
   }
 ];
 
-const TarifsPage = ({ user, setUser }) => {
+const TarifsPage = ({ user }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
-  const [usersList, setUsersList] = useState([]);
+  const [payment, setPayment] = useState([]);
 
-  const getStatus = async (data) => {
+  const getPayment = async () => {
     try {
       setLoading(true);
-
-      const res = await fetchGetCompaniesWbKeysStatus({
-        company_id: user.company?.id,
-        wbkey_id: data.id
-      });
+      const res = await fetchPayment();
       if (res.status === 200) {
-        setCompaniesWbKeys((prev) => [...prev, { ...res.data, ...data }]);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getCabinets = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchGetCompaniesWbKeys({
-        company_id: user.company?.id
-      });
-      if (res.status === 200) {
-        res.data.forEach((el) => {
-          getStatus(el);
-        });
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getUsersList = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchUsersList({ company_id: user.company?.id });
-      if (res.status === 200) {
-        setUsersList(res.data);
+        setPayment(res.data);
       } else {
         setError(res.data?.detail);
       }
@@ -98,12 +58,12 @@ const TarifsPage = ({ user, setUser }) => {
   };
 
   useEffect(() => {
+    getPayment();
+  }, []);
+
+  useEffect(() => {
     if (user?.role !== 'Администратор') {
       navigate('/personal');
-    }
-    if (user?.company?.id) {
-      getCabinets();
-      getUsersList();
     }
   }, [user]);
 
@@ -129,23 +89,40 @@ const TarifsPage = ({ user, setUser }) => {
             </p>
           </span>
         </div>
-        {/* <div className={style.othersTarif}>
+        <div className={style.othersTarif}>
           <h2 className={style.subHeader}>Выберите свой план</h2>
           <div className={style.buttonsWrapper}>
             {buttons.map((item) => (
-              <Button block key={item.value}>
+              <Button block key={item.value} disabled={item.disabled}>
                 {item.name}
               </Button>
             ))}
           </div>
-          <div className={style.promo}>
-            {buttons.map((item) => (
-              <Button block key={item.value}>
-                {item.name}
-              </Button>
-            ))}
+        </div>
+        {!!payment[0] && (
+          <div className={style.payment}>
+            <p className={style.paymentTitle}>{payment[0].name}</p>
+            <div className={style.paymentDescription}>
+              <p>{payment[0].left_description}</p>
+              <p className={style.right_description}>
+                {payment[0].right_description}
+              </p>
+            </div>
+            <div className={style.paymentFooter}>
+              <span className={style.priceWrapper}>
+                <p className={style.price}> {`${payment[0].sum} ₽`}</p>
+                <p className={style.descriptionPrice}>в месяц</p>
+              </span>
+              <CustomButton
+                type="primary"
+                color="green"
+                text="Оплатить подписку"
+                target="_blank"
+                href={payment[0].pay_src}
+              />
+            </div>
           </div>
-        </div> */}
+        )}
       </Spin>
       <ModalSuccess
         type="error"

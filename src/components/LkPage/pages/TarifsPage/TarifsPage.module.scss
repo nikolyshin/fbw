@@ -34,3 +34,84 @@
   display: flex;
   gap: 10px;
 }
+
+.payment {
+  margin-top: 24px;
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px 28px 28px 30px;
+
+  background: linear-gradient(
+    31.98deg,
+    #41c686 -39.28%,
+    #43c687 -33.32%,
+    #47c78a -27.36%,
+    #4fc98f -21.39%,
+    #5bcc95 -15.43%,
+    #69d09e -9.47%,
+    #7bd4a9 -3.51%,
+    #8ed8b5 2.46%,
+    #a2ddc1 8.42%,
+    #b5e1cc 14.38%,
+    #c7e6d7 20.35%,
+    #d5e9e0 26.31%,
+    #e1ece6 32.27%,
+    #e9eeeb 38.23%,
+    #eeefee 44.2%,
+    #efefef 50.16%
+  );
+
+  border-radius: 16px;
+
+  .paymentTitle {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.03em;
+    color: #41c686;
+    margin-bottom: 16px;
+  }
+  .paymentDescription {
+    display: flex;
+    gap: 60px;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+    color: #272b32;
+    margin-bottom: 110px;
+  }
+
+  .paymentFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .priceWrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.03em;
+    color: #272b32;
+  }
+
+  .descriptionPrice {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 150%;
+    color: #272b32;
+  }
+}

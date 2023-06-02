@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, memo } from 'react';
 import { Table } from 'antd';
 import {
   dateFormat,
-  dateFormatReverse,
   defaultPagination,
   names,
   tableHeight,

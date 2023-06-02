@@ -87,10 +87,7 @@ const App = () => {
               path="personal"
               element={<PersonalDataPage user={user} setUser={setUser} />}
             />
-            <Route
-              path="subscription"
-              element={<TarifsPage user={user} setUser={setUser} />}
-            />
+            <Route path="subscription" element={<TarifsPage user={user} />} />
             <Route path="cabinets" element={<CabinetsPage user={user} />} />
             <Route
               path="managers"
