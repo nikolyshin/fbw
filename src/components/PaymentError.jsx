@@ -15,7 +15,7 @@ const PaymentError = () => {
     try {
       setLoading(true);
       const res = await fetchPaymentError(router.search);
-      if (res.status === 208) {
+      if (res.status === 501) {
         setText('Проблема при оплате подписки, попробуйте оплатить снова.');
         setShowButton(true);
       } else {

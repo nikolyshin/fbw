@@ -15,7 +15,7 @@ const PaymentSuccess = () => {
     try {
       setLoading(true);
       const res = await fetchPaymentSuccess(router.search);
-      if (res.status === 208) {
+      if ([208, 226, 203].includes(res.status)) {
         setText('Ваша подписка успешно оплачена.');
         setShowButton(true);
       } else {
