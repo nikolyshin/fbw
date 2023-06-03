@@ -343,3 +343,9 @@ export const fetchPaymentSuccess = (data) => {
     return { data: response.data, status: response.status };
   });
 };
+
+export const fetchPaymentError = (data) => {
+  return client.get(`/payments/error${data}`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
