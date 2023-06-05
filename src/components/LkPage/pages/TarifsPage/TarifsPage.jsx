@@ -117,7 +117,6 @@ const TarifsPage = ({ user }) => {
                 type="primary"
                 color="green"
                 text="Оплатить подписку"
-                target="_blank"
                 href={payment[0].pay_src}
               />
             </div>
