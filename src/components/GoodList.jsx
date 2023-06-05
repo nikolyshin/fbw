@@ -354,6 +354,10 @@ const GoodList = memo(() => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table

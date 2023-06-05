@@ -218,6 +218,10 @@ const Statistic = memo(({ date, setDate }) => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table

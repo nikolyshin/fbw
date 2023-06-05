@@ -26,7 +26,8 @@ const PageHeader = ({
   surcharge,
   setSurcharge,
   planIncomes,
-  setPlanIncomes
+  setPlanIncomes,
+  clearFilters
 }) => {
   let router = useLocation();
   const [openDate, setOpenDate] = useState(false);
@@ -218,6 +219,7 @@ const PageHeader = ({
       </div>
 
       <div className={style.right}>
+        <Button onClick={clearFilters}>Сбросить фильтры</Button>
         <div className={style.wrapperRow}>
           <span className={style.title}>Столбцы:</span>
           <SelectColumns

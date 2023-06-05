@@ -55,6 +55,11 @@ const Plane = memo(({ date, setDate }) => {
   const [goods, setGoods] = useState([]);
   const [filters, setFilters] = useState(null);
 
+  const clearFact = () => {
+    localStorage.removeItem('incomes');
+    setInputsValues([]);
+  };
+
   const handlerCreateIncomes = async ({ value, record, item }) => {
     let items = JSON.parse(localStorage.getItem('incomes')) || [];
 
@@ -467,9 +472,8 @@ const Plane = memo(({ date, setDate }) => {
       setLoading(true);
       const res = await fetchWarehousesCreateIncomes(incomes);
       if (res.status === 201) {
-        localStorage.removeItem('incomes');
         setShowModal(true);
-        setInputsValues([]);
+        clearFact();
       } else {
         setError(true);
       }
@@ -506,6 +510,10 @@ const Plane = memo(({ date, setDate }) => {
         surcharge={surcharge}
         setPlanIncomes={setPlanIncomes}
         setSurcharge={setSurcharge}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table
@@ -522,6 +530,9 @@ const Plane = memo(({ date, setDate }) => {
         columns={[...columnsSelectOrders, ...columnsSelectWh]}
         dataSource={dataSource}
       />
+      <div>
+        <Button onClick={clearFact}>Очистить факт</Button>
+      </div>
       <ModalSuccess
         type="error"
         show={!!error}
