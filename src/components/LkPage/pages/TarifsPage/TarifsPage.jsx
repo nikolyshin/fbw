@@ -110,7 +110,7 @@ const TarifsPage = ({ user }) => {
             </div>
             <div className={style.paymentFooter}>
               <span className={style.priceWrapper}>
-                <p className={style.price}> {`${payment[0].sum} ₽`}</p>
+                <p className={style.price}> {`${payment[0].normalized_sum} ₽`}</p>
                 <p className={style.descriptionPrice}>в месяц</p>
               </span>
               <CustomButton
