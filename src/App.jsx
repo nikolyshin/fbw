@@ -75,7 +75,7 @@ const App = () => {
           <Route path="login" element={<Login />} />
           <Route path="registration" element={<Registration />} />
           <Route element={<ProtectedRoute user={cookie.token} />}>
-            <Route path="goodlist" element={<GoodList />} />
+            <Route path="goodlist" element={<GoodList user={user} />} />
             <Route
               path="stats"
               element={<Plane date={date} setDate={setDate} />}

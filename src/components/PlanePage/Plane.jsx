@@ -6,13 +6,14 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import { useEffect, useState, memo } from 'react';
-import { Table, InputNumber, Button } from 'antd';
+import { Table, InputNumber, Button, Switch } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import {
   dateFormat,
   defaultPagination,
   names,
+  sortDirections,
   tableHeight,
   titleStyle
 } from '../helpers';
@@ -521,7 +522,7 @@ const Plane = memo(({ date, setDate }) => {
           spinning: loading || loadingFilters || loadingWh,
           indicator: <CustomLoading />
         }}
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         size="small"
         scroll={{ x: 0, y: tableHeight }}
         sticky={{ offsetHeader: 0 }}
@@ -531,7 +532,9 @@ const Plane = memo(({ date, setDate }) => {
         dataSource={dataSource}
       />
       <div>
+        {/* <Button onClick={clearFact}>{`План -> Факт`}</Button> */}
         <Button onClick={clearFact}>Очистить факт</Button>
+        {/* <Switch defaultChecked onChange={onChange} /> */}
       </div>
       <ModalSuccess
         type="error"

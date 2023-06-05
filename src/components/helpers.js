@@ -3,6 +3,7 @@ export const dateTimeFormat = 'DD-MM-YYYY HH:mm:ss';
 export const dateFormat = 'YYYY-MM-DD';
 export const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
 export const tableHeight = 'calc(100vh - 400px)';
+export const sortDirections = ['descend', 'ascend'];
 export const titleStyle = {
   fontWeight: 600,
   fontSize: '22px',

@@ -13,6 +13,7 @@ import {
   dateFormatReverse,
   defaultPagination,
   names,
+  sortDirections,
   tableHeight,
   titleStyle
 } from './helpers';
@@ -364,7 +365,7 @@ const Delivery = memo(() => {
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
@@ -405,6 +406,7 @@ const Delivery = memo(() => {
       />
       <ModalSuccess
         type="error"
+        show={!!error}
         setShow={setError}
         title="Произошла ошибка"
         subtitle={error}

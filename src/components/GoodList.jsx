@@ -8,7 +8,13 @@ import { Table } from 'antd';
 import ResizableTitle from './ResizableTitle';
 import { resize } from './resize';
 import FilterRange from './FilterRange';
-import { defaultPagination, names, tableHeight, titleStyle } from './helpers';
+import {
+  defaultPagination,
+  names,
+  sortDirections,
+  tableHeight,
+  titleStyle
+} from './helpers';
 import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import ModalChangeProduct from './ModalChangeProduct/ModalChangeProduct';
@@ -17,7 +23,7 @@ import CustomLoading from './CustomLoading/CustomLoading';
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = memo(() => {
+const GoodList = memo(({ user }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -354,6 +360,7 @@ const GoodList = memo(() => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        user={user}
         clearFilters={() => {
           setCurrentFilters([]);
           localStorage.removeItem(filtersSave);
@@ -361,7 +368,7 @@ const GoodList = memo(() => {
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />

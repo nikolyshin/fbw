@@ -4,6 +4,7 @@ import {
   dateFormat,
   defaultPagination,
   names,
+  sortDirections,
   tableHeight,
   titleStyle
 } from './helpers';
@@ -225,7 +226,7 @@ const Statistic = memo(({ date, setDate }) => {
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
