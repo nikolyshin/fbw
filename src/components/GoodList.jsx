@@ -181,7 +181,7 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 130
       },
       {
         title: names.category,
@@ -219,7 +219,7 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 140
+        width: 145
       },
       {
         title: names.article_1c,
@@ -241,7 +241,7 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 110,
+        width: 95,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -290,7 +290,7 @@ const GoodList = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.stock_fbs,
@@ -305,13 +305,13 @@ const GoodList = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.discount_price,
         dataIndex: 'discount_price',
         sorter: true,
-        width: 140,
+        width: 160,
         filteredValue: currentFilters.discount_price,
         filterDropdown: (props) => (
           <FilterRange
@@ -325,7 +325,7 @@ const GoodList = memo(({ user }) => {
         title: names.price,
         dataIndex: 'price',
         sorter: true,
-        width: 100,
+        width: 160,
         filteredValue: currentFilters.price,
         filterDropdown: (props) => (
           <FilterRange
@@ -339,7 +339,7 @@ const GoodList = memo(({ user }) => {
         title: names.discount,
         dataIndex: 'discount',
         sorter: true,
-        width: 100,
+        width: 110,
         filteredValue: currentFilters.discount,
         filterDropdown: (props) => (
           <FilterRange
@@ -357,7 +357,7 @@ const GoodList = memo(({ user }) => {
       {
         title: 'Новинка',
         dataIndex: 'new',
-        width: 100,
+        width: 70,
         render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
       },
       {
@@ -368,7 +368,7 @@ const GoodList = memo(({ user }) => {
       {
         title: 'Закупочная цена',
         dataIndex: 'purchase_price',
-        width: 100
+        width: 120
       },
       {
         title: 'Остаток на своем складе',

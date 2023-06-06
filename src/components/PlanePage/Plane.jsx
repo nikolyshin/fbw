@@ -274,7 +274,7 @@ const Plane = memo(({ date, setDate }) => {
         title: names.wb_key,
         dataIndex: 'wb_key',
         fixed: 'left',
-        width: 150,
+        width: 130,
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.wb_key,
@@ -287,7 +287,7 @@ const Plane = memo(({ date, setDate }) => {
         dataIndex: 'category',
         fixed: 'left',
         sorter: true,
-        width: 150,
+        width: 120,
         filterSearch: true,
         filteredValue: currentFilters.category,
         filters: filters?.categories?.map((item) => {
@@ -299,7 +299,7 @@ const Plane = memo(({ date, setDate }) => {
         dataIndex: 'subject',
         fixed: 'left',
         sorter: true,
-        width: 150,
+        width: 145,
         filterSearch: true,
         filteredValue: currentFilters.subject,
         filters: filters?.subjects?.map((item) => {
@@ -350,7 +350,7 @@ const Plane = memo(({ date, setDate }) => {
         filters: filters?.articles_wb?.map((item) => {
           return { text: item, value: item };
         }),
-        width: 150,
+        width: 95,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -373,7 +373,7 @@ const Plane = memo(({ date, setDate }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.stock_fbs,
@@ -387,19 +387,19 @@ const Plane = memo(({ date, setDate }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.orders,
         dataIndex: 'orders',
         sorter: true,
-        width: 150
+        width: 85
       },
       {
         title: 'Выкупы',
         dataIndex: 'sales',
         sorter: true,
-        width: 150
+        width: 85
       }
     ]);
   }, [filters]);
