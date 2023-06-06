@@ -59,6 +59,7 @@ const Plane = memo(({ date, setDate }) => {
   const clearFact = () => {
     localStorage.removeItem('incomes');
     setInputsValues([]);
+    setDataSource([]);
   };
 
   const handlerCreateIncomes = async ({ value, record, item }) => {
@@ -80,6 +81,28 @@ const Plane = memo(({ date, setDate }) => {
 
     localStorage.setItem('incomes', JSON.stringify(items));
     setInputsValues(items);
+  };
+
+  const planeToFact = async () => {
+    const arr = [];
+    const items = [];
+    dataSource?.forEach((item) => {
+      const obj = { ...item };
+      item.stocks.forEach((el) => {
+        obj[`fact_${el.warehouse_id}`] = el.incomes_plan;
+
+        items.push({
+          item_id: item.id,
+          quantity: el.incomes_plan,
+          warehouse_id: el.warehouse_id
+        });
+      });
+
+      // arr.push(obj);
+    });
+    localStorage.setItem('incomes', JSON.stringify(items));
+    setInputsValues(items);
+    setDataSource(arr);
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
@@ -243,7 +266,7 @@ const Plane = memo(({ date, setDate }) => {
       arr.push(obj);
     });
     setDataSource(arr);
-  }, [goods]);
+  }, [goods, inputsValues]);
 
   useEffect(() => {
     setColumnsOrders([
@@ -531,8 +554,8 @@ const Plane = memo(({ date, setDate }) => {
         columns={[...columnsSelectOrders, ...columnsSelectWh]}
         dataSource={dataSource}
       />
-      <div>
-        {/* <Button onClick={clearFact}>{`План -> Факт`}</Button> */}
+      <div className={style.footer}>
+        <Button onClick={planeToFact}>{`План -> Факт`}</Button>
         <Button onClick={clearFact}>Очистить факт</Button>
         {/* <Switch defaultChecked onChange={onChange} /> */}
       </div>
