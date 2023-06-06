@@ -137,11 +137,11 @@ const Statistic = memo(({ date, setDate }) => {
     getListFilters();
   }, []);
 
-  // useEffect(() => {
-  //   if (columns.length) {
-  //     setColumnsSelect(columns);
-  //   }
-  // }, [columns]);
+  useEffect(() => {
+    if (columns.length) {
+      setColumnsSelect(columns);
+    }
+  }, [columns]);
 
   useEffect(() => {
     setColumns([
