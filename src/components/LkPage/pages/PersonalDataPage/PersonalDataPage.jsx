@@ -12,7 +12,7 @@ const PersonalDataPage = ({ user, setUser }) => {
   const [error, setError] = useState('');
 
   return (
-    <LKLayout>
+    <LKLayout user={user}>
       <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Мои данные</h1>
 
       <Spin indicator={<CustomLoading />} spinning={loading}>

@@ -7,17 +7,21 @@ const CustomButton = ({
   color = '',
   text,
   onClick,
+  target,
   icon,
   htmlType,
-  className = ''
+  className = '',
+  href
 }) => (
   <Button
     className={`${color && style[color]} ${className}`}
     type={type}
+    target={target}
     danger={danger}
     onClick={onClick}
     icon={icon}
     htmlType={htmlType}
+    href={href}
   >
     {text}
   </Button>

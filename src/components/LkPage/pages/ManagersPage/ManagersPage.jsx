@@ -12,8 +12,10 @@ import style from './ManagersPage.module.scss';
 import { titleStyle } from '../../../helpers';
 import FormManagers from '../../components/FormManagers/FormManagers';
 import LKLayout from '../LKLayout/LKLayout';
+import { useNavigate } from 'react-router-dom';
 
-const ManagersPage = ({ user, setUser }) => {
+const ManagersPage = ({ user }) => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -77,6 +79,9 @@ const ManagersPage = ({ user, setUser }) => {
   };
 
   useEffect(() => {
+    if (user?.role !== 'Администратор') {
+      navigate('/personal');
+    }
     if (user?.company?.id) {
       getCabinets();
       getUsersList();
@@ -84,7 +89,7 @@ const ManagersPage = ({ user, setUser }) => {
   }, [user]);
 
   return (
-    <LKLayout>
+    <LKLayout user={user}>
       <h1 style={{ ...titleStyle, marginBottom: '30px' }}>Менеджеры</h1>
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>

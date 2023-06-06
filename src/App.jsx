@@ -4,7 +4,6 @@ import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-import Auth from './components/auth/Auth';
 
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
@@ -22,6 +21,10 @@ import CabinetsPage from './components/LkPage/pages/CabinetsPage/CabinetsPage';
 import ManagersPage from './components/LkPage/pages/ManagersPage/ManagersPage';
 import TarifsPage from './components/LkPage/pages/TarifsPage/TarifsPage';
 import Confirm from './components/Confirm';
+import Login from './components/auth/LoginPage/Login';
+import Registration from './components/auth/RegistrationPage/Registration';
+import PaymentSuccess from './components/PaymentSuccess';
+import PaymentError from './components/PaymentError';
 
 dayjs.locale('ru');
 
@@ -69,9 +72,10 @@ const App = () => {
 
       <main className="content">
         <Routes>
-          <Route path="login" element={<Auth />} />
+          <Route path="login" element={<Login />} />
+          <Route path="registration" element={<Registration />} />
           <Route element={<ProtectedRoute user={cookie.token} />}>
-            <Route path="goodlist" element={<GoodList />} />
+            <Route path="goodlist" element={<GoodList user={user} />} />
             <Route
               path="stats"
               element={<Plane date={date} setDate={setDate} />}
@@ -85,10 +89,7 @@ const App = () => {
               path="personal"
               element={<PersonalDataPage user={user} setUser={setUser} />}
             />
-            <Route
-              path="subscription"
-              element={<TarifsPage user={user} setUser={setUser} />}
-            />
+            <Route path="subscription" element={<TarifsPage user={user} />} />
             <Route path="cabinets" element={<CabinetsPage user={user} />} />
             <Route
               path="managers"
@@ -97,8 +98,8 @@ const App = () => {
           </Route>
 
           <Route path="payment-result" element={<Payment />} />
-          <Route path="payment-success" element={<Payment />} />
-          <Route path="payment-fail" element={<Payment />} />
+          <Route path="payment-success" element={<PaymentSuccess />} />
+          <Route path="payment-fail" element={<PaymentError />} />
           <Route path="confirm/:id" element={<Confirm />} />
 
           <Route path="*" element={<PageNotFound />} />

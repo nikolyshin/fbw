@@ -15,7 +15,7 @@ import { fetchRegistration } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Registration.module.scss';
 
-const Registration = ({ setStep }) => {
+const Registration = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [openModalSuccess, setOpenModalSuccess] = useState(false);
@@ -211,7 +211,7 @@ const Registration = ({ setStep }) => {
             <div className={style.wrapperBottom}>
               <p className={style.bottomText}>Уже есть аккаунт?</p>
               <div className={style.buttonsWrapper}>
-                <Button onClick={() => setStep('login')}>Войти</Button>
+                <Button onClick={() => navigate('/login')}>Войти</Button>
               </div>
             </div>
           </div>

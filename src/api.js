@@ -2,8 +2,12 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 import qs from 'qs';
 
+//'https://api.mp-log.ru/api/v1'
+//'https://fbw.webashim.site/api/v1',
+
 const client = axios.create({
-  baseURL: process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
+  baseURL:
+    process.env.REACT_APP_BACKEND_HOST || 'https://fbw.webashim.site/api/v1',
   paramsSerializer: (params) => {
     return qs.stringify(params, { arrayFormat: 'comma', skipNulls: true });
   }
@@ -15,7 +19,6 @@ client.interceptors.response.use(
     if (e.response.status == 401) {
       localStorage.clear();
       Cookies.remove('token');
-      // window.location.reload();
     }
     return Promise.resolve(e.response);
   }
@@ -106,6 +109,29 @@ export const fetchToken = (data) => {
   return client.post(`/token/`, data).then((response) => {
     return { data: response.data, status: response.status };
   });
+};
+
+export const fetchGoodsImport = (formData) => {
+  return client
+    .post('/goods/import', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchGoodsExport = (data) => {
+  return client
+    .get('/goods/export', {
+      params: data,
+      responseType: 'blob'
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoods = (data) => {
@@ -321,6 +347,28 @@ export const fetchGetCompaniesSurcharge = (data) => {
 
 export const fetchPatchCompaniesSurcharge = (data) => {
   return client.patch('/companies/surcharge', data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+export const fetchPayment = (data) => {
+  return client
+    .get(`/payments/subscription_offer`, {
+      params: data
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchPaymentSuccess = (data) => {
+  return client.get(`/payments/success${data}`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+export const fetchPaymentError = (data) => {
+  return client.get(`/payments/error${data}`).then((response) => {
     return { data: response.data, status: response.status };
   });
 };

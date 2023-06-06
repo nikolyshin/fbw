@@ -8,7 +8,13 @@ import { Table } from 'antd';
 import ResizableTitle from './ResizableTitle';
 import { resize } from './resize';
 import FilterRange from './FilterRange';
-import { defaultPagination, names, tableHeight, titleStyle } from './helpers';
+import {
+  defaultPagination,
+  names,
+  sortDirections,
+  tableHeight,
+  titleStyle
+} from './helpers';
 import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import ModalChangeProduct from './ModalChangeProduct/ModalChangeProduct';
@@ -17,7 +23,7 @@ import CustomLoading from './CustomLoading/CustomLoading';
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = memo(() => {
+const GoodList = memo(({ user }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -175,7 +181,7 @@ const GoodList = memo(() => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 130
       },
       {
         title: names.category,
@@ -213,7 +219,7 @@ const GoodList = memo(() => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 140
+        width: 145
       },
       {
         title: names.article_1c,
@@ -235,7 +241,7 @@ const GoodList = memo(() => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 110,
+        width: 95,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -284,7 +290,7 @@ const GoodList = memo(() => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.stock_fbs,
@@ -299,13 +305,13 @@ const GoodList = memo(() => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.discount_price,
         dataIndex: 'discount_price',
         sorter: true,
-        width: 140,
+        width: 160,
         filteredValue: currentFilters.discount_price,
         filterDropdown: (props) => (
           <FilterRange
@@ -319,7 +325,7 @@ const GoodList = memo(() => {
         title: names.price,
         dataIndex: 'price',
         sorter: true,
-        width: 100,
+        width: 160,
         filteredValue: currentFilters.price,
         filterDropdown: (props) => (
           <FilterRange
@@ -333,7 +339,7 @@ const GoodList = memo(() => {
         title: names.discount,
         dataIndex: 'discount',
         sorter: true,
-        width: 100,
+        width: 110,
         filteredValue: currentFilters.discount,
         filterDropdown: (props) => (
           <FilterRange
@@ -342,6 +348,32 @@ const GoodList = memo(() => {
             max={filters?.discount?.max_value}
           />
         )
+      },
+      {
+        title: 'Группа приоритета',
+        dataIndex: 'priority_group',
+        width: 100
+      },
+      {
+        title: 'Новинка',
+        dataIndex: 'new',
+        width: 70,
+        render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
+      },
+      {
+        title: 'Срок исполнения заказа поставщиком',
+        dataIndex: 'order_execution_time',
+        width: 100
+      },
+      {
+        title: 'Закупочная цена',
+        dataIndex: 'purchase_price',
+        width: 120
+      },
+      {
+        title: 'Остаток на своем складе',
+        dataIndex: 'self_stock',
+        width: 100
       }
     ]);
   }, [filters]);
@@ -354,10 +386,15 @@ const GoodList = memo(() => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        user={user}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />

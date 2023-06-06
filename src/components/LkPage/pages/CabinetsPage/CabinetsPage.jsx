@@ -11,8 +11,10 @@ import {
 } from '../../../../api';
 import LKLayout from '../LKLayout/LKLayout';
 import { titleStyle } from '../../../helpers';
+import { useNavigate } from 'react-router-dom';
 
 const CabinetsPage = ({ user }) => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -71,13 +73,16 @@ const CabinetsPage = ({ user }) => {
   };
 
   useEffect(() => {
+    if (user?.role !== 'Администратор') {
+      navigate('/personal');
+    }
     if (user?.company?.id) {
       getCabinets();
     }
   }, [user]);
 
   return (
-    <LKLayout>
+    <LKLayout user={user}>
       <div className={style.titleWrapper}>
         <h1 style={{ ...titleStyle }}>Кабинеты</h1>
         <a

@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState, memo } from 'react';
 import { Table } from 'antd';
 import {
   dateFormat,
-  dateFormatReverse,
   defaultPagination,
   names,
+  sortDirections,
   tableHeight,
   titleStyle
 } from './helpers';
@@ -146,7 +146,7 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
-        width: 110,
+        width: 130,
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.wb_key,
@@ -161,7 +161,7 @@ const Statistic = memo(({ date, setDate }) => {
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.category,
-        width: 130,
+        width: 120,
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
@@ -173,7 +173,7 @@ const Statistic = memo(({ date, setDate }) => {
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.subject,
-        width: 130,
+        width: 145,
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
@@ -182,7 +182,7 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.brand,
         dataIndex: 'brand',
-        width: 90,
+        width: 100,
         filteredValue: currentFilters.brand,
         sorter: true,
         filterSearch: true,
@@ -201,9 +201,9 @@ const Statistic = memo(({ date, setDate }) => {
       ...arrDates.map((day, i) => {
         return {
           key: i,
-          title: dayjs(day).format(dateFormatReverse),
+          title: dayjs(day).format('DD-MM'),
           dataIndex: dayjs(day).format(dateFormat),
-          width: 80
+          width: 55
         };
       })
     ]);
@@ -219,10 +219,14 @@ const Statistic = memo(({ date, setDate }) => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />

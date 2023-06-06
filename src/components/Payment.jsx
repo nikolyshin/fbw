@@ -9,10 +9,6 @@ const Payment = () => {
   const text = useMemo(() => {
     if (router.pathname === '/payment-result') {
       return 'Выполняется процесс оплаты.';
-    } else if (router.pathname === '/payment-success') {
-      return 'Ваша подписка успешно оплачена.';
-    } else if (router.pathname === '/payment-fail') {
-      return 'Проблема при оплате подписки, попробуйте оплатить снова.';
     }
   }, [router]);
 

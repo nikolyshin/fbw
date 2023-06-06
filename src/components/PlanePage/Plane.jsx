@@ -6,13 +6,14 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import { useEffect, useState, memo } from 'react';
-import { Table, InputNumber, Button } from 'antd';
+import { Table, InputNumber, Button, Switch } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import {
   dateFormat,
   defaultPagination,
   names,
+  sortDirections,
   tableHeight,
   titleStyle
 } from '../helpers';
@@ -55,6 +56,12 @@ const Plane = memo(({ date, setDate }) => {
   const [goods, setGoods] = useState([]);
   const [filters, setFilters] = useState(null);
 
+  const clearFact = () => {
+    localStorage.removeItem('incomes');
+    setInputsValues([]);
+    setDataSource([]);
+  };
+
   const handlerCreateIncomes = async ({ value, record, item }) => {
     let items = JSON.parse(localStorage.getItem('incomes')) || [];
 
@@ -74,6 +81,28 @@ const Plane = memo(({ date, setDate }) => {
 
     localStorage.setItem('incomes', JSON.stringify(items));
     setInputsValues(items);
+  };
+
+  const planeToFact = async () => {
+    const arr = [];
+    const items = [];
+    dataSource?.forEach((item) => {
+      const obj = { ...item };
+      item.stocks.forEach((el) => {
+        obj[`fact_${el.warehouse_id}`] = el.incomes_plan;
+
+        items.push({
+          item_id: item.id,
+          quantity: el.incomes_plan,
+          warehouse_id: el.warehouse_id
+        });
+      });
+
+      // arr.push(obj);
+    });
+    localStorage.setItem('incomes', JSON.stringify(items));
+    setInputsValues(items);
+    setDataSource(arr);
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
@@ -237,7 +266,7 @@ const Plane = memo(({ date, setDate }) => {
       arr.push(obj);
     });
     setDataSource(arr);
-  }, [goods]);
+  }, [goods, inputsValues]);
 
   useEffect(() => {
     setColumnsOrders([
@@ -245,7 +274,7 @@ const Plane = memo(({ date, setDate }) => {
         title: names.wb_key,
         dataIndex: 'wb_key',
         fixed: 'left',
-        width: 150,
+        width: 130,
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.wb_key,
@@ -258,7 +287,7 @@ const Plane = memo(({ date, setDate }) => {
         dataIndex: 'category',
         fixed: 'left',
         sorter: true,
-        width: 150,
+        width: 120,
         filterSearch: true,
         filteredValue: currentFilters.category,
         filters: filters?.categories?.map((item) => {
@@ -270,7 +299,7 @@ const Plane = memo(({ date, setDate }) => {
         dataIndex: 'subject',
         fixed: 'left',
         sorter: true,
-        width: 150,
+        width: 145,
         filterSearch: true,
         filteredValue: currentFilters.subject,
         filters: filters?.subjects?.map((item) => {
@@ -321,7 +350,7 @@ const Plane = memo(({ date, setDate }) => {
         filters: filters?.articles_wb?.map((item) => {
           return { text: item, value: item };
         }),
-        width: 150,
+        width: 95,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -344,7 +373,7 @@ const Plane = memo(({ date, setDate }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.stock_fbs,
@@ -358,19 +387,19 @@ const Plane = memo(({ date, setDate }) => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.orders,
         dataIndex: 'orders',
         sorter: true,
-        width: 150
+        width: 85
       },
       {
         title: 'Выкупы',
         dataIndex: 'sales',
         sorter: true,
-        width: 150
+        width: 85
       }
     ]);
   }, [filters]);
@@ -467,9 +496,8 @@ const Plane = memo(({ date, setDate }) => {
       setLoading(true);
       const res = await fetchWarehousesCreateIncomes(incomes);
       if (res.status === 201) {
-        localStorage.removeItem('incomes');
         setShowModal(true);
-        setInputsValues([]);
+        clearFact();
       } else {
         setError(true);
       }
@@ -506,6 +534,10 @@ const Plane = memo(({ date, setDate }) => {
         surcharge={surcharge}
         setPlanIncomes={setPlanIncomes}
         setSurcharge={setSurcharge}
+        clearFilters={() => {
+          setCurrentFilters([]);
+          localStorage.removeItem(filtersSave);
+        }}
       />
 
       <Table
@@ -513,7 +545,7 @@ const Plane = memo(({ date, setDate }) => {
           spinning: loading || loadingFilters || loadingWh,
           indicator: <CustomLoading />
         }}
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         size="small"
         scroll={{ x: 0, y: tableHeight }}
         sticky={{ offsetHeader: 0 }}
@@ -522,6 +554,11 @@ const Plane = memo(({ date, setDate }) => {
         columns={[...columnsSelectOrders, ...columnsSelectWh]}
         dataSource={dataSource}
       />
+      <div className={style.footer}>
+        <Button onClick={planeToFact}>{`План -> Факт`}</Button>
+        <Button onClick={clearFact}>Очистить факт</Button>
+        {/* <Switch defaultChecked onChange={onChange} /> */}
+      </div>
       <ModalSuccess
         type="error"
         show={!!error}
