@@ -348,6 +348,32 @@ const GoodList = memo(({ user }) => {
             max={filters?.discount?.max_value}
           />
         )
+      },
+      {
+        title: 'Группа приоритета',
+        dataIndex: 'priority_group',
+        width: 100
+      },
+      {
+        title: 'Новинка',
+        dataIndex: 'new',
+        width: 100,
+        render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
+      },
+      {
+        title: 'Срок исполнения заказа поставщиком',
+        dataIndex: 'order_execution_time',
+        width: 100
+      },
+      {
+        title: 'Закупочная цена',
+        dataIndex: 'purchase_price',
+        width: 100
+      },
+      {
+        title: 'Остаток на своем складе',
+        dataIndex: 'self_stock',
+        width: 100
       }
     ]);
   }, [filters]);
