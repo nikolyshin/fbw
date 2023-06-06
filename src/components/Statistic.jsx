@@ -35,9 +35,10 @@ const Statistic = memo(({ date, setDate }) => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
-  const firstRenderColumns = useRef(true);
+  const needUpdateColumns = useRef(true);
 
   const arrDates = useMemo(() => {
+    needUpdateColumns.current = true;
     let currentDate = dayjs(date[0] || null);
     const endOfRange = dayjs(date[1] || null);
     const ranges = [];
@@ -140,9 +141,9 @@ const Statistic = memo(({ date, setDate }) => {
   }, []);
 
   useEffect(() => {
-    if (columns.length && firstRenderColumns.current) {
+    if (columns.length && needUpdateColumns.current) {
       setColumnsSelect(columns.map((item) => item.dataIndex));
-      firstRenderColumns.current = false;
+      needUpdateColumns.current = false;
     }
   }, [columns]);
 
