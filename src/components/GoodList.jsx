@@ -175,8 +175,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.wb_key_name,
         dataIndex: 'wb_key_name',
+        key: 'wb_key_name',
         filterSearch: true,
-        filteredValue: currentFilters.wb_key_name,
+        filteredValue: currentFilters.wb_key_name || null,
         filters: filters?.wb_key_names?.map((item) => {
           return { text: item, value: item };
         }),
@@ -186,8 +187,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.category,
         dataIndex: 'category',
+        key: 'category',
         filterSearch: true,
-        filteredValue: currentFilters.category,
+        filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
         }),
@@ -197,8 +199,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.brand,
         dataIndex: 'brand',
+        key: 'brand',
         filterSearch: true,
-        filteredValue: currentFilters.brand,
+        filteredValue: currentFilters.brand || null,
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
         }),
@@ -208,13 +211,15 @@ const GoodList = memo(({ user }) => {
       {
         title: names.name,
         dataIndex: 'name',
+        key: 'name',
         width: 120
       },
       {
         title: names.subject,
         dataIndex: 'subject',
+        key: 'subject',
         filterSearch: true,
-        filteredValue: currentFilters.subject,
+        filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
         }),
@@ -224,8 +229,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.article_1c,
         dataIndex: 'article_1c',
+        key: 'article_1c',
         filterSearch: true,
-        filteredValue: currentFilters.article_1c,
+        filteredValue: currentFilters.article_1c || null,
         filters: filters?.articles_1c?.map((item) => {
           return { text: item, value: item };
         }),
@@ -235,8 +241,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.article_wb,
         dataIndex: 'article_wb',
+        key: 'article_wb',
         filterSearch: true,
-        filteredValue: currentFilters.article_wb,
+        filteredValue: currentFilters.article_wb || null,
         filters: filters?.articles_wb?.map((item) => {
           return { text: item, value: item };
         }),
@@ -255,8 +262,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.barcode,
         dataIndex: 'barcode',
+        key: 'barcode',
         filterSearch: true,
-        filteredValue: currentFilters.barcode,
+        filteredValue: currentFilters.barcode || null,
         filters: filters?.barcodes?.map((item) => {
           return { text: item, value: item };
         }),
@@ -266,7 +274,8 @@ const GoodList = memo(({ user }) => {
       {
         title: names.multiplicity,
         dataIndex: 'multiplicity',
-        filteredValue: currentFilters.multiplicity,
+        key: 'multiplicity',
+        filteredValue: currentFilters.multiplicity || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -280,8 +289,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.stock_fbo,
         dataIndex: 'stock_fbo',
+        key: 'stock_fbo',
         filterSearch: true,
-        filteredValue: currentFilters.stock_fbo,
+        filteredValue: currentFilters.stock_fbo || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -295,8 +305,9 @@ const GoodList = memo(({ user }) => {
       {
         title: names.stock_fbs,
         dataIndex: 'stock_fbs',
+        key: 'stock_fbs',
         filterSearch: true,
-        filteredValue: currentFilters.stock_fbs,
+        filteredValue: currentFilters.stock_fbs || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -310,9 +321,10 @@ const GoodList = memo(({ user }) => {
       {
         title: names.discount_price,
         dataIndex: 'discount_price',
+        key: 'discount_price',
         sorter: true,
         width: 160,
-        filteredValue: currentFilters.discount_price,
+        filteredValue: currentFilters.discount_price || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -324,9 +336,10 @@ const GoodList = memo(({ user }) => {
       {
         title: names.price,
         dataIndex: 'price',
+        key: 'price',
         sorter: true,
         width: 160,
-        filteredValue: currentFilters.price,
+        filteredValue: currentFilters.price || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -338,9 +351,10 @@ const GoodList = memo(({ user }) => {
       {
         title: names.discount,
         dataIndex: 'discount',
+        key: 'discount',
         sorter: true,
         width: 110,
-        filteredValue: currentFilters.discount,
+        filteredValue: currentFilters.discount || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -352,31 +366,36 @@ const GoodList = memo(({ user }) => {
       {
         title: 'Группа приоритета',
         dataIndex: 'priority_group',
+        key: 'priority_group',
         width: 100
       },
       {
         title: 'Новинка',
         dataIndex: 'new',
+        key: 'new',
         width: 70,
         render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
       },
       {
         title: 'Срок исполнения заказа поставщиком',
         dataIndex: 'order_execution_time',
+        key: 'order_execution_time',
         width: 100
       },
       {
         title: 'Закупочная цена',
         dataIndex: 'purchase_price',
+        key: 'purchase_price',
         width: 120
       },
       {
         title: 'Остаток на своем складе',
         dataIndex: 'self_stock',
+        key: 'self_stock',
         width: 100
       }
     ]);
-  }, [filters]);
+  }, [filters, currentFilters]);
 
   return (
     <>

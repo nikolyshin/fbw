@@ -137,19 +137,22 @@ const Statistic = memo(({ date, setDate }) => {
     getListFilters();
   }, []);
 
-  useEffect(() => {
-    setColumnsSelect(columns);
-  }, [columns]);
+  // useEffect(() => {
+  //   if (columns.length) {
+  //     setColumnsSelect(columns);
+  //   }
+  // }, [columns]);
 
   useEffect(() => {
     setColumns([
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
+        key: 'wb_key',
         width: 130,
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.wb_key,
+        filteredValue: currentFilters.wb_key || null,
         fixed: 'left',
         filters: filters?.wb_keys?.map((item) => {
           return { text: item, value: item };
@@ -158,9 +161,10 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.category,
         dataIndex: 'category',
+        key: 'category',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.category,
+        filteredValue: currentFilters.category || null,
         width: 120,
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
@@ -170,9 +174,10 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.subject,
         dataIndex: 'subject',
+        key: 'subject',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.subject,
+        filteredValue: currentFilters.subject || null,
         width: 145,
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
@@ -182,8 +187,9 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.brand,
         dataIndex: 'brand',
+        key: 'brand',
         width: 100,
-        filteredValue: currentFilters.brand,
+        filteredValue: currentFilters.brand || null,
         sorter: true,
         filterSearch: true,
         fixed: 'left',
@@ -194,20 +200,21 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: 'Заказы',
         dataIndex: 'sales',
+        key: 'sales',
         width: 90,
         fixed: 'left',
         sorter: true
       },
-      ...arrDates.map((day, i) => {
+      ...arrDates.map((day) => {
         return {
-          key: i,
+          key: day,
           title: dayjs(day).format('DD-MM'),
           dataIndex: dayjs(day).format(dateFormat),
           width: 55
         };
       })
     ]);
-  }, [filters, arrDates]);
+  }, [filters, arrDates, currentFilters]);
 
   return (
     <>

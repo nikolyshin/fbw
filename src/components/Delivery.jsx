@@ -207,13 +207,15 @@ const Delivery = memo(() => {
       {
         title: names.wb_key_name,
         width: 100,
-        dataIndex: 'wb_key_name'
+        dataIndex: 'wb_key_name',
+        key: 'wb_key_name'
       },
       {
         title: names.date,
         width: 100,
         dataIndex: 'date',
-        filteredValue: currentFilters.date,
+        key: 'date',
+        filteredValue: currentFilters.date || null,
         filterDropdown: (props) => (
           <FilterRangeDate
             {...props}
@@ -228,9 +230,10 @@ const Delivery = memo(() => {
       {
         title: names.warehouse_name,
         dataIndex: 'warehouse_name',
+        key: 'warehouse_name',
         width: 90,
         filterSearch: true,
-        filteredValue: currentFilters.warehouse_name,
+        filteredValue: currentFilters.warehouse_name || null,
         filters: filters?.warehouse_name?.map((item) => {
           return { text: item, value: item };
         })
@@ -238,13 +241,15 @@ const Delivery = memo(() => {
       {
         title: names.quantity,
         width: 70,
-        dataIndex: 'quantity'
+        dataIndex: 'quantity',
+        key: 'quantity'
       },
       {
         title: names.date_close,
         width: 100,
         dataIndex: 'date_close',
-        filteredValue: currentFilters.date_close,
+        key: 'date_close',
+        filteredValue: currentFilters.date_close || null,
         render: (date) => (
           <p>{date ? dayjs(date).format(dateFormatReverse) : null}</p>
         ),
@@ -260,6 +265,7 @@ const Delivery = memo(() => {
         title: names.income_id,
         width: 150,
         dataIndex: 'income_id',
+        key: 'income_id',
         render: (_, record) => (
           <InputNumber
             key={record.id}
@@ -282,6 +288,7 @@ const Delivery = memo(() => {
       {
         title: names.plan_date,
         dataIndex: 'plan_date',
+        key: 'plan_date',
         width: 150,
         render: (_, record) => (
           <DatePicker
@@ -307,9 +314,10 @@ const Delivery = memo(() => {
       {
         title: names.status,
         dataIndex: 'status',
+        key: 'status',
         width: 220,
         filterSearch: true,
-        filteredValue: currentFilters.status,
+        filteredValue: currentFilters.status || null,
         filters: Object.entries(filters?.status || []).map((item) => {
           return { text: item[1], value: item[0] };
         }),
@@ -338,6 +346,7 @@ const Delivery = memo(() => {
         title: names.actions,
         width: 50,
         dataIndex: 'actions',
+        key: 'actions',
         render: (_, record) => (
           <Popconfirm
             title="Удалить поставку?"
@@ -348,7 +357,7 @@ const Delivery = memo(() => {
         )
       }
     ]);
-  }, [filters]);
+  }, [filters, currentFilters]);
 
   return (
     <>

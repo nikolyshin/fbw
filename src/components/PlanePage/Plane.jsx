@@ -273,11 +273,12 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
+        key: 'wb_key',
         fixed: 'left',
         width: 130,
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.wb_key,
+        filteredValue: currentFilters.wb_key || null,
         filters: filters?.wb_key_names?.map((item) => {
           return { text: item, value: item };
         })
@@ -285,11 +286,12 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.category,
         dataIndex: 'category',
+        key: 'category',
         fixed: 'left',
         sorter: true,
         width: 120,
         filterSearch: true,
-        filteredValue: currentFilters.category,
+        filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
         })
@@ -297,11 +299,12 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.subject,
         dataIndex: 'subject',
+        key: 'subject',
         fixed: 'left',
         sorter: true,
         width: 145,
         filterSearch: true,
-        filteredValue: currentFilters.subject,
+        filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
         })
@@ -309,10 +312,11 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.article_1c,
         dataIndex: 'article_1c',
+        key: 'article_1c',
         fixed: 'left',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.article_1c,
+        filteredValue: currentFilters.article_1c || null,
         filters: filters?.articles_1c?.map((item) => {
           return { text: item, value: item };
         }),
@@ -321,9 +325,10 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.brand,
         dataIndex: 'brand',
+        key: 'brand',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.brand,
+        filteredValue: currentFilters.brand || null,
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
         }),
@@ -333,20 +338,22 @@ const Plane = memo(({ date, setDate }) => {
         title: names.barcode,
         filterSearch: true,
         sorter: true,
-        filteredValue: currentFilters.barcode,
+        filteredValue: currentFilters.barcode || null,
         filters: filters?.barcodes?.map((item) => {
           return { text: item, value: item };
         }),
         dataIndex: 'barcode',
+        key: 'barcode',
         width: 150
       },
 
       {
         title: names.article_wb,
         dataIndex: 'article_wb',
+        key: 'article_wb',
         filterSearch: true,
         sorter: true,
-        filteredValue: currentFilters.article_wb,
+        filteredValue: currentFilters.article_wb || null,
         filters: filters?.articles_wb?.map((item) => {
           return { text: item, value: item };
         }),
@@ -364,7 +371,8 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.stock_fbo,
         dataIndex: 'stock_fbo',
-        filteredValue: currentFilters.stock_fbo,
+        key: 'stock_fbo',
+        filteredValue: currentFilters.stock_fbo || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -378,7 +386,8 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.stock_fbs,
         dataIndex: 'stock_fbs',
-        filteredValue: currentFilters.stock_fbs,
+        key: 'stock_fbs',
+        filteredValue: currentFilters.stock_fbs || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -392,17 +401,19 @@ const Plane = memo(({ date, setDate }) => {
       {
         title: names.orders,
         dataIndex: 'orders',
+        key: 'orders',
         sorter: true,
         width: 85
       },
       {
         title: 'Выкупы',
         dataIndex: 'sales',
+        key: 'sales',
         sorter: true,
         width: 85
       }
     ]);
-  }, [filters]);
+  }, [filters, currentFilters]);
 
   useEffect(() => {
     setColumnsWh(
@@ -410,10 +421,12 @@ const Plane = memo(({ date, setDate }) => {
         return {
           title: item.name,
           dataIndex: `warehouse_${item.id}`,
+          key: `warehouse_${item.id}`,
           children: [
             {
               title: 'Кол-во',
               dataIndex: `count_${item.id}`,
+              key: `count_${item.id}`,
               width: 50,
               onCell: (record) => ({
                 style: {
@@ -425,21 +438,25 @@ const Plane = memo(({ date, setDate }) => {
             {
               title: 'Дней',
               dataIndex: `days_${item.id}`,
+              key: `days_${item.id}`,
               width: 50
             },
             {
               title: 'Зак',
               dataIndex: `orders_${item.id}`,
+              key: `orders_${item.id}`,
               width: 50
             },
             {
               title: 'Вык',
               dataIndex: `sales_${item.id}`,
+              key: `sales_${item.id}`,
               width: 50
             },
             {
               title: 'План',
               dataIndex: `plane_${item.id}`,
+              key: `plane_${item.id}`,
               width: 50,
               onCell: () => ({
                 style: { background: '#DAE2D7' }
@@ -448,6 +465,7 @@ const Plane = memo(({ date, setDate }) => {
             {
               title: 'Факт',
               dataIndex: `fact_${item.id}`,
+              key: `fact_${item.id}`,
               width: 50,
               className: 'inputColumn',
               onCell: () => ({
@@ -469,11 +487,13 @@ const Plane = memo(({ date, setDate }) => {
             {
               title: 'Сбор',
               dataIndex: `on_build_goods_${item.id}`,
+              key: `on_build_goods_${item.id}`,
               width: 50
             },
             {
               title: 'В пути',
               dataIndex: `on_road_goods_${item.id}`,
+              key: `on_road_goods_${item.id}`,
               width: 50
             }
           ]
