@@ -22,6 +22,7 @@ import PageHeader from '../PageHeader/PageHeader';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
 import CustomLoading from '../CustomLoading/CustomLoading';
 import Rest from './components/Rest/Rest';
+import { useRef } from 'react';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
@@ -55,6 +56,8 @@ const Plane = memo(({ date, setDate }) => {
   const [columnsSelectWh, setColumnsSelectWh] = useState([]);
   const [goods, setGoods] = useState([]);
   const [filters, setFilters] = useState(null);
+  const firstRenderColumnsOrders = useRef(true);
+  const firstRenderColumnsWh = useRef(true);
 
   const clearFact = () => {
     localStorage.removeItem('incomes');
@@ -503,11 +506,17 @@ const Plane = memo(({ date, setDate }) => {
   }, [warehouses]);
 
   useEffect(() => {
-    setColumnsSelectOrders(columnsOrders);
+    if (columnsOrders.length && firstRenderColumnsOrders.current) {
+      setColumnsSelectOrders(columnsOrders.map((item) => item.dataIndex));
+      firstRenderColumnsOrders.current = false;
+    }
   }, [columnsOrders]);
 
   useEffect(() => {
-    setColumnsSelectWh(columnsWh);
+    if (columnsWh.length && firstRenderColumnsWh.current) {
+      setColumnsSelectWh(columnsWh.map((item) => item.dataIndex));
+      firstRenderColumnsWh.current = false;
+    }
   }, [columnsWh]);
 
   const createIncomes = async () => {
@@ -571,7 +580,14 @@ const Plane = memo(({ date, setDate }) => {
         sticky={{ offsetHeader: 0 }}
         pagination={pagination}
         onChange={setCurrentData}
-        columns={[...columnsSelectOrders, ...columnsSelectWh]}
+        columns={[
+          ...columnsOrders.filter((item) =>
+            columnsSelectOrders.includes(item.dataIndex)
+          ),
+          ...columnsWh.filter((item) =>
+            columnsSelectWh.includes(item.dataIndex)
+          )
+        ]}
         dataSource={dataSource}
       />
       <div className={style.footer}>

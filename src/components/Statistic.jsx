@@ -15,6 +15,7 @@ import dayjs from 'dayjs';
 import { resize } from './resize';
 import ResizableTitle from './ResizableTitle';
 import { fetchGoods, fetchGoodsFilters } from '../api';
+import { useRef } from 'react';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
@@ -34,6 +35,7 @@ const Statistic = memo(({ date, setDate }) => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
+  const firstRenderColumns = useRef(true);
 
   const arrDates = useMemo(() => {
     let currentDate = dayjs(date[0] || null);
@@ -138,8 +140,9 @@ const Statistic = memo(({ date, setDate }) => {
   }, []);
 
   useEffect(() => {
-    if (columns.length) {
-      setColumnsSelect(columns);
+    if (columns.length && firstRenderColumns.current) {
+      setColumnsSelect(columns.map((item) => item.dataIndex));
+      firstRenderColumns.current = false;
     }
   }, [columns]);
 
@@ -248,8 +251,10 @@ const Statistic = memo(({ date, setDate }) => {
         pagination={pagination}
         sticky={{ offsetHeader: 100 }}
         columns={resize({
-          columns: columnsSelect,
-          setColumns: setColumnsSelect
+          columns: columns.filter((item) =>
+            columnsSelect.includes(item.dataIndex)
+          ),
+          setColumns: setColumns
         })}
         onChange={setCurrentData}
         dataSource={goods}

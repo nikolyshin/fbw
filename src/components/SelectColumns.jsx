@@ -15,22 +15,22 @@ const SelectColumns = ({
       allowClear
       showArrow
       showSearch={false}
-      value={columnsSelect.map((item) => item.dataIndex)}
+      value={columnsSelect}
       placeholder="Выбрать столбцы"
       style={{
         width: 180
       }}
       onChange={(value) => {
         if (value.includes('all')) {
-          setColumnsSelect(columnsAll);
+          setColumnsSelect(columnsAll.map((item) => item.dataIndex));
         } else if (value.includes('none')) {
           setColumnsSelect([]);
         } else {
-          let items = columnsAll.filter((item) =>
-            value.includes(item.dataIndex)
+          setColumnsSelect(
+            columnsAll
+              .filter((item) => value.includes(item.dataIndex))
+              .map((item) => item.dataIndex)
           );
-
-          setColumnsSelect(items);
         }
       }}
       options={[

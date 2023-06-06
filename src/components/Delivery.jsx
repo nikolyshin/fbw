@@ -46,6 +46,7 @@ const Delivery = memo(() => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
+  const firstRenderColumns = useRef(true);
 
   const getDetail = async (id) => {
     try {
@@ -199,7 +200,10 @@ const Delivery = memo(() => {
   ]);
 
   useEffect(() => {
-    setColumnsSelect(columns);
+    if (columns.length && firstRenderColumns.current) {
+      setColumnsSelect(columns.map((item) => item.dataIndex));
+      firstRenderColumns.current = false;
+    }
   }, [columns]);
 
   useEffect(() => {
@@ -387,8 +391,10 @@ const Delivery = memo(() => {
         size="small"
         sticky={{ offsetHeader: 100 }}
         columns={resize({
-          columns: columnsSelect,
-          setColumns: setColumnsSelect
+          columns: columns.filter((item) =>
+            columnsSelect.includes(item.dataIndex)
+          ),
+          setColumns: setColumns
         })}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}

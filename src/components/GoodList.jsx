@@ -46,6 +46,7 @@ const GoodList = memo(({ user }) => {
 
   const [columns, setColumns] = useState([]);
   const [columnsSelect, setColumnsSelect] = useState([]);
+  const firstRenderColumns = useRef(true);
 
   const onFinish = async (data) => {
     try {
@@ -167,7 +168,10 @@ const GoodList = memo(({ user }) => {
   ]);
 
   useEffect(() => {
-    setColumnsSelect(columns);
+    if (columns.length && firstRenderColumns.current) {
+      setColumnsSelect(columns.map((item) => item.dataIndex));
+      firstRenderColumns.current = false;
+    }
   }, [columns]);
 
   useEffect(() => {
@@ -425,8 +429,10 @@ const GoodList = memo(({ user }) => {
           }
         }}
         columns={resize({
-          columns: columnsSelect,
-          setColumns: setColumnsSelect
+          columns: columns.filter((item) =>
+            columnsSelect.includes(item.dataIndex)
+          ),
+          setColumns: setColumns
         })}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}
