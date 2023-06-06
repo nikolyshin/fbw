@@ -15,6 +15,7 @@ import dayjs from 'dayjs';
 import { resize } from './resize';
 import ResizableTitle from './ResizableTitle';
 import { fetchGoods, fetchGoodsFilters } from '../api';
+import { useRef } from 'react';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
@@ -34,8 +35,10 @@ const Statistic = memo(({ date, setDate }) => {
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
+  const needUpdateColumns = useRef(true);
 
   const arrDates = useMemo(() => {
+    needUpdateColumns.current = true;
     let currentDate = dayjs(date[0] || null);
     const endOfRange = dayjs(date[1] || null);
     const ranges = [];
@@ -138,7 +141,10 @@ const Statistic = memo(({ date, setDate }) => {
   }, []);
 
   useEffect(() => {
-    setColumnsSelect(columns);
+    if (columns.length && needUpdateColumns.current) {
+      setColumnsSelect(columns.map((item) => item.dataIndex));
+      needUpdateColumns.current = false;
+    }
   }, [columns]);
 
   useEffect(() => {
@@ -146,10 +152,11 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
+        key: 'wb_key',
         width: 130,
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.wb_key,
+        filteredValue: currentFilters.wb_key || null,
         fixed: 'left',
         filters: filters?.wb_keys?.map((item) => {
           return { text: item, value: item };
@@ -158,9 +165,10 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.category,
         dataIndex: 'category',
+        key: 'category',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.category,
+        filteredValue: currentFilters.category || null,
         width: 120,
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
@@ -170,9 +178,10 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.subject,
         dataIndex: 'subject',
+        key: 'subject',
         sorter: true,
         filterSearch: true,
-        filteredValue: currentFilters.subject,
+        filteredValue: currentFilters.subject || null,
         width: 145,
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
@@ -182,8 +191,9 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: names.brand,
         dataIndex: 'brand',
+        key: 'brand',
         width: 100,
-        filteredValue: currentFilters.brand,
+        filteredValue: currentFilters.brand || null,
         sorter: true,
         filterSearch: true,
         fixed: 'left',
@@ -194,20 +204,21 @@ const Statistic = memo(({ date, setDate }) => {
       {
         title: 'Заказы',
         dataIndex: 'sales',
+        key: 'sales',
         width: 90,
         fixed: 'left',
         sorter: true
       },
-      ...arrDates.map((day, i) => {
+      ...arrDates.map((day) => {
         return {
-          key: i,
+          key: day,
           title: dayjs(day).format('DD-MM'),
           dataIndex: dayjs(day).format(dateFormat),
           width: 55
         };
       })
     ]);
-  }, [filters, arrDates]);
+  }, [filters, arrDates, currentFilters]);
 
   return (
     <>
@@ -241,8 +252,10 @@ const Statistic = memo(({ date, setDate }) => {
         pagination={pagination}
         sticky={{ offsetHeader: 100 }}
         columns={resize({
-          columns: columnsSelect,
-          setColumns: setColumnsSelect
+          columns: columns.filter((item) =>
+            columnsSelect.includes(item.dataIndex)
+          ),
+          setColumns: setColumns
         })}
         onChange={setCurrentData}
         dataSource={goods}
