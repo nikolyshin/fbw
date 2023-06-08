@@ -13,7 +13,7 @@ export const titleStyle = {
 };
 export const defaultPagination = {
   current: 1,
-  pageSize: 10,
+  pageSize: 50,
   showSizeChanger: true,
   position: ['bottomCenter']
 };

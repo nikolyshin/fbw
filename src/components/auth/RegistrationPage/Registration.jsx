@@ -40,10 +40,14 @@ const Registration = () => {
       setLoading(true);
       const res = await fetchRegistration({
         email,
-        username,
+        ...(!!username && {
+          username
+        }),
         first_name,
         last_name,
-        middle_name,
+        ...(!!middle_name && {
+          middle_name
+        }),
         company,
         password
       });
