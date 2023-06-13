@@ -30,7 +30,7 @@ export const names = {
   date: 'Дата',
   status: 'Статус',
   subject: 'Группа товара',
-  multiplicity: 'Кратность поставки',
+  multiplicity: 'Кратность',
   article_wb: 'WB ID',
   article_1c: 'Артикул',
   barcode: 'БарКод',

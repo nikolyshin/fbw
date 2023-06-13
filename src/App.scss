@@ -153,6 +153,7 @@ p {
   white-space: nowrap;
   .ant-table-header {
     border-radius: 5px;
+    white-space: normal;
     //   height: 46px;
   }
   .ant-table-thead {
@@ -164,9 +165,6 @@ p {
     }
     .ant-table-filter-column {
       justify-content: flex-start;
-    }
-    .ant-table-column-title {
-      flex: none;
     }
     .ant-table-cell {
       font-weight: 600;
