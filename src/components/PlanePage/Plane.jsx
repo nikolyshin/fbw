@@ -257,6 +257,7 @@ const Plane = memo(({ date, setDate }) => {
         obj[`sales_${el.warehouse_id}`] = el.sales;
         obj[`count_${el.warehouse_id}`] = el.quantity;
         obj[`days_${el.warehouse_id}`] = el.days;
+        obj[`days_with_stock_${el.warehouse_id}`] = el.days_with_stock;
         obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
         obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
         obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
@@ -402,6 +403,12 @@ const Plane = memo(({ date, setDate }) => {
         width: 85
       },
       {
+        title: 'Свой остаток',
+        dataIndex: 'self_stock',
+        key: 'self_stock',
+        width: 100
+      },
+      {
         title: names.orders,
         dataIndex: 'orders',
         key: 'orders',
@@ -430,7 +437,7 @@ const Plane = memo(({ date, setDate }) => {
               title: 'Кол-во',
               dataIndex: `count_${item.id}`,
               key: `count_${item.id}`,
-              width: 50,
+              width: 60,
               onCell: (record) => ({
                 style: {
                   background: record[`stock_color_${item.id}`],
@@ -442,6 +449,12 @@ const Plane = memo(({ date, setDate }) => {
               title: 'Дней',
               dataIndex: `days_${item.id}`,
               key: `days_${item.id}`,
+              width: 50
+            },
+            {
+              title: 'Д/О',
+              dataIndex: `days_with_stock_${item.id}`,
+              key: `days_with_stock_${item.id}`,
               width: 50
             },
             {
@@ -497,7 +510,7 @@ const Plane = memo(({ date, setDate }) => {
               title: 'В пути',
               dataIndex: `on_road_goods_${item.id}`,
               key: `on_road_goods_${item.id}`,
-              width: 50
+              width: 60
             }
           ]
         };
