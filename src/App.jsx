@@ -78,7 +78,7 @@ const App = () => {
             <Route path="goodlist" element={<GoodList user={user} />} />
             <Route
               path="stats"
-              element={<Plane date={date} setDate={setDate} />}
+              element={<Plane date={date} setDate={setDate} user={user} />}
             />
             <Route path="delivery" element={<Delivery />} />
             <Route

@@ -133,6 +133,16 @@ export const fetchGoodsExport = (data) => {
       return { data: response.data, status: response.status };
     });
 };
+export const fetchGoodsWarehousesExport = ({ data, query }) => {
+  return client
+    .post('/goods/warehouses/export/', data, {
+      params: query,
+      responseType: 'blob'
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
 
 export const fetchGoods = (data) => {
   return client
