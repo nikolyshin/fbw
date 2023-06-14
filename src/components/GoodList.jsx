@@ -4,11 +4,17 @@ import {
   fetchGoodsListFilters
 } from '../api';
 import { useEffect, useState, useRef, memo } from 'react';
-import { Table } from 'antd';
+import { Table, Image } from 'antd';
 import ResizableTitle from './ResizableTitle';
 import { resize } from './resize';
 import FilterRange from './FilterRange';
-import { defaultPagination, names, tableHeight, titleStyle } from './helpers';
+import {
+  defaultPagination,
+  names,
+  sortDirections,
+  tableHeight,
+  titleStyle
+} from './helpers';
 import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import ModalChangeProduct from './ModalChangeProduct/ModalChangeProduct';
@@ -17,7 +23,7 @@ import CustomLoading from './CustomLoading/CustomLoading';
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = memo(() => {
+const GoodList = memo(({ user }) => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -40,6 +46,7 @@ const GoodList = memo(() => {
 
   const [columns, setColumns] = useState([]);
   const [columnsSelect, setColumnsSelect] = useState([]);
+  const firstRenderColumns = useRef(true);
 
   const onFinish = async (data) => {
     try {
@@ -161,27 +168,45 @@ const GoodList = memo(() => {
   ]);
 
   useEffect(() => {
-    setColumnsSelect(columns);
+    if (columns.length && firstRenderColumns.current) {
+      setColumnsSelect(columns.map((item) => item.dataIndex));
+      firstRenderColumns.current = false;
+    }
   }, [columns]);
 
   useEffect(() => {
     setColumns([
       {
+        title: "Фото",
+        dataIndex: 'media_url',
+        key: 'media_url',
+        render: media_url => (
+          <Image
+            height={30}
+            src={media_url}
+            fallback="data:image/png;base64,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"
+          />
+        ),
+        width: 60
+      },
+      {
         title: names.wb_key_name,
         dataIndex: 'wb_key_name',
+        key: 'wb_key_name',
         filterSearch: true,
-        filteredValue: currentFilters.wb_key_name,
+        filteredValue: currentFilters.wb_key_name || null,
         filters: filters?.wb_key_names?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 130
       },
       {
         title: names.category,
         dataIndex: 'category',
+        key: 'category',
         filterSearch: true,
-        filteredValue: currentFilters.category,
+        filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
         }),
@@ -191,8 +216,9 @@ const GoodList = memo(() => {
       {
         title: names.brand,
         dataIndex: 'brand',
+        key: 'brand',
         filterSearch: true,
-        filteredValue: currentFilters.brand,
+        filteredValue: currentFilters.brand || null,
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
         }),
@@ -202,24 +228,27 @@ const GoodList = memo(() => {
       {
         title: names.name,
         dataIndex: 'name',
+        key: 'name',
         width: 120
       },
       {
         title: names.subject,
         dataIndex: 'subject',
+        key: 'subject',
         filterSearch: true,
-        filteredValue: currentFilters.subject,
+        filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 140
+        width: 145
       },
       {
         title: names.article_1c,
         dataIndex: 'article_1c',
+        key: 'article_1c',
         filterSearch: true,
-        filteredValue: currentFilters.article_1c,
+        filteredValue: currentFilters.article_1c || null,
         filters: filters?.articles_1c?.map((item) => {
           return { text: item, value: item };
         }),
@@ -229,13 +258,14 @@ const GoodList = memo(() => {
       {
         title: names.article_wb,
         dataIndex: 'article_wb',
+        key: 'article_wb',
         filterSearch: true,
-        filteredValue: currentFilters.article_wb,
+        filteredValue: currentFilters.article_wb || null,
         filters: filters?.articles_wb?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 110,
+        width: 95,
         render: (text) => (
           <a
             href={`https://www.wildberries.ru/catalog/${text}/detail.aspx`}
@@ -249,8 +279,9 @@ const GoodList = memo(() => {
       {
         title: names.barcode,
         dataIndex: 'barcode',
+        key: 'barcode',
         filterSearch: true,
-        filteredValue: currentFilters.barcode,
+        filteredValue: currentFilters.barcode || null,
         filters: filters?.barcodes?.map((item) => {
           return { text: item, value: item };
         }),
@@ -260,7 +291,8 @@ const GoodList = memo(() => {
       {
         title: names.multiplicity,
         dataIndex: 'multiplicity',
-        filteredValue: currentFilters.multiplicity,
+        key: 'multiplicity',
+        filteredValue: currentFilters.multiplicity || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -269,13 +301,14 @@ const GoodList = memo(() => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 120
       },
       {
         title: names.stock_fbo,
         dataIndex: 'stock_fbo',
+        key: 'stock_fbo',
         filterSearch: true,
-        filteredValue: currentFilters.stock_fbo,
+        filteredValue: currentFilters.stock_fbo || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -284,13 +317,14 @@ const GoodList = memo(() => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.stock_fbs,
         dataIndex: 'stock_fbs',
+        key: 'stock_fbs',
         filterSearch: true,
-        filteredValue: currentFilters.stock_fbs,
+        filteredValue: currentFilters.stock_fbs || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -299,14 +333,15 @@ const GoodList = memo(() => {
           />
         ),
         sorter: true,
-        width: 100
+        width: 85
       },
       {
         title: names.discount_price,
         dataIndex: 'discount_price',
+        key: 'discount_price',
         sorter: true,
-        width: 140,
-        filteredValue: currentFilters.discount_price,
+        width: 160,
+        filteredValue: currentFilters.discount_price || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -318,9 +353,10 @@ const GoodList = memo(() => {
       {
         title: names.price,
         dataIndex: 'price',
+        key: 'price',
         sorter: true,
-        width: 100,
-        filteredValue: currentFilters.price,
+        width: 160,
+        filteredValue: currentFilters.price || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -332,9 +368,10 @@ const GoodList = memo(() => {
       {
         title: names.discount,
         dataIndex: 'discount',
+        key: 'discount',
         sorter: true,
-        width: 100,
-        filteredValue: currentFilters.discount,
+        width: 110,
+        filteredValue: currentFilters.discount || null,
         filterDropdown: (props) => (
           <FilterRange
             {...props}
@@ -342,9 +379,40 @@ const GoodList = memo(() => {
             max={filters?.discount?.max_value}
           />
         )
+      },
+      {
+        title: 'Группа приоритета',
+        dataIndex: 'priority_group',
+        key: 'priority_group',
+        width: 100
+      },
+      {
+        title: 'Новинка',
+        dataIndex: 'new',
+        key: 'new',
+        width: 70,
+        render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
+      },
+      {
+        title: 'Срок исполнения',
+        dataIndex: 'order_execution_time',
+        key: 'order_execution_time',
+        width: 100
+      },
+      {
+        title: 'Закупочная цена',
+        dataIndex: 'purchase_price',
+        key: 'purchase_price',
+        width: 120
+      },
+      {
+        title: 'Свой остаток',
+        dataIndex: 'self_stock',
+        key: 'self_stock',
+        width: 100
       }
     ]);
-  }, [filters]);
+  }, [filters, currentFilters]);
 
   return (
     <>
@@ -354,6 +422,7 @@ const GoodList = memo(() => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
+        user={user}
         clearFilters={() => {
           setCurrentFilters([]);
           localStorage.removeItem(filtersSave);
@@ -361,7 +430,7 @@ const GoodList = memo(() => {
       />
 
       <Table
-        sortDirections={['descend', 'ascend']}
+        sortDirections={sortDirections}
         loading={{
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
@@ -373,8 +442,10 @@ const GoodList = memo(() => {
           }
         }}
         columns={resize({
-          columns: columnsSelect,
-          setColumns: setColumnsSelect
+          columns: columns.filter((item) =>
+            columnsSelect.includes(item.dataIndex)
+          ),
+          setColumns: setColumns
         })}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}

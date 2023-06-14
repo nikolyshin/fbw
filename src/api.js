@@ -4,7 +4,6 @@ import qs from 'qs';
 
 //'https://api.mp-log.ru/api/v1'
 //'https://fbw.webashim.site/api/v1',
-
 const client = axios.create({
   baseURL: process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
   paramsSerializer: (params) => {
@@ -108,6 +107,39 @@ export const fetchToken = (data) => {
   return client.post(`/token/`, data).then((response) => {
     return { data: response.data, status: response.status };
   });
+};
+
+export const fetchGoodsImport = (formData) => {
+  return client
+    .post('/goods/import', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data'
+      }
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+
+export const fetchGoodsExport = (data) => {
+  return client
+    .get('/goods/export', {
+      params: data,
+      responseType: 'blob'
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+export const fetchGoodsWarehousesExport = (data) => {
+  return client
+    .get('/goods/warehouses/export/', {
+      params: data,
+      responseType: 'blob'
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
 };
 
 export const fetchGoods = (data) => {

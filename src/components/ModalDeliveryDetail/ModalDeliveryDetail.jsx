@@ -24,26 +24,31 @@ const ModalDeliveryDetail = ({
     {
       title: names.brand,
       width: 100,
-      dataIndex: 'brand'
+      dataIndex: 'brand',
+      key: 'brand'
     },
     {
       title: names.article,
       width: 200,
-      dataIndex: 'article'
+      dataIndex: 'article',
+      key: 'article'
     },
     {
       title: names.item_name,
       width: 200,
-      dataIndex: 'item_name'
+      dataIndex: 'item_name',
+      key: 'item_name'
     },
     {
       title: names.subject,
       width: 150,
-      dataIndex: 'subject'
+      dataIndex: 'subject',
+      key: 'subject'
     },
     {
       title: names.quantity,
       dataIndex: 'quantity',
+      key: 'quantity',
       width: 100,
       render: (_, record) => (
         <InputNumber

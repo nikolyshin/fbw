@@ -45,3 +45,13 @@
     border-radius: 5px;
   }
 }
+
+.footer {
+  position: fixed;
+  display: flex;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: center;
+  gap: 10px;
+  bottom: 5px;
+}

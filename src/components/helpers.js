@@ -2,7 +2,8 @@ export const dateFormatReverse = 'DD-MM-YYYY';
 export const dateTimeFormat = 'DD-MM-YYYY HH:mm:ss';
 export const dateFormat = 'YYYY-MM-DD';
 export const limits = ['first', 'second', 'third', 'fourth', 'fifth'];
-export const tableHeight = 'calc(100vh - 400px)';
+export const tableHeight = 'calc(100vh - 410px)';
+export const sortDirections = ['descend', 'ascend'];
 export const titleStyle = {
   fontWeight: 600,
   fontSize: '22px',
@@ -12,7 +13,7 @@ export const titleStyle = {
 };
 export const defaultPagination = {
   current: 1,
-  pageSize: 10,
+  pageSize: 50,
   showSizeChanger: true,
   position: ['bottomCenter']
 };
@@ -29,7 +30,7 @@ export const names = {
   date: 'Дата',
   status: 'Статус',
   subject: 'Группа товара',
-  multiplicity: 'Кратность поставки',
+  multiplicity: 'Кратность',
   article_wb: 'WB ID',
   article_1c: 'Артикул',
   barcode: 'БарКод',
