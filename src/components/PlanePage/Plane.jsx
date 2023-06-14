@@ -226,17 +226,17 @@ const Plane = memo(({ date, setDate }) => {
         (inputValue) => inputValue.item_id === item.id
       );
       item.stocks.forEach((el) => {
-        obj[`orders_${el.warehouse_id}`] = el.orders;
-        obj[`sales_${el.warehouse_id}`] = el.sales;
-        obj[`count_${el.warehouse_id}`] = el.quantity;
-        obj[`days_${el.warehouse_id}`] = el.days;
-        obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
-        obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
-        obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
-        obj[`on_road_goods_${el.warehouse_id}`] = el.on_road_goods;
+        obj[`orders_${el.api_name}`] = el.orders;
+        obj[`sales_${el.api_name}`] = el.sales;
+        obj[`count_${el.api_name}`] = el.quantity;
+        obj[`days_${el.api_name}`] = el.days;
+        obj[`stock_color_${el.api_name}`] = el.stock_color;
+        obj[`plane_${el.api_name}`] = el.incomes_plan;
+        obj[`on_build_goods_${el.api_name}`] = el.on_build_goods;
+        obj[`on_road_goods_${el.api_name}`] = el.on_road_goods;
       });
       findedItem.forEach((element) => {
-        obj[`fact_${element.warehouse_id}`] = element.quantity || '';
+        obj[`fact_${element.api_name}`] = element.quantity || '';
       });
 
       arr.push(obj);
