@@ -559,18 +559,29 @@ const Plane = memo(({ date, setDate, user }) => {
     try {
       setLoadingExport(true);
       const res = await fetchGoodsWarehousesExport({
-        data: {
-          columns: columnsSelectOrders,
-          warehouses: selectedNames
-        },
-        query: {
-          wb_keys: user.wb_keys.map((item) => Number(item.id)),
-          plan_period: planIncomes,
-          ordering: currentOrdering,
+        columns: columnsSelectOrders,
+        warehouses: selectedNames,
 
-          date_from: dayjs(date[0]).format(dateFormat),
-          date_to: dayjs(date[1]).format(dateFormat)
-        }
+        wb_keys: user.wb_keys.map((item) => Number(item.id)),
+        offset: (pagination?.current - 1) * pagination?.pageSize || null,
+        plan_period: planIncomes,
+        limit: pagination?.pageSize,
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
+
+        //sort
+        ordering: currentOrdering,
+
+        // filters
+        category__in: currentFilters?.category,
+        wb_key__in: currentFilters?.wb_key,
+        brand__in: currentFilters?.brand,
+        subject__in: currentFilters?.subject,
+        article_1c__in: currentFilters?.article_1c,
+        article_wb__in: currentFilters?.article_wb,
+        barcode__in: currentFilters?.barcode,
+        stock_fbo__range: currentFilters?.stock_fbo,
+        stock_fbs__range: currentFilters?.stock_fbs
       });
       if (res.status === 200) {
         const url = window.URL.createObjectURL(new Blob([res.data]));

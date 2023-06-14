@@ -4,10 +4,8 @@ import qs from 'qs';
 
 //'https://api.mp-log.ru/api/v1'
 //'https://fbw.webashim.site/api/v1',
-
 const client = axios.create({
-  baseURL:
-    process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
+  baseURL: process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
   paramsSerializer: (params) => {
     return qs.stringify(params, { arrayFormat: 'comma', skipNulls: true });
   }
@@ -133,10 +131,10 @@ export const fetchGoodsExport = (data) => {
       return { data: response.data, status: response.status };
     });
 };
-export const fetchGoodsWarehousesExport = ({ data, query }) => {
+export const fetchGoodsWarehousesExport = (data) => {
   return client
-    .post('/goods/warehouses/export/', data, {
-      params: query,
+    .get('/goods/warehouses/export/', {
+      params: data,
       responseType: 'blob'
     })
     .then((response) => {
