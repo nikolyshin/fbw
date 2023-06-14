@@ -1,5 +1,6 @@
 import {
   fetchGetCompaniesLimits,
+  fetchGoodsWarehousesExport,
   fetchOrdersFilters,
   fetchWarehouses,
   fetchWarehousesCreateIncomes,
@@ -27,7 +28,7 @@ import { useRef } from 'react';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Plane = memo(({ date, setDate }) => {
+const Plane = memo(({ date, setDate, user }) => {
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
     JSON.parse(localStorage.getItem('planIncomes')) || 1
@@ -42,6 +43,7 @@ const Plane = memo(({ date, setDate }) => {
   );
   const [companies, setCompanies] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loadingExport, setLoadingExport] = useState(false);
   const [loadingWh, setLoadingWh] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
@@ -550,11 +552,59 @@ const Plane = memo(({ date, setDate }) => {
     }
   };
 
+  const exportWarehousesFile = async () => {
+    const selectedNames = columnsWh
+      .filter((el) => columnsSelectWh.some((item) => item === el.dataIndex))
+      .map((elem) => elem.title);
+    try {
+      setLoadingExport(true);
+      const res = await fetchGoodsWarehousesExport({
+        data: {
+          columns: columnsSelectOrders,
+          warehouses: selectedNames
+        },
+        query: {
+          wb_keys: user.wb_keys.map((item) => Number(item.id)),
+          plan_period: planIncomes,
+          ordering: currentOrdering,
+
+          date_from: dayjs(date[0]).format(dateFormat),
+          date_to: dayjs(date[1]).format(dateFormat)
+        }
+      });
+      if (res.status === 200) {
+        const url = window.URL.createObjectURL(new Blob([res.data]));
+        const link = document.createElement('a');
+        link.href = url;
+
+        link.download = 'planirovanie.xlsx';
+        document.body.appendChild(link);
+        link.click();
+      } else {
+        setError(...Object.values(res.data));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingExport(false);
+    }
+  };
+
   return (
     <>
       <div className={style.titleWrapper}>
         <h1 style={{ ...titleStyle }}>Планирование</h1>
         <div className={style.right}>
+          <Button
+            type="primary"
+            loading={loadingExport}
+            onClick={() => {
+              exportWarehousesFile();
+            }}
+          >
+            Экспорт
+          </Button>
+
           <Button type="primary" onClick={createIncomes}>
             Создать отгрузку
           </Button>

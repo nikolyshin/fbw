@@ -7,7 +7,7 @@ import qs from 'qs';
 
 const client = axios.create({
   baseURL:
-    process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
+    process.env.REACT_APP_BACKEND_HOST || 'https://fbw.webashim.site/api/v1',
   paramsSerializer: (params) => {
     return qs.stringify(params, { arrayFormat: 'comma', skipNulls: true });
   }
@@ -127,6 +127,16 @@ export const fetchGoodsExport = (data) => {
   return client
     .get('/goods/export', {
       params: data,
+      responseType: 'blob'
+    })
+    .then((response) => {
+      return { data: response.data, status: response.status };
+    });
+};
+export const fetchGoodsWarehousesExport = ({ data, query }) => {
+  return client
+    .post('/goods/warehouses/export/', data, {
+      params: query,
       responseType: 'blob'
     })
     .then((response) => {
