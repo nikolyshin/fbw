@@ -7,7 +7,7 @@ import qs from 'qs';
 
 const client = axios.create({
   baseURL:
-    process.env.REACT_APP_BACKEND_HOST || 'https://fbw.webashim.site/api/v1',
+    process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
   paramsSerializer: (params) => {
     return qs.stringify(params, { arrayFormat: 'comma', skipNulls: true });
   }
