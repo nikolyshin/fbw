@@ -72,7 +72,7 @@ const Plane = memo(({ date, setDate, user }) => {
 
     let index = items.findIndex(
       (element) =>
-        element.item_id === record.id && element.warehouse_id === item.id
+        element.item_id === record.id && element.warehouse_name === item.name
     );
     if (index !== -1) {
       value ? (items[index].quantity = value) : items.splice(index, 1);
@@ -94,7 +94,7 @@ const Plane = memo(({ date, setDate, user }) => {
     dataSource?.forEach((item) => {
       const obj = { ...item };
       item.stocks.forEach((el) => {
-        obj[`fact_${el.warehouse_id}`] = el.incomes_plan;
+        obj[`fact_${el.warehouse_name}`] = el.incomes_plan;
 
         items.push({
           item_id: item.id,
@@ -255,18 +255,18 @@ const Plane = memo(({ date, setDate, user }) => {
         (inputValue) => inputValue.item_id === item.id
       );
       item.stocks.forEach((el) => {
-        obj[`orders_${el.warehouse_id}`] = el.orders;
-        obj[`sales_${el.warehouse_id}`] = el.sales;
-        obj[`count_${el.warehouse_id}`] = el.quantity;
-        obj[`days_${el.warehouse_id}`] = el.days;
-        obj[`days_with_stock_${el.warehouse_id}`] = el.days_with_stock;
-        obj[`stock_color_${el.warehouse_id}`] = el.stock_color;
-        obj[`plane_${el.warehouse_id}`] = el.incomes_plan;
-        obj[`on_build_goods_${el.warehouse_id}`] = el.on_build_goods;
-        obj[`on_road_goods_${el.warehouse_id}`] = el.on_road_goods;
+        obj[`orders_${el.warehouse_name}`] = el.orders;
+        obj[`sales_${el.warehouse_name}`] = el.sales;
+        obj[`count_${el.warehouse_name}`] = el.quantity;
+        obj[`days_${el.warehouse_name}`] = el.days;
+        obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
+        obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
+        obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
+        obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
+        obj[`on_road_goods_${el.warehouse_name}`] = el.on_road_goods;
       });
       findedItem.forEach((element) => {
-        obj[`fact_${element.warehouse_id}`] = element.quantity || '';
+        obj[`fact_${element.warehouse_name}`] = element.quantity || '';
       });
 
       arr.push(obj);
@@ -432,49 +432,49 @@ const Plane = memo(({ date, setDate, user }) => {
       warehouses.map((item) => {
         return {
           title: item.name,
-          dataIndex: `warehouse_${item.id}`,
-          key: `warehouse_${item.id}`,
+          dataIndex: `warehouse_${item.name}`,
+          key: `warehouse_${item.name}`,
           children: [
             {
               title: 'Кол-во',
-              dataIndex: `count_${item.id}`,
-              key: `count_${item.id}`,
+              dataIndex: `count_${item.name}`,
+              key: `count_${item.name}`,
               width: 60,
               onCell: (record) => ({
                 style: {
-                  background: record[`stock_color_${item.id}`],
+                  background: record[`stock_color_${item.name}`],
                   borderLeft: '2px solid #48566A'
                 }
               })
             },
             {
               title: 'Дней',
-              dataIndex: `days_${item.id}`,
-              key: `days_${item.id}`,
+              dataIndex: `days_${item.name}`,
+              key: `days_${item.name}`,
               width: 50
             },
             {
               title: 'Д/О',
-              dataIndex: `days_with_stock_${item.id}`,
-              key: `days_with_stock_${item.id}`,
+              dataIndex: `days_with_stock_${item.name}`,
+              key: `days_with_stock_${item.name}`,
               width: 50
             },
             {
               title: 'Зак',
-              dataIndex: `orders_${item.id}`,
-              key: `orders_${item.id}`,
+              dataIndex: `orders_${item.name}`,
+              key: `orders_${item.name}`,
               width: 50
             },
             {
               title: 'Вык',
-              dataIndex: `sales_${item.id}`,
-              key: `sales_${item.id}`,
+              dataIndex: `sales_${item.name}`,
+              key: `sales_${item.name}`,
               width: 50
             },
             {
               title: 'План',
-              dataIndex: `plane_${item.id}`,
-              key: `plane_${item.id}`,
+              dataIndex: `plane_${item.name}`,
+              key: `plane_${item.name}`,
               width: 50,
               onCell: () => ({
                 style: { background: '#DAE2D7' }
@@ -482,8 +482,8 @@ const Plane = memo(({ date, setDate, user }) => {
             },
             {
               title: 'Факт',
-              dataIndex: `fact_${item.id}`,
-              key: `fact_${item.id}`,
+              dataIndex: `fact_${item.name}`,
+              key: `fact_${item.name}`,
               width: 50,
               className: 'inputColumn',
               onCell: () => ({
@@ -504,14 +504,14 @@ const Plane = memo(({ date, setDate, user }) => {
             },
             {
               title: 'Сбор',
-              dataIndex: `on_build_goods_${item.id}`,
-              key: `on_build_goods_${item.id}`,
+              dataIndex: `on_build_goods_${item.name}`,
+              key: `on_build_goods_${item.name}`,
               width: 50
             },
             {
               title: 'В пути',
-              dataIndex: `on_road_goods_${item.id}`,
-              key: `on_road_goods_${item.id}`,
+              dataIndex: `on_road_goods_${item.name}`,
+              key: `on_road_goods_${item.name}`,
               width: 60
             }
           ]
