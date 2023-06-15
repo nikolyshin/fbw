@@ -7,7 +7,7 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import { useEffect, useState, memo } from 'react';
-import { Table, InputNumber, Button, Switch } from 'antd';
+import { Table, InputNumber, Button } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import {
@@ -28,10 +28,14 @@ import { useRef } from 'react';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Plane = memo(({ date, setDate, user }) => {
+const Plane = memo(({ user }) => {
+  const [date, setDate] = useState([
+    dayjs().subtract(30, 'days'),
+    dayjs().subtract(1, 'days')
+  ]);
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
-    JSON.parse(localStorage.getItem('planIncomes')) || 1
+    JSON.parse(localStorage.getItem('planIncomes')) || 14
   );
   const [surcharge, setSurcharge] = useState(null);
   const [currentFilters, setCurrentFilters] = useState(

@@ -20,8 +20,12 @@ import { useRef } from 'react';
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
 
-const Statistic = memo(({ date, setDate }) => {
+const Statistic = memo(() => {
   const [loading, setLoading] = useState(false);
+  const [date, setDate] = useState([
+    dayjs().subtract(1, 'days'),
+    dayjs().subtract(1, 'days')
+  ]);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
   const [goods, setGoods] = useState([]);
@@ -39,8 +43,8 @@ const Statistic = memo(({ date, setDate }) => {
 
   const arrDates = useMemo(() => {
     needUpdateColumns.current = true;
-    let currentDate = dayjs(date[0] || null);
-    const endOfRange = dayjs(date[1] || null);
+    let currentDate = date[0] || null;
+    const endOfRange = date[1] || null;
     const ranges = [];
     while (currentDate.isBefore(endOfRange) || currentDate.isSame(endOfRange)) {
       ranges.push(currentDate.format());
