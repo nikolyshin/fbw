@@ -48,12 +48,15 @@ const Delivery = memo(() => {
   );
   const firstRenderColumns = useRef(true);
 
-  const getDetail = async (id) => {
+  const getDetail = async ({ id, openModal = false }) => {
     try {
       setLoading(true);
       const res = await fetchGetGoodsIncomes(id);
       if (res.status === 200) {
         setDetail(res.data?.incomes);
+        if (openModal) {
+          setOpenModalDetail(true);
+        }
       } else {
         setError(res.data?.detail);
       }
@@ -86,7 +89,7 @@ const Delivery = memo(() => {
             item.id === res.data?.id ? res.data : item
           );
         });
-        getDetail(id || currentRow.current.id);
+        setDetail(res.data.incomes);
       } else {
         setError(...Object.values(res.data));
       }
@@ -104,7 +107,7 @@ const Delivery = memo(() => {
       if (res.status === 200) {
         setFilters(res.data);
       } else {
-        setError(res.data?.detail);
+        setError(...Object.values(res.data));
       }
     } catch (error) {
       console.log(error);
@@ -404,21 +407,22 @@ const Delivery = memo(() => {
           return {
             onDoubleClick: () => {
               currentRow.current = record;
-              getDetail(record.id);
-              setOpenModalDetail(true);
+              getDetail({ id: record.id, openModal: true });
             }
           };
         }}
       />
 
-      <ModalDeliveryDetail
-        row={currentRow.current}
-        data={detail}
-        loading={loading}
-        show={openModalDetail}
-        changeDetail={changeDetail}
-        setShow={setOpenModalDetail}
-      />
+      {openModalDetail && (
+        <ModalDeliveryDetail
+          row={currentRow.current}
+          data={detail}
+          loading={loading}
+          show={openModalDetail}
+          changeDetail={changeDetail}
+          setShow={setOpenModalDetail}
+        />
+      )}
       <ModalSuccess
         type="error"
         show={!!error}
