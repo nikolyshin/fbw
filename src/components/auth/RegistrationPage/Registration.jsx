@@ -169,6 +169,32 @@ const Registration = () => {
                       <Input.Password className="inputLogin" />
                     </Form.Item>
                   </div>
+                  <div>
+                    <span className={style.label}>Повторите пароль</span>
+                    <Form.Item
+                      name="repeat_password"
+                      dependencies={['password']}
+                      hasFeedback
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Повторите пароль'
+                        },
+                        ({ getFieldValue }) => ({
+                          validator(_, value) {
+                            if (!value || getFieldValue('password') === value) {
+                              return Promise.resolve();
+                            }
+                            return Promise.reject(
+                              new Error('Пароли не совпадают')
+                            );
+                          }
+                        })
+                      ]}
+                    >
+                      <Input.Password className="inputLogin" />
+                    </Form.Item>
+                  </div>
                 </div>
 
                 <Form.Item>
