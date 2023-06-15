@@ -12,8 +12,6 @@ import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import CustomLoading from './CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
-import { resize } from './resize';
-import ResizableTitle from './ResizableTitle';
 import { fetchGoods, fetchGoodsFilters } from '../api';
 import { useRef } from 'react';
 
@@ -248,19 +246,11 @@ const Statistic = memo(() => {
         }}
         size="small"
         scroll={{ x: 0, y: tableHeight }}
-        components={{
-          header: {
-            cell: ResizableTitle
-          }
-        }}
         pagination={pagination}
         sticky={{ offsetHeader: 100 }}
-        columns={resize({
-          columns: columns.filter((item) =>
-            columnsSelect.includes(item.dataIndex)
-          ),
-          setColumns: setColumns
-        })}
+        columns={columns.filter((item) =>
+          columnsSelect.includes(item.dataIndex)
+        )}
         onChange={setCurrentData}
         dataSource={goods}
       />

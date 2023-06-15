@@ -5,8 +5,6 @@ import {
 } from '../api';
 import { useEffect, useState, useRef, memo } from 'react';
 import { Table, Image } from 'antd';
-import ResizableTitle from './ResizableTitle';
-import { resize } from './resize';
 import FilterRange from './FilterRange';
 import {
   defaultPagination,
@@ -177,10 +175,10 @@ const GoodList = memo(({ user }) => {
   useEffect(() => {
     setColumns([
       {
-        title: "Фото",
+        title: 'Фото',
         dataIndex: 'media_url',
         key: 'media_url',
-        render: media_url => (
+        render: (media_url) => (
           <Image
             height={30}
             src={media_url}
@@ -436,17 +434,9 @@ const GoodList = memo(({ user }) => {
           indicator: <CustomLoading />
         }}
         size="small"
-        components={{
-          header: {
-            cell: ResizableTitle
-          }
-        }}
-        columns={resize({
-          columns: columns.filter((item) =>
-            columnsSelect.includes(item.dataIndex)
-          ),
-          setColumns: setColumns
-        })}
+        columns={columns.filter((item) =>
+          columnsSelect.includes(item.dataIndex)
+        )}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}
         sticky={{ offsetHeader: 100 }}
