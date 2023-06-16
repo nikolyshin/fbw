@@ -3,7 +3,15 @@ import ReactDOM from 'react-dom/client';
 import * as Sentry from '@sentry/react';
 import './index.css';
 import App from './App';
-import { BrowserRouter } from 'react-router-dom';
+import {
+  BrowserRouter,
+  createRoutesFromChildren,
+  matchRoutes,
+  useLocation,
+  useNavigate,
+  useNavigationType,
+  useParams
+} from 'react-router-dom';
 import { CookiesProvider } from 'react-cookie';
 import { ConfigProvider } from 'antd';
 import locale from 'antd/locale/ru_RU';
@@ -18,7 +26,16 @@ Sentry.init({
         'app.mp-log.ru',
         'fbw.webashim.site',
         /^\//
-      ]
+      ],
+      routingInstrumentation: Sentry.reactRouterV6Instrumentation(
+        React.useEffect,
+        useLocation,
+        useNavigate,
+        useParams,
+        useNavigationType,
+        createRoutesFromChildren,
+        matchRoutes
+      )
     }),
     new Sentry.Replay()
   ],

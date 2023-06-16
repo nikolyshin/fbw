@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/react';
 import { Route, Routes } from 'react-router-dom';
 import './App.scss';
 import AppHeader from './components/AppHeader/AppHeader';
@@ -27,6 +28,8 @@ import PaymentSuccess from './components/PaymentSuccess';
 import PaymentError from './components/PaymentError';
 
 dayjs.locale('ru');
+
+const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 const App = () => {
   const [loading, setLoading] = useState(false);
@@ -71,7 +74,7 @@ const App = () => {
       </header>
 
       <main className="content">
-        <Routes>
+        <SentryRoutes>
           <Route path="login" element={<Login />} />
           <Route path="registration" element={<Registration />} />
           <Route element={<ProtectedRoute user={cookie.token} />}>
@@ -103,7 +106,7 @@ const App = () => {
           <Route path="confirm/:id" element={<Confirm />} />
 
           <Route path="*" element={<PageNotFound />} />
-        </Routes>
+        </SentryRoutes>
       </main>
       <Footer />
     </section>
