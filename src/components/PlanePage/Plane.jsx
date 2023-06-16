@@ -76,7 +76,9 @@ const Plane = memo(({ user }) => {
 
     let index = items.findIndex(
       (element) =>
-        element.item_id === record.id && element.warehouse_name === item.name
+        element.item_id === record.id &&
+        element.warehouse_name === item.name &&
+        element.warehouse_id === item.id
     );
     if (index !== -1) {
       value ? (items[index].quantity = value) : items.splice(index, 1);
@@ -84,7 +86,8 @@ const Plane = memo(({ user }) => {
       items.push({
         item_id: record.id,
         quantity: value,
-        warehouse_id: item.id
+        warehouse_id: item.id,
+        warehouse_name: item.name
       });
     }
 
@@ -103,7 +106,8 @@ const Plane = memo(({ user }) => {
         items.push({
           item_id: item.id,
           quantity: el.incomes_plan,
-          warehouse_id: el.warehouse_id
+          warehouse_id: el.warehouse_id,
+          warehouse_name: el.warehouse_name
         });
       });
 
