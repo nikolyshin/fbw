@@ -1,4 +1,4 @@
-import { Button, InputNumber, Modal, Table } from 'antd';
+import { Button, InputNumber, Modal, Table, Tooltip } from 'antd';
 import { dateFormatReverse, names } from '../helpers';
 import { utils, writeFileXLSX } from 'xlsx';
 import dayjs from 'dayjs';
@@ -43,7 +43,8 @@ const ModalDeliveryDetail = ({
       title: names.subject,
       width: 150,
       dataIndex: 'subject',
-      key: 'subject'
+      key: 'subject',
+      render: (text) => <Tooltip title={text}>{text}</Tooltip>
     },
     {
       title: names.quantity,

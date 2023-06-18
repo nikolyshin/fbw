@@ -7,7 +7,7 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import { useEffect, useState, memo } from 'react';
-import { Table, InputNumber, Button } from 'antd';
+import { Table, InputNumber, Button, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import {
@@ -308,7 +308,8 @@ const Plane = memo(({ user }) => {
         filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -321,7 +322,8 @@ const Plane = memo(({ user }) => {
         filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_1c,
@@ -334,7 +336,8 @@ const Plane = memo(({ user }) => {
         filters: filters?.articles_1c?.map((item) => {
           return { text: item, value: item };
         }),
-        width: 200
+        width: 200,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,
@@ -439,14 +442,20 @@ const Plane = memo(({ user }) => {
     setColumnsWh(
       warehouses.map((item) => {
         return {
-          title: item.name,
+          title: `Расчет по ${item.name}`,
           dataIndex: `warehouse_${item.name}`,
           key: `warehouse_${item.name}`,
           children: [
             {
-              title: 'Кол-во',
+              title: 'Штук',
               dataIndex: `count_${item.name}`,
               key: `count_${item.name}`,
+              width: 60
+            },
+            {
+              title: 'В днях',
+              dataIndex: `days_${item.name}`,
+              key: `days_${item.name}`,
               width: 60,
               onCell: (record) => ({
                 style: {
@@ -455,30 +464,32 @@ const Plane = memo(({ user }) => {
                 }
               })
             },
+            // {
+            //   title: 'Д/О',
+            //   dataIndex: `days_with_stock_${item.name}`,
+            //   key: `days_with_stock_${item.name}`,
+            //   width: 50
+            // },
             {
-              title: 'Дней',
-              dataIndex: `days_${item.name}`,
-              key: `days_${item.name}`,
+              title: 'OOS',
+              dataIndex: `percent_days_with_stocks_${item.name}`,
+              key: `percent_days_with_stocks_${item.name}`,
               width: 50
             },
-            {
-              title: 'Д/О',
-              dataIndex: `days_with_stock_${item.name}`,
-              key: `days_with_stock_${item.name}`,
-              width: 50
-            },
+
             {
               title: 'Зак',
               dataIndex: `orders_${item.name}`,
               key: `orders_${item.name}`,
               width: 50
             },
-            {
-              title: 'Вык',
-              dataIndex: `sales_${item.name}`,
-              key: `sales_${item.name}`,
-              width: 50
-            },
+            // пока не надо
+            // {
+            //   title: 'Вык',
+            //   dataIndex: `sales_${item.name}`,
+            //   key: `sales_${item.name}`,
+            //   width: 50
+            // },
             {
               title: 'План',
               dataIndex: `plane_${item.name}`,
@@ -511,16 +522,30 @@ const Plane = memo(({ user }) => {
               )
             },
             {
-              title: 'Сбор',
+              title: 'Сборка',
               dataIndex: `on_build_goods_${item.name}`,
               key: `on_build_goods_${item.name}`,
-              width: 50
+              width: 70,
+              onCell: () => ({
+                style: {
+                  fontWeight: 'bold',
+                  background: 'white'
+                  // Дмитрий Воропаев, не знаю какой цвет поставить
+                }
+              })
             },
             {
               title: 'В пути',
               dataIndex: `on_road_goods_${item.name}`,
               key: `on_road_goods_${item.name}`,
-              width: 60
+              width: 60,
+              onCell: () => ({
+                style: {
+                  fontWeight: 'bold',
+                  background: 'white'
+                  // Дмитрий Воропаев, не знаю какой цвет поставить
+                }
+              })
             }
           ]
         };

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, memo } from 'react';
-import { Table } from 'antd';
+import { Table, Tooltip } from 'antd';
 import {
   dateFormat,
   defaultPagination,
@@ -175,7 +175,8 @@ const Statistic = memo(() => {
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -188,7 +189,8 @@ const Statistic = memo(() => {
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,

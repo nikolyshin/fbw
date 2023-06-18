@@ -4,7 +4,7 @@ import {
   fetchGoodsListFilters
 } from '../api';
 import { useEffect, useState, useRef, memo } from 'react';
-import { Table, Image } from 'antd';
+import { Table, Image, Tooltip } from 'antd';
 import FilterRange from './FilterRange';
 import {
   defaultPagination,
@@ -209,7 +209,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 120,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,
@@ -227,7 +228,8 @@ const GoodList = memo(({ user }) => {
         title: names.name,
         dataIndex: 'name',
         key: 'name',
-        width: 120
+        width: 120,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -239,7 +241,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 145
+        width: 145,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_1c,
@@ -251,7 +254,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 180
+        width: 180,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_wb,
