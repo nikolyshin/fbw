@@ -14,7 +14,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
 
   const onFinish = async ({
     email,
-    username,
+    social_name,
     first_name,
     last_name,
     middle_name,
@@ -28,7 +28,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
           ...(email !== user.email && {
             email
           }),
-          username,
+          social_name,
           first_name,
           last_name,
           middle_name,
@@ -135,7 +135,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
                 <div className={style.question}>?</div>
               </Popover>
               </span>
-              <Form.Item name="username" initialValue={user.username}>
+              <Form.Item name="social_name" initialValue={user.social_name}>
                 <Input className="inputLogin" />
               </Form.Item>
             </div>

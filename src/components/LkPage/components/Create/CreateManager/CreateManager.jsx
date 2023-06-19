@@ -59,12 +59,6 @@ const CreateManager = ({
         <Form form={form} name="form_in_modal">
           <div className={style.managerWrapper}>
             <div>
-              <span className={style.label}>Логин</span>
-              <Form.Item name={'username'}>
-                <Input className="inputLogin" />
-              </Form.Item>
-            </div>
-            <div>
               <span className={style.label}>Email</span>
               <Form.Item
                 name={'email'}
@@ -109,6 +103,12 @@ const CreateManager = ({
             <div>
               <span className={style.label}>Отчество</span>
               <Form.Item name={'middle_name'}>
+                <Input className="inputLogin" />
+              </Form.Item>
+            </div>
+            <div>
+              <span className={style.label}>Telegram/Whatsapp</span>
+              <Form.Item name={'social_name'}>
                 <Input className="inputLogin" />
               </Form.Item>
             </div>
