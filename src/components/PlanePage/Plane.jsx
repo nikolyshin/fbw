@@ -273,6 +273,7 @@ const Plane = memo(({ user }) => {
         obj[`count_${el.warehouse_name}`] = el.quantity;
         obj[`days_${el.warehouse_name}`] = el.days;
         obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
+        obj[`percent_days_with_stocks_${el.warehouse_name}`] = Math.round(100 - el.percent_days_with_stocks) + "%";
         obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
         obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
         obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
@@ -455,7 +456,12 @@ const Plane = memo(({ user }) => {
               title: 'Штук',
               dataIndex: `count_${item.name}`,
               key: `count_${item.name}`,
-              width: 60
+              width: 60,
+              onCell: (record) => ({
+                style: {
+                  borderLeft: '2px solid #48566A'
+                }
+              })
             },
             {
               title: 'В днях',
@@ -464,8 +470,7 @@ const Plane = memo(({ user }) => {
               width: 60,
               onCell: (record) => ({
                 style: {
-                  background: record[`stock_color_${item.name}`],
-                  borderLeft: '2px solid #48566A'
+                  background: record[`stock_color_${item.name}`]
                 }
               })
             },
