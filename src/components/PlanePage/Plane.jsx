@@ -571,7 +571,9 @@ const Plane = memo(({ user }) => {
     let incomes = JSON.parse(localStorage.getItem('incomes')) || [];
     try {
       setLoading(true);
-      const res = await fetchWarehousesCreateIncomes(incomes);
+      const res = await fetchWarehousesCreateIncomes(
+        incomes.filter((item) => item.quantity)
+      );
       if (res.status === 201) {
         setShowModal(true);
         clearFact();
