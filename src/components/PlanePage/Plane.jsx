@@ -98,17 +98,22 @@ const Plane = memo(({ user }) => {
   const planeToFact = async () => {
     const arr = [];
     const items = [];
+    const selectedNames = columnsWh
+      .filter((el) => columnsSelectWh.some((item) => item === el.dataIndex))
+      .map((elem) => elem.title);
     dataSource?.forEach((item) => {
       const obj = { ...item };
       item.stocks.forEach((el) => {
-        obj[`fact_${el.warehouse_name}`] = el.incomes_plan;
+        if (selectedNames.includes(el.warehouse_name)) {
+          obj[`fact_${el.warehouse_name}`] = el.incomes_plan;
 
-        items.push({
-          item_id: item.id,
-          quantity: el.incomes_plan,
-          warehouse_id: el.warehouse_id,
-          warehouse_name: el.warehouse_name
-        });
+          items.push({
+            item_id: item.id,
+            quantity: el.incomes_plan,
+            warehouse_id: el.warehouse_id,
+            warehouse_name: el.warehouse_name
+          });
+        }
       });
 
       // arr.push(obj);
@@ -442,7 +447,7 @@ const Plane = memo(({ user }) => {
     setColumnsWh(
       warehouses.map((item) => {
         return {
-          title: `Расчет по ${item.name}`,
+          title: item.name,
           dataIndex: `warehouse_${item.name}`,
           key: `warehouse_${item.name}`,
           children: [
@@ -569,10 +574,15 @@ const Plane = memo(({ user }) => {
 
   const createIncomes = async () => {
     let incomes = JSON.parse(localStorage.getItem('incomes')) || [];
+    const selectedNames = columnsWh
+      .filter((el) => columnsSelectWh.some((item) => item === el.dataIndex))
+      .map((elem) => elem.title);
     try {
       setLoading(true);
       const res = await fetchWarehousesCreateIncomes(
-        incomes.filter((item) => item.quantity)
+        incomes.filter(
+          (item) => item.quantity && selectedNames.includes(item.warehouse_name)
+        )
       );
       if (res.status === 201) {
         setShowModal(true);
