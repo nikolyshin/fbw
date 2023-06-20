@@ -29,7 +29,7 @@ const Registration = () => {
 
   const onFinish = async ({
     email,
-    username,
+    social_name,
     first_name,
     last_name,
     middle_name,
@@ -40,8 +40,8 @@ const Registration = () => {
       setLoading(true);
       const res = await fetchRegistration({
         email,
-        ...(!!username && {
-          username
+        ...(!!social_name && {
+          social_name
         }),
         first_name,
         last_name,
@@ -116,7 +116,7 @@ const Registration = () => {
                         <div className={style.question}>?</div>
                       </Popover>
                     </span>
-                    <Form.Item name="username">
+                    <Form.Item name="social_name">
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
@@ -164,6 +164,32 @@ const Registration = () => {
                           required: true,
                           message: 'Введите пароль'
                         }
+                      ]}
+                    >
+                      <Input.Password className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Повторите пароль</span>
+                    <Form.Item
+                      name="repeat_password"
+                      dependencies={['password']}
+                      hasFeedback
+                      rules={[
+                        {
+                          required: true,
+                          message: 'Повторите пароль'
+                        },
+                        ({ getFieldValue }) => ({
+                          validator(_, value) {
+                            if (!value || getFieldValue('password') === value) {
+                              return Promise.resolve();
+                            }
+                            return Promise.reject(
+                              new Error('Пароли не совпадают')
+                            );
+                          }
+                        })
                       ]}
                     >
                       <Input.Password className="inputLogin" />

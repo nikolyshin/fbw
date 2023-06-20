@@ -87,12 +87,6 @@ const FormManagers = ({
               {fields.map((field) => (
                 <div className={style.managerWrapper} key={field.key}>
                   <div>
-                    <span className={style.label}>Логин</span>
-                    <Form.Item {...field} name={[field.name, 'username']}>
-                      <Input className="inputLogin" />
-                    </Form.Item>
-                  </div>
-                  <div>
                     <span className={style.label}>Email</span>
                     <Form.Item
                       {...field}
@@ -140,6 +134,12 @@ const FormManagers = ({
                   <div>
                     <span className={style.label}>Отчество</span>
                     <Form.Item {...field} name={[field.name, 'middle_name']}>
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Telegram/Whatsapp</span>
+                    <Form.Item {...field} name={[field.name, 'social_name']}>
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>

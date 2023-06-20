@@ -7,7 +7,7 @@ import {
   fetchWarehousesOrders
 } from '../../api';
 import { useEffect, useState, memo } from 'react';
-import { Table, InputNumber, Button, Switch } from 'antd';
+import { Table, InputNumber, Button, Tooltip } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
 import {
@@ -28,10 +28,14 @@ import { useRef } from 'react';
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
-const Plane = memo(({ date, setDate, user }) => {
+const Plane = memo(({ user }) => {
+  const [date, setDate] = useState([
+    dayjs().subtract(30, 'days'),
+    dayjs().subtract(1, 'days')
+  ]);
   const [showModal, setShowModal] = useState(false);
   const [planIncomes, setPlanIncomes] = useState(
-    JSON.parse(localStorage.getItem('planIncomes')) || 1
+    JSON.parse(localStorage.getItem('planIncomes')) || 14
   );
   const [surcharge, setSurcharge] = useState(null);
   const [currentFilters, setCurrentFilters] = useState(
@@ -94,17 +98,22 @@ const Plane = memo(({ date, setDate, user }) => {
   const planeToFact = async () => {
     const arr = [];
     const items = [];
+    const selectedNames = columnsWh
+      .filter((el) => columnsSelectWh.some((item) => item === el.dataIndex))
+      .map((elem) => elem.title);
     dataSource?.forEach((item) => {
       const obj = { ...item };
       item.stocks.forEach((el) => {
-        obj[`fact_${el.warehouse_name}`] = el.incomes_plan;
+        if (selectedNames.includes(el.warehouse_name)) {
+          obj[`fact_${el.warehouse_name}`] = el.incomes_plan;
 
-        items.push({
-          item_id: item.id,
-          quantity: el.incomes_plan,
-          warehouse_id: el.warehouse_id,
-          warehouse_name: el.warehouse_name
-        });
+          items.push({
+            item_id: item.id,
+            quantity: el.incomes_plan,
+            warehouse_id: el.warehouse_id,
+            warehouse_name: el.warehouse_name
+          });
+        }
       });
 
       // arr.push(obj);
@@ -264,6 +273,7 @@ const Plane = memo(({ date, setDate, user }) => {
         obj[`count_${el.warehouse_name}`] = el.quantity;
         obj[`days_${el.warehouse_name}`] = el.days;
         obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
+        obj[`percent_days_with_stocks_${el.warehouse_name}`] = Math.round(100 - el.percent_days_with_stocks) + "%";
         obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
         obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
         obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
@@ -304,7 +314,8 @@ const Plane = memo(({ date, setDate, user }) => {
         filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -317,7 +328,8 @@ const Plane = memo(({ date, setDate, user }) => {
         filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_1c,
@@ -330,7 +342,8 @@ const Plane = memo(({ date, setDate, user }) => {
         filters: filters?.articles_1c?.map((item) => {
           return { text: item, value: item };
         }),
-        width: 200
+        width: 200,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,
@@ -440,41 +453,53 @@ const Plane = memo(({ date, setDate, user }) => {
           key: `warehouse_${item.name}`,
           children: [
             {
-              title: 'Кол-во',
+              title: 'Штук',
               dataIndex: `count_${item.name}`,
               key: `count_${item.name}`,
               width: 60,
               onCell: (record) => ({
                 style: {
-                  background: record[`stock_color_${item.name}`],
                   borderLeft: '2px solid #48566A'
                 }
               })
             },
             {
-              title: 'Дней',
+              title: 'В днях',
               dataIndex: `days_${item.name}`,
               key: `days_${item.name}`,
-              width: 50
+              width: 60,
+              onCell: (record) => ({
+                style: {
+                  background: record[`stock_color_${item.name}`]
+                }
+              })
             },
+            // {
+            //   title: 'Д/О',
+            //   dataIndex: `days_with_stock_${item.name}`,
+            //   key: `days_with_stock_${item.name}`,
+            //   width: 50
+            // },
             {
-              title: 'Д/О',
-              dataIndex: `days_with_stock_${item.name}`,
-              key: `days_with_stock_${item.name}`,
+              title: 'OOS',
+              dataIndex: `percent_days_with_stocks_${item.name}`,
+              key: `percent_days_with_stocks_${item.name}`,
               width: 50
             },
+
             {
               title: 'Зак',
               dataIndex: `orders_${item.name}`,
               key: `orders_${item.name}`,
               width: 50
             },
-            {
-              title: 'Вык',
-              dataIndex: `sales_${item.name}`,
-              key: `sales_${item.name}`,
-              width: 50
-            },
+            // пока не надо
+            // {
+            //   title: 'Вык',
+            //   dataIndex: `sales_${item.name}`,
+            //   key: `sales_${item.name}`,
+            //   width: 50
+            // },
             {
               title: 'План',
               dataIndex: `plane_${item.name}`,
@@ -507,16 +532,30 @@ const Plane = memo(({ date, setDate, user }) => {
               )
             },
             {
-              title: 'Сбор',
+              title: 'Сборка',
               dataIndex: `on_build_goods_${item.name}`,
               key: `on_build_goods_${item.name}`,
-              width: 50
+              width: 70,
+              onCell: () => ({
+                style: {
+                  fontWeight: 'bold',
+                  background: 'white'
+                  // Дмитрий Воропаев, не знаю какой цвет поставить
+                }
+              })
             },
             {
               title: 'В пути',
               dataIndex: `on_road_goods_${item.name}`,
               key: `on_road_goods_${item.name}`,
-              width: 60
+              width: 60,
+              onCell: () => ({
+                style: {
+                  fontWeight: 'bold',
+                  background: 'white'
+                  // Дмитрий Воропаев, не знаю какой цвет поставить
+                }
+              })
             }
           ]
         };
@@ -540,9 +579,16 @@ const Plane = memo(({ date, setDate, user }) => {
 
   const createIncomes = async () => {
     let incomes = JSON.parse(localStorage.getItem('incomes')) || [];
+    const selectedNames = columnsWh
+      .filter((el) => columnsSelectWh.some((item) => item === el.dataIndex))
+      .map((elem) => elem.title);
     try {
       setLoading(true);
-      const res = await fetchWarehousesCreateIncomes(incomes);
+      const res = await fetchWarehousesCreateIncomes(
+        incomes.filter(
+          (item) => item.quantity && selectedNames.includes(item.warehouse_name)
+        )
+      );
       if (res.status === 201) {
         setShowModal(true);
         clearFact();
@@ -563,18 +609,29 @@ const Plane = memo(({ date, setDate, user }) => {
     try {
       setLoadingExport(true);
       const res = await fetchGoodsWarehousesExport({
-        data: {
-          columns: columnsSelectOrders,
-          warehouses: selectedNames
-        },
-        query: {
-          wb_keys: user.wb_keys.map((item) => Number(item.id)),
-          plan_period: planIncomes,
-          ordering: currentOrdering,
+        columns: columnsSelectOrders,
+        warehouses: selectedNames,
 
-          date_from: dayjs(date[0]).format(dateFormat),
-          date_to: dayjs(date[1]).format(dateFormat)
-        }
+        wb_keys: user.wb_keys.map((item) => Number(item.id)),
+        offset: (pagination?.current - 1) * pagination?.pageSize || null,
+        plan_period: planIncomes,
+        limit: pagination?.pageSize,
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
+
+        //sort
+        ordering: currentOrdering,
+
+        // filters
+        category__in: currentFilters?.category,
+        wb_key__in: currentFilters?.wb_key,
+        brand__in: currentFilters?.brand,
+        subject__in: currentFilters?.subject,
+        article_1c__in: currentFilters?.article_1c,
+        article_wb__in: currentFilters?.article_wb,
+        barcode__in: currentFilters?.barcode,
+        stock_fbo__range: currentFilters?.stock_fbo,
+        stock_fbs__range: currentFilters?.stock_fbs
       });
       if (res.status === 200) {
         const url = window.URL.createObjectURL(new Blob([res.data]));

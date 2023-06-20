@@ -4,9 +4,7 @@ import {
   fetchGoodsListFilters
 } from '../api';
 import { useEffect, useState, useRef, memo } from 'react';
-import { Table, Image } from 'antd';
-import ResizableTitle from './ResizableTitle';
-import { resize } from './resize';
+import { Table, Image, Tooltip } from 'antd';
 import FilterRange from './FilterRange';
 import {
   defaultPagination,
@@ -177,10 +175,10 @@ const GoodList = memo(({ user }) => {
   useEffect(() => {
     setColumns([
       {
-        title: "Фото",
+        title: 'Фото',
         dataIndex: 'media_url',
         key: 'media_url',
-        render: media_url => (
+        render: (media_url) => (
           <Image
             height={30}
             src={media_url}
@@ -211,7 +209,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 120,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,
@@ -229,7 +228,8 @@ const GoodList = memo(({ user }) => {
         title: names.name,
         dataIndex: 'name',
         key: 'name',
-        width: 120
+        width: 120,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -241,7 +241,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 145
+        width: 145,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_1c,
@@ -253,7 +254,8 @@ const GoodList = memo(({ user }) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 180
+        width: 180,
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.article_wb,
@@ -436,17 +438,9 @@ const GoodList = memo(({ user }) => {
           indicator: <CustomLoading />
         }}
         size="small"
-        components={{
-          header: {
-            cell: ResizableTitle
-          }
-        }}
-        columns={resize({
-          columns: columns.filter((item) =>
-            columnsSelect.includes(item.dataIndex)
-          ),
-          setColumns: setColumns
-        })}
+        columns={columns.filter((item) =>
+          columnsSelect.includes(item.dataIndex)
+        )}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}
         sticky={{ offsetHeader: 100 }}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, memo } from 'react';
-import { Table } from 'antd';
+import { Table, Tooltip } from 'antd';
 import {
   dateFormat,
   defaultPagination,
@@ -12,16 +12,18 @@ import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import CustomLoading from './CustomLoading/CustomLoading';
 import dayjs from 'dayjs';
-import { resize } from './resize';
-import ResizableTitle from './ResizableTitle';
 import { fetchGoods, fetchGoodsFilters } from '../api';
 import { useRef } from 'react';
 
 const paginationSave = 'dashboardPagination';
 const filtersSave = 'dashboardFilters';
 
-const Statistic = memo(({ date, setDate }) => {
+const Statistic = memo(() => {
   const [loading, setLoading] = useState(false);
+  const [date, setDate] = useState([
+    dayjs().subtract(1, 'days'),
+    dayjs().subtract(1, 'days')
+  ]);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
   const [goods, setGoods] = useState([]);
@@ -39,8 +41,8 @@ const Statistic = memo(({ date, setDate }) => {
 
   const arrDates = useMemo(() => {
     needUpdateColumns.current = true;
-    let currentDate = dayjs(date[0] || null);
-    const endOfRange = dayjs(date[1] || null);
+    let currentDate = date[0] || null;
+    const endOfRange = date[1] || null;
     const ranges = [];
     while (currentDate.isBefore(endOfRange) || currentDate.isSame(endOfRange)) {
       ranges.push(currentDate.format());
@@ -173,7 +175,8 @@ const Statistic = memo(({ date, setDate }) => {
         fixed: 'left',
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
@@ -186,7 +189,8 @@ const Statistic = memo(({ date, setDate }) => {
         fixed: 'left',
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.brand,
@@ -244,19 +248,11 @@ const Statistic = memo(({ date, setDate }) => {
         }}
         size="small"
         scroll={{ x: 0, y: tableHeight }}
-        components={{
-          header: {
-            cell: ResizableTitle
-          }
-        }}
         pagination={pagination}
         sticky={{ offsetHeader: 100 }}
-        columns={resize({
-          columns: columns.filter((item) =>
-            columnsSelect.includes(item.dataIndex)
-          ),
-          setColumns: setColumns
-        })}
+        columns={columns.filter((item) =>
+          columnsSelect.includes(item.dataIndex)
+        )}
         onChange={setCurrentData}
         dataSource={goods}
       />

@@ -18,8 +18,6 @@ import {
   titleStyle
 } from './helpers';
 import ModalDeliveryDetail from './ModalDeliveryDetail/ModalDeliveryDetail';
-import ResizableTitle from './ResizableTitle';
-import { resize } from './resize';
 import PageHeader from './PageHeader/PageHeader';
 import ModalSuccess from './ModalSuccess/ModalSuccess';
 import CustomLoading from './CustomLoading/CustomLoading';
@@ -386,19 +384,11 @@ const Delivery = memo(() => {
           spinning: loading || loadingFilters,
           indicator: <CustomLoading />
         }}
-        components={{
-          header: {
-            cell: ResizableTitle
-          }
-        }}
         size="small"
         sticky={{ offsetHeader: 100 }}
-        columns={resize({
-          columns: columns.filter((item) =>
-            columnsSelect.includes(item.dataIndex)
-          ),
-          setColumns: setColumns
-        })}
+        columns={columns.filter((item) =>
+          columnsSelect.includes(item.dataIndex)
+        )}
         scroll={{ x: 0, y: tableHeight }}
         dataSource={goods}
         pagination={pagination}
