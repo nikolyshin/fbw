@@ -53,14 +53,6 @@ const Footer = () => {
           {dayjs(status.run_dt).format(dateTimeFormat)}
         </p>
       </span>
-      <button
-        style={{ display: 'none' }}
-        onClick={() => {
-          throw new Error();
-        }}
-      >
-        Break the world
-      </button>
     </footer>
   );
 };
