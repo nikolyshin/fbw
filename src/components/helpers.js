@@ -46,5 +46,13 @@ export const names = {
   orders: 'Заказы',
   stock_fbo: 'FBO',
   stock_fbs: 'FBS',
-  actions: 'Действия'
+  actions: 'Действия',
+  marge_abc: 'ABC по марже',
+  media_url: 'Фото',
+  new: 'Новинка',
+  order_execution_time: 'Срок исполнения заказа',
+  orders_count_abc: 'ABC по заказам',
+  priority_group: 'Группа приоритета',
+  purchase_price: 'Закупочная цена',
+  self_stock: 'Свой остаток'
 };
