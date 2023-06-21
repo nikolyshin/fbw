@@ -1,11 +1,13 @@
-import { Button, Form, Input, Popover } from 'antd';
+import { Form, Input, Popover } from 'antd';
 import { useState } from 'react';
 import { fetchUsersPatch } from '../../../../api';
 import CustomButton from '../../../CustomButton/CustomButton';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './FormUser.module.scss';
+import { useCookies } from 'react-cookie';
 
 const FormUser = ({ user, setLoading, setError, setUser }) => {
+  const [cookie] = useCookies();
   const [openModal, setOpenModal] = useState(false);
 
   const onFinishFailed = (errorInfo) => {
@@ -142,7 +144,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
             </div>
             <div>
               <span className={style.label}>Промокод</span>
-              <Form.Item name="promocode">
+              <Form.Item initialValue={cookie?.promo} name="promocode">
                 <Input disabled className="inputLogin" />
               </Form.Item>
             </div>

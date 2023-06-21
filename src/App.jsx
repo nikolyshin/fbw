@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useSearchParams } from 'react-router-dom';
 import './App.scss';
 import AppHeader from './components/AppHeader/AppHeader';
 import { fetchUsers } from './api';
@@ -32,11 +32,13 @@ dayjs.locale('ru');
 const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 const App = () => {
+  let [searchParams] = useSearchParams();
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const [user, setUser] = useState(null);
-  const [cookie] = useCookies(['token']);
+  const [cookie, setCookie] = useCookies();
 
   const getUsers = async () => {
     try {
@@ -53,6 +55,14 @@ const App = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const promo = searchParams.get('promo');
+
+    if (promo) {
+      setCookie('promo', promo, { maxAge: 86400, path: '/' });
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (cookie.token) {

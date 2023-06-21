@@ -14,8 +14,10 @@ import { useNavigate } from 'react-router-dom';
 import { fetchRegistration } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Registration.module.scss';
+import { useCookies } from 'react-cookie';
 
 const Registration = () => {
+  const [cookie] = useCookies();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [openModalSuccess, setOpenModalSuccess] = useState(false);
@@ -160,8 +162,12 @@ const Registration = () => {
                   </div>
                   <div>
                     <span className={style.label}>Промокод</span>
-                    <Form.Item name="promocode">
-                      <Input className="inputLogin" />
+                    <Form.Item initialValue={cookie?.promo} name="promocode">
+                      <Input
+                        autoComplete=""
+                        disabled={!!cookie?.promo}
+                        className="inputLogin"
+                      />
                     </Form.Item>
                   </div>
 
