@@ -34,7 +34,8 @@ const Registration = () => {
     last_name,
     middle_name,
     company,
-    password
+    password,
+    promocode
   }) => {
     try {
       setLoading(true);
@@ -47,6 +48,9 @@ const Registration = () => {
         last_name,
         ...(!!middle_name && {
           middle_name
+        }),
+        ...(!!promocode && {
+          promocode
         }),
         company,
         password
@@ -151,6 +155,12 @@ const Registration = () => {
                   <div>
                     <span className={style.label}>Отчество</span>
                     <Form.Item name="middle_name">
+                      <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Промокод</span>
+                    <Form.Item name="promocode">
                       <Input className="inputLogin" />
                     </Form.Item>
                   </div>
