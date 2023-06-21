@@ -62,7 +62,6 @@ const ModalChangeProduct = ({
                           'Описание',
                           'Наименование',
                           'price',
-                          'discount_price',
                           'multiplicity',
                           'discount'
                         ].includes(item.name || item[0])

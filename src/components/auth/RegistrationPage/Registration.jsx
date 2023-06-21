@@ -10,12 +10,15 @@ import {
 } from 'antd';
 import { useForm } from 'antd/lib/form/Form';
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchRegistration } from '../../../api';
 import CustomLoading from '../../CustomLoading';
 import style from './Registration.module.scss';
+import { useCookies } from 'react-cookie';
 
 const Registration = () => {
+  let [searchParams] = useSearchParams();
+  const [cookie] = useCookies();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [openModalSuccess, setOpenModalSuccess] = useState(false);
@@ -34,7 +37,8 @@ const Registration = () => {
     last_name,
     middle_name,
     company,
-    password
+    password,
+    promocode
   }) => {
     try {
       setLoading(true);
@@ -47,6 +51,9 @@ const Registration = () => {
         last_name,
         ...(!!middle_name && {
           middle_name
+        }),
+        ...(!!promocode && {
+          promocode
         }),
         company,
         password
@@ -152,6 +159,21 @@ const Registration = () => {
                     <span className={style.label}>Отчество</span>
                     <Form.Item name="middle_name">
                       <Input className="inputLogin" />
+                    </Form.Item>
+                  </div>
+                  <div>
+                    <span className={style.label}>Промокод</span>
+                    <Form.Item
+                      initialValue={searchParams.get('promo') || cookie?.promo}
+                      name="promocode"
+                    >
+                      <Input
+                        autoComplete=""
+                        disabled={
+                          !!searchParams.get('promo') || !!cookie?.promo
+                        }
+                        className="inputLogin"
+                      />
                     </Form.Item>
                   </div>
 

@@ -1,4 +1,4 @@
-import { Button, Form, Input, Popover } from 'antd';
+import { Form, Input, Popover } from 'antd';
 import { useState } from 'react';
 import { fetchUsersPatch } from '../../../../api';
 import CustomButton from '../../../CustomButton/CustomButton';
@@ -127,16 +127,23 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
               </Form.Item>
             </div>
             <div>
-              <span className={style.label}>Telegram/Whatsapp
-              <Popover
-                content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
-                title="Telegram/Whatsapp"
-              >
-                <div className={style.question}>?</div>
-              </Popover>
+              <span className={style.label}>
+                Telegram/Whatsapp
+                <Popover
+                  content="Оставьте контактные данные для оперативной связи по возникающим вопросам"
+                  title="Telegram/Whatsapp"
+                >
+                  <div className={style.question}>?</div>
+                </Popover>
               </span>
               <Form.Item name="social_name" initialValue={user.social_name}>
                 <Input className="inputLogin" />
+              </Form.Item>
+            </div>
+            <div>
+              <span className={style.label}>Промокод</span>
+              <Form.Item initialValue={user?.promocode} name="promocode">
+                <Input disabled className="inputLogin" />
               </Form.Item>
             </div>
             <div>
