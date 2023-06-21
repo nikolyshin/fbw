@@ -60,7 +60,7 @@ const App = () => {
     const promo = searchParams.get('promo');
 
     if (promo) {
-      setCookie('promo', promo, { maxAge: 86400, path: '/' });
+      setCookie('promo', promo, { maxAge: 1800, path: '/' });
     }
   }, [searchParams]);
 
