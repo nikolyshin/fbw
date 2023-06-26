@@ -31,7 +31,7 @@ const Statistic = memo(() => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState(null);
+  const [currentOrdering, setCurrentOrdering] = useState('-sales');
   const [columns, setColumns] = useState([]);
   const [columnsSelect, setColumnsSelect] = useState([]);
   const [pagination, setPagination] = useState(
@@ -211,7 +211,8 @@ const Statistic = memo(() => {
         key: 'sales',
         width: 90,
         fixed: 'left',
-        sorter: true
+        sorter: true,
+        sortDirections: ['ascend', 'descend']
       },
       ...arrDates.map((day) => {
         return {
