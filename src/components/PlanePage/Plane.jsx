@@ -41,7 +41,7 @@ const Plane = memo(({ user }) => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState(null);
+  const [currentOrdering, setCurrentOrdering] = useState('-orders');
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
@@ -273,7 +273,8 @@ const Plane = memo(({ user }) => {
         obj[`count_${el.warehouse_name}`] = el.quantity;
         obj[`days_${el.warehouse_name}`] = el.days;
         obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
-        obj[`percent_days_with_stocks_${el.warehouse_name}`] = Math.round(100 - el.percent_days_with_stocks) + "%";
+        obj[`percent_days_with_stocks_${el.warehouse_name}`] =
+          Math.round(100 - el.percent_days_with_stocks) + '%';
         obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
         obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
         obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
@@ -294,6 +295,7 @@ const Plane = memo(({ user }) => {
         title: 'Фото',
         dataIndex: 'media_url',
         key: 'media_url',
+        fixed: 'left',
         render: (media_url) => (
           <Image
             height={30}
@@ -438,6 +440,7 @@ const Plane = memo(({ user }) => {
         title: 'Свой остаток',
         dataIndex: 'self_stock',
         key: 'self_stock',
+        sorter: true,
         width: 100
       },
       {
@@ -445,7 +448,8 @@ const Plane = memo(({ user }) => {
         dataIndex: 'orders',
         key: 'orders',
         sorter: true,
-        width: 85
+        width: 85,
+        sortDirections: ['ascend', 'descend']
       },
       {
         title: 'Выкупы',

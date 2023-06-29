@@ -50,10 +50,14 @@ const GoodList = memo(({ user }) => {
     try {
       setLoadingEdit(true);
       const res = await fetchEditProduct(idRef.current, {
+        self_stock: data.self_stock,
+        purchase_price: data.purchase_price,
+        order_execution_time: data.order_execution_time,
         price: data.price,
         multiplicity: data.multiplicity,
         discount: data.discount,
         discount_price: data.discount_price,
+        priority_group: data.priority_group,
         characteristics: data.characteristics
       });
       if (res.status === 200) {
@@ -338,6 +342,13 @@ const GoodList = memo(({ user }) => {
         width: 85
       },
       {
+        title: 'Свой остаток',
+        dataIndex: 'self_stock',
+        key: 'self_stock',
+        sorter: true,
+        width: 100
+      },
+      {
         title: names.discount_price,
         dataIndex: 'discount_price',
         key: 'discount_price',
@@ -406,12 +417,6 @@ const GoodList = memo(({ user }) => {
         dataIndex: 'purchase_price',
         key: 'purchase_price',
         width: 120
-      },
-      {
-        title: 'Свой остаток',
-        dataIndex: 'self_stock',
-        key: 'self_stock',
-        width: 100
       }
     ]);
   }, [filters, currentFilters]);
@@ -454,21 +459,142 @@ const GoodList = memo(({ user }) => {
                 visible: true,
                 characteristics: record.characteristics.map((item) => {
                   return {
+                    type:
+                      Object.keys(item)[0] === 'Описание'
+                        ? 'textArea'
+                        : 'input',
                     name: Object.keys(item)[0],
                     value: Object.values(item)[0]
                   };
                 }),
-                data: Object.entries(record).map((item) => {
-                  return (
-                    !['characteristics', 'id', 'link', 'stock_color'].includes(
-                      item[0]
-                    ) && {
-                      name: item[0],
-                      value: item[1],
-                      label: names[item[0]]
-                    }
-                  );
-                })
+                data: [
+                  {
+                    type: 'input',
+                    name: 'brand',
+                    value: record.brand,
+                    label: names.brand
+                  },
+                  {
+                    type: 'input',
+                    name: 'subject',
+                    value: record.subject,
+                    label: names.subject
+                  },
+                  {
+                    type: 'input',
+                    name: 'category',
+                    value: record.category,
+                    label: names.category
+                  },
+                  {
+                    type: 'input',
+                    name: 'article_wb',
+                    value: record.article_wb,
+                    label: names.article_wb
+                  },
+                  {
+                    type: 'input',
+                    name: 'article_1c',
+                    value: record.article_1c,
+                    label: names.article_1c
+                  },
+                  {
+                    type: 'input',
+                    name: 'barcode',
+                    value: record.barcode,
+                    label: names.barcode
+                  },
+                  {
+                    type: 'input',
+                    name: 'wb_key_name',
+                    value: record.wb_key_name,
+                    label: names.wb_key_name
+                  },
+                  {
+                    type: 'input',
+                    name: 'stock_fbo',
+                    value: record.stock_fbo,
+                    label: names.stock_fbo
+                  },
+                  {
+                    type: 'input',
+                    name: 'stock_fbs',
+                    value: record.stock_fbs,
+                    label: names.stock_fbs
+                  },
+                  {
+                    type: 'input',
+                    name: 'self_stock',
+                    value: record.self_stock,
+                    label: names.self_stock
+                  },
+                  {
+                    type: 'input',
+                    name: 'price',
+                    value: record.price,
+                    label: names.price
+                  },
+                  {
+                    type: 'input',
+                    name: 'discount',
+                    value: record.discount,
+                    label: names.discount
+                  },
+                  {
+                    type: 'input',
+                    name: 'discount_price',
+                    value: record.discount_price,
+                    label: names.discount_price
+                  },
+                  {
+                    type: 'input',
+                    name: 'purchase_price',
+                    value: record.purchase_price,
+                    label: names.purchase_price
+                  },
+                  {
+                    type: 'select',
+                    name: 'priority_group',
+                    value: record.priority_group,
+                    label: names.priority_group
+                  },
+                  {
+                    type: 'input',
+                    name: 'order_execution_time',
+                    value: record.order_execution_time,
+                    label: names.order_execution_time
+                  },
+                  {
+                    type: 'input',
+                    name: 'orders_count_abc',
+                    value: record.orders_count_abc,
+                    label: names.orders_count_abc
+                  },
+                  {
+                    type: 'input',
+                    name: 'marge_abc',
+                    value: record.marge_abc,
+                    label: names.marge_abc
+                  },
+                  {
+                    type: 'input',
+                    name: 'multiplicity',
+                    value: record.multiplicity,
+                    label: names.multiplicity
+                  },
+                  {
+                    type: 'input',
+                    name: 'new',
+                    value: record.new ? 'Да' : 'Нет',
+                    label: names.new
+                  },
+                  {
+                    type: 'img',
+                    name: 'media_url',
+                    value: record.media_url,
+                    label: 'Изображение'
+                  }
+                ]
               });
             }
           };
