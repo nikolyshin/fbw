@@ -50,6 +50,9 @@ const GoodList = memo(({ user }) => {
     try {
       setLoadingEdit(true);
       const res = await fetchEditProduct(idRef.current, {
+        self_stock: data.self_stock,
+        purchase_price: data.purchase_price,
+        order_execution_time: data.order_execution_time,
         price: data.price,
         multiplicity: data.multiplicity,
         discount: data.discount,
@@ -339,6 +342,13 @@ const GoodList = memo(({ user }) => {
         width: 85
       },
       {
+        title: 'Свой остаток',
+        dataIndex: 'self_stock',
+        key: 'self_stock',
+        sorter: true,
+        width: 100
+      },
+      {
         title: names.discount_price,
         dataIndex: 'discount_price',
         key: 'discount_price',
@@ -407,12 +417,6 @@ const GoodList = memo(({ user }) => {
         dataIndex: 'purchase_price',
         key: 'purchase_price',
         width: 120
-      },
-      {
-        title: 'Свой остаток',
-        dataIndex: 'self_stock',
-        key: 'self_stock',
-        width: 100
       }
     ]);
   }, [filters, currentFilters]);
@@ -450,7 +454,6 @@ const GoodList = memo(({ user }) => {
         onRow={(record) => {
           return {
             onDoubleClick: () => {
-              console.log(record);
               idRef.current = record.id;
               setModalData({
                 visible: true,
@@ -479,18 +482,6 @@ const GoodList = memo(({ user }) => {
                   },
                   {
                     type: 'input',
-                    name: 'self_stock',
-                    value: record.self_stock,
-                    label: names.self_stock
-                  },
-                  {
-                    type: 'input',
-                    name: 'order_execution_time',
-                    value: record.order_execution_time,
-                    label: names.order_execution_time
-                  },
-                  {
-                    type: 'input',
                     name: 'category',
                     value: record.category,
                     label: names.category
@@ -515,9 +506,9 @@ const GoodList = memo(({ user }) => {
                   },
                   {
                     type: 'input',
-                    name: 'stock',
-                    value: record.stock,
-                    label: names.stock
+                    name: 'wb_key_name',
+                    value: record.wb_key_name,
+                    label: names.wb_key_name
                   },
                   {
                     type: 'input',
@@ -530,6 +521,12 @@ const GoodList = memo(({ user }) => {
                     name: 'stock_fbs',
                     value: record.stock_fbs,
                     label: names.stock_fbs
+                  },
+                  {
+                    type: 'input',
+                    name: 'self_stock',
+                    value: record.self_stock,
+                    label: names.self_stock
                   },
                   {
                     type: 'input',
@@ -563,6 +560,12 @@ const GoodList = memo(({ user }) => {
                   },
                   {
                     type: 'input',
+                    name: 'order_execution_time',
+                    value: record.order_execution_time,
+                    label: names.order_execution_time
+                  },
+                  {
+                    type: 'input',
                     name: 'orders_count_abc',
                     value: record.orders_count_abc,
                     label: names.orders_count_abc
@@ -578,12 +581,6 @@ const GoodList = memo(({ user }) => {
                     name: 'multiplicity',
                     value: record.multiplicity,
                     label: names.multiplicity
-                  },
-                  {
-                    type: 'input',
-                    name: 'wb_key_name',
-                    value: record.wb_key_name,
-                    label: names.wb_key_name
                   },
                   {
                     type: 'input',

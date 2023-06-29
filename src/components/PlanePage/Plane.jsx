@@ -440,6 +440,7 @@ const Plane = memo(({ user }) => {
         title: 'Свой остаток',
         dataIndex: 'self_stock',
         key: 'self_stock',
+        sorter: true,
         width: 100
       },
       {
