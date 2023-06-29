@@ -1,4 +1,4 @@
-import { Alert, Button, Form, Image, Input, Modal, Spin } from 'antd';
+import { Alert, Button, Form, Image, Input, Modal, Select, Spin } from 'antd';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { fetchGoodsBackup } from '../../api';
@@ -30,12 +30,10 @@ const ModalChangeProduct = ({
       <div className={style.contentWrapper}>
         {array.map(
           (item, i) =>
-            item &&
-            !['characteristics', 'id', 'link', 'stock_color'].includes(
-              item[0]
-            ) && (
+            item && (
               <div
                 style={{
+                  'align-self': 'end',
                   'grid-column-start': [
                     'brand',
                     'subject',
@@ -81,6 +79,29 @@ const ModalChangeProduct = ({
                           'discount'
                         ].includes(item.name || item[0])
                       }
+                    />
+                  )}
+                  {item.type === 'select' && (
+                    <Select
+                      placeholder="Выберите статус"
+                      size="small"
+                      style={{
+                        width: '100%'
+                      }}
+                      options={[
+                        {
+                          value: 'TOP',
+                          label: 'TOP'
+                        },
+                        {
+                          value: 'MAIN',
+                          label: 'MAIN'
+                        },
+                        {
+                          value: 'TAIL',
+                          label: 'TAIL'
+                        }
+                      ]}
                     />
                   )}
                 </Form.Item>
@@ -201,6 +222,10 @@ const ModalChangeProduct = ({
                 ? characteristics
                 : currentDraft?.backup_data?.characteristics?.map((item) => {
                     return {
+                      type:
+                        Object.keys(item)[0] === 'Описание'
+                          ? 'textArea'
+                          : 'input',
                       name: Object.keys(item)[0],
                       value: Object.values(item)[0]
                     };

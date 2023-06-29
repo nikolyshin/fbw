@@ -54,6 +54,7 @@ const GoodList = memo(({ user }) => {
         multiplicity: data.multiplicity,
         discount: data.discount,
         discount_price: data.discount_price,
+        priority_group: data.priority_group,
         characteristics: data.characteristics
       });
       if (res.status === 200) {
@@ -455,6 +456,10 @@ const GoodList = memo(({ user }) => {
                 visible: true,
                 characteristics: record.characteristics.map((item) => {
                   return {
+                    type:
+                      Object.keys(item)[0] === 'Описание'
+                        ? 'textArea'
+                        : 'input',
                     name: Object.keys(item)[0],
                     value: Object.values(item)[0]
                   };
@@ -551,7 +556,7 @@ const GoodList = memo(({ user }) => {
                     label: names.purchase_price
                   },
                   {
-                    type: 'input',
+                    type: 'select',
                     name: 'priority_group',
                     value: record.priority_group,
                     label: names.priority_group
@@ -582,12 +587,6 @@ const GoodList = memo(({ user }) => {
                   },
                   {
                     type: 'input',
-                    name: 'name',
-                    value: record.name,
-                    label: names.name
-                  },
-                  {
-                    type: 'input',
                     name: 'new',
                     value: record.new ? 'Да' : 'Нет',
                     label: names.new
@@ -597,7 +596,6 @@ const GoodList = memo(({ user }) => {
                     name: 'media_url',
                     value: record.media_url,
                     label: 'Изображение'
-                    
                   }
                 ]
               });
