@@ -31,7 +31,10 @@ const Statistic = memo(() => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState('-sales');
+  const [currentOrdering, setCurrentOrdering] = useState({
+    field: 'sales',
+    order: 'descend'
+  });
   const [columns, setColumns] = useState([]);
   const [columnsSelect, setColumnsSelect] = useState([]);
   const [pagination, setPagination] = useState(
@@ -68,13 +71,7 @@ const Statistic = memo(() => {
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
-    let ordering;
-    if (!!sorter) {
-      ordering = sorter.order
-        ? `${sorter.order === 'ascend' ? '' : '-'}${sorter.field}`
-        : null;
-    }
-    setCurrentOrdering(ordering);
+    setCurrentOrdering(sorter);
     setCurrentFilters(filters);
     setPagination(pagination);
     localStorage.setItem(filtersSave, JSON.stringify(filters));
@@ -87,7 +84,12 @@ const Statistic = memo(() => {
       const res = await fetchGoods({
         date_from: dayjs(date[0]).format(dateFormat),
         date_to: dayjs(date[1]).format(dateFormat),
-        ordering: currentOrdering,
+        //sort
+        ordering: currentOrdering.order
+          ? `${currentOrdering.order === 'ascend' ? '' : '-'}${
+              currentOrdering.field
+            }`
+          : null,
         limit: pagination?.pageSize,
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
 
@@ -154,7 +156,6 @@ const Statistic = memo(() => {
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
-        key: 'wb_key',
         width: 130,
         sorter: true,
         filterSearch: true,
@@ -162,12 +163,13 @@ const Statistic = memo(() => {
         fixed: 'left',
         filters: filters?.wb_keys?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        sortOrder:
+          currentOrdering.field === 'wb_key' ? currentOrdering.order : null
       },
       {
         title: names.category,
         dataIndex: 'category',
-        key: 'category',
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.category || null,
@@ -176,12 +178,13 @@ const Statistic = memo(() => {
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
         }),
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'category' ? currentOrdering.order : null
       },
       {
         title: names.subject,
         dataIndex: 'subject',
-        key: 'subject',
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.subject || null,
@@ -190,12 +193,13 @@ const Statistic = memo(() => {
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
         }),
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'subject' ? currentOrdering.order : null
       },
       {
         title: names.brand,
         dataIndex: 'brand',
-        key: 'brand',
         width: 100,
         filteredValue: currentFilters.brand || null,
         sorter: true,
@@ -203,20 +207,21 @@ const Statistic = memo(() => {
         fixed: 'left',
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        sortOrder:
+          currentOrdering.field === 'brand' ? currentOrdering.order : null
       },
       {
         title: 'Заказы',
         dataIndex: 'sales',
-        key: 'sales',
         width: 90,
         fixed: 'left',
         sorter: true,
-        sortDirections: ['ascend', 'descend']
+        sortOrder:
+          currentOrdering.field === 'sales' ? currentOrdering.order : null
       },
       ...arrDates.map((day) => {
         return {
-          key: day,
           title: dayjs(day).format('DD-MM'),
           dataIndex: dayjs(day).format(dateFormat),
           width: 55

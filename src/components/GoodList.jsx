@@ -37,7 +37,10 @@ const GoodList = memo(({ user }) => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState(null);
+  const [currentOrdering, setCurrentOrdering] = useState({
+    field: null,
+    order: null
+  });
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
@@ -96,13 +99,7 @@ const GoodList = memo(({ user }) => {
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
-    let ordering;
-    if (!!sorter) {
-      ordering = sorter.order
-        ? `${sorter.order === 'ascend' ? '' : '-'}${sorter.field}`
-        : null;
-    }
-    setCurrentOrdering(ordering);
+    setCurrentOrdering(sorter);
     setCurrentFilters(filters);
     setPagination(pagination);
     localStorage.setItem(filtersSave, JSON.stringify(filters));
@@ -115,9 +112,12 @@ const GoodList = memo(({ user }) => {
       const res = await fetchGoodsList({
         limit: pagination?.pageSize,
         offset: (pagination?.current - 1) * pagination?.pageSize || null,
-
         //sort
-        ordering: currentOrdering,
+        ordering: currentOrdering.order
+          ? `${currentOrdering.order === 'ascend' ? '' : '-'}${
+              currentOrdering.field
+            }`
+          : null,
 
         //filters
         category__in: currentFilters?.category,
@@ -181,7 +181,6 @@ const GoodList = memo(({ user }) => {
       {
         title: 'Фото',
         dataIndex: 'media_url',
-        key: 'media_url',
         render: (media_url) => (
           <Image
             height={30}
@@ -194,19 +193,19 @@ const GoodList = memo(({ user }) => {
       {
         title: names.wb_key_name,
         dataIndex: 'wb_key_name',
-        key: 'wb_key_name',
         filterSearch: true,
         filteredValue: currentFilters.wb_key_name || null,
         filters: filters?.wb_key_names?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 130
+        width: 130,
+        sortOrder:
+          currentOrdering.field === 'wb_key_name' ? currentOrdering.order : null
       },
       {
         title: names.category,
         dataIndex: 'category',
-        key: 'category',
         filterSearch: true,
         filteredValue: currentFilters.category || null,
         filters: filters?.categories?.map((item) => {
@@ -214,31 +213,32 @@ const GoodList = memo(({ user }) => {
         }),
         sorter: true,
         width: 120,
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'category' ? currentOrdering.order : null
       },
       {
         title: names.brand,
         dataIndex: 'brand',
-        key: 'brand',
         filterSearch: true,
         filteredValue: currentFilters.brand || null,
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 100
+        width: 100,
+        sortOrder:
+          currentOrdering.field === 'brand' ? currentOrdering.order : null
       },
       {
         title: names.name,
         dataIndex: 'name',
-        key: 'name',
         width: 120,
         render: (text) => <Tooltip title={text}>{text}</Tooltip>
       },
       {
         title: names.subject,
         dataIndex: 'subject',
-        key: 'subject',
         filterSearch: true,
         filteredValue: currentFilters.subject || null,
         filters: filters?.subjects?.map((item) => {
@@ -246,12 +246,13 @@ const GoodList = memo(({ user }) => {
         }),
         sorter: true,
         width: 145,
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'subject' ? currentOrdering.order : null
       },
       {
         title: names.article_1c,
         dataIndex: 'article_1c',
-        key: 'article_1c',
         filterSearch: true,
         filteredValue: currentFilters.article_1c || null,
         filters: filters?.articles_1c?.map((item) => {
@@ -259,12 +260,13 @@ const GoodList = memo(({ user }) => {
         }),
         sorter: true,
         width: 180,
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'article_1c' ? currentOrdering.order : null
       },
       {
         title: names.article_wb,
         dataIndex: 'article_wb',
-        key: 'article_wb',
         filterSearch: true,
         filteredValue: currentFilters.article_wb || null,
         filters: filters?.articles_wb?.map((item) => {
@@ -280,24 +282,26 @@ const GoodList = memo(({ user }) => {
           >
             {text}
           </a>
-        )
+        ),
+        sortOrder:
+          currentOrdering.field === 'article_wb' ? currentOrdering.order : null
       },
       {
         title: names.barcode,
         dataIndex: 'barcode',
-        key: 'barcode',
         filterSearch: true,
         filteredValue: currentFilters.barcode || null,
         filters: filters?.barcodes?.map((item) => {
           return { text: item, value: item };
         }),
         sorter: true,
-        width: 120
+        width: 120,
+        sortOrder:
+          currentOrdering.field === 'barcode' ? currentOrdering.order : null
       },
       {
         title: names.multiplicity,
         dataIndex: 'multiplicity',
-        key: 'multiplicity',
         filteredValue: currentFilters.multiplicity || null,
         filterDropdown: (props) => (
           <FilterRange
@@ -307,12 +311,15 @@ const GoodList = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 120
+        width: 120,
+        sortOrder:
+          currentOrdering.field === 'multiplicity'
+            ? currentOrdering.order
+            : null
       },
       {
         title: names.stock_fbo,
         dataIndex: 'stock_fbo',
-        key: 'stock_fbo',
         filterSearch: true,
         filteredValue: currentFilters.stock_fbo || null,
         filterDropdown: (props) => (
@@ -323,12 +330,13 @@ const GoodList = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 85
+        width: 85,
+        sortOrder:
+          currentOrdering.field === 'stock_fbo' ? currentOrdering.order : null
       },
       {
         title: names.stock_fbs,
         dataIndex: 'stock_fbs',
-        key: 'stock_fbs',
         filterSearch: true,
         filteredValue: currentFilters.stock_fbs || null,
         filterDropdown: (props) => (
@@ -339,19 +347,21 @@ const GoodList = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 85
+        width: 85,
+        sortOrder:
+          currentOrdering.field === 'stock_fbs' ? currentOrdering.order : null
       },
       {
         title: 'Свой остаток',
         dataIndex: 'self_stock',
-        key: 'self_stock',
         sorter: true,
-        width: 100
+        width: 100,
+        sortOrder:
+          currentOrdering.field === 'self_stock' ? currentOrdering.order : null
       },
       {
         title: names.discount_price,
         dataIndex: 'discount_price',
-        key: 'discount_price',
         sorter: true,
         width: 160,
         filteredValue: currentFilters.discount_price || null,
@@ -361,12 +371,15 @@ const GoodList = memo(({ user }) => {
             min={filters?.discount_price?.min_value}
             max={filters?.discount_price?.max_value}
           />
-        )
+        ),
+        sortOrder:
+          currentOrdering.field === 'discount_price'
+            ? currentOrdering.order
+            : null
       },
       {
         title: names.price,
         dataIndex: 'price',
-        key: 'price',
         sorter: true,
         width: 160,
         filteredValue: currentFilters.price || null,
@@ -376,12 +389,13 @@ const GoodList = memo(({ user }) => {
             min={filters?.price?.min_value}
             max={filters?.price?.max_value}
           />
-        )
+        ),
+        sortOrder:
+          currentOrdering.field === 'price' ? currentOrdering.order : null
       },
       {
         title: names.discount,
         dataIndex: 'discount',
-        key: 'discount',
         sorter: true,
         width: 110,
         filteredValue: currentFilters.discount || null,
@@ -391,31 +405,29 @@ const GoodList = memo(({ user }) => {
             min={filters?.discount?.min_value}
             max={filters?.discount?.max_value}
           />
-        )
+        ),
+        sortOrder:
+          currentOrdering.field === 'discount' ? currentOrdering.order : null
       },
       {
         title: 'Группа приоритета',
         dataIndex: 'priority_group',
-        key: 'priority_group',
         width: 100
       },
       {
         title: 'Новинка',
         dataIndex: 'new',
-        key: 'new',
         width: 70,
         render: (text) => <p>{text ? 'Да' : 'Нет'}</p>
       },
       {
         title: 'Срок исполнения',
         dataIndex: 'order_execution_time',
-        key: 'order_execution_time',
         width: 100
       },
       {
         title: 'Закупочная цена',
         dataIndex: 'purchase_price',
-        key: 'purchase_price',
         width: 120
       }
     ]);

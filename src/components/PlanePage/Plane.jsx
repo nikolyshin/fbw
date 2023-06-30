@@ -41,7 +41,10 @@ const Plane = memo(({ user }) => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState('-orders');
+  const [currentOrdering, setCurrentOrdering] = useState({
+    field: 'orders',
+    order: 'descend'
+  });
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
@@ -124,13 +127,7 @@ const Plane = memo(({ user }) => {
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
-    let ordering;
-    if (!!sorter) {
-      ordering = sorter.order
-        ? `${sorter.order === 'ascend' ? '' : '-'}${sorter.field}`
-        : null;
-    }
-    setCurrentOrdering(ordering);
+    setCurrentOrdering(sorter);
     setCurrentFilters(filters);
     setPagination(pagination);
     localStorage.setItem(filtersSave, JSON.stringify(filters));
@@ -148,7 +145,11 @@ const Plane = memo(({ user }) => {
         date_to: dayjs(date[1]).format(dateFormat),
 
         //sort
-        ordering: currentOrdering,
+        ordering: currentOrdering.order
+          ? `${currentOrdering.order === 'ascend' ? '' : '-'}${
+              currentOrdering.field
+            }`
+          : null,
 
         // filters
         category__in: currentFilters?.category,
@@ -294,7 +295,6 @@ const Plane = memo(({ user }) => {
       {
         title: 'Фото',
         dataIndex: 'media_url',
-        key: 'media_url',
         fixed: 'left',
         render: (media_url) => (
           <Image
@@ -308,7 +308,6 @@ const Plane = memo(({ user }) => {
       {
         title: names.wb_key,
         dataIndex: 'wb_key',
-        key: 'wb_key',
         fixed: 'left',
         width: 130,
         sorter: true,
@@ -316,12 +315,13 @@ const Plane = memo(({ user }) => {
         filteredValue: currentFilters.wb_key || null,
         filters: filters?.wb_key_names?.map((item) => {
           return { text: item, value: item };
-        })
+        }),
+        sortOrder:
+          currentOrdering.field === 'wb_key' ? currentOrdering.order : null
       },
       {
         title: names.category,
         dataIndex: 'category',
-        key: 'category',
         fixed: 'left',
         sorter: true,
         width: 120,
@@ -330,12 +330,13 @@ const Plane = memo(({ user }) => {
         filters: filters?.categories?.map((item) => {
           return { text: item, value: item };
         }),
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'category' ? currentOrdering.order : null
       },
       {
         title: names.subject,
         dataIndex: 'subject',
-        key: 'subject',
         fixed: 'left',
         sorter: true,
         width: 145,
@@ -344,12 +345,13 @@ const Plane = memo(({ user }) => {
         filters: filters?.subjects?.map((item) => {
           return { text: item, value: item };
         }),
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'subject' ? currentOrdering.order : null
       },
       {
         title: names.article_1c,
         dataIndex: 'article_1c',
-        key: 'article_1c',
         fixed: 'left',
         sorter: true,
         filterSearch: true,
@@ -358,19 +360,22 @@ const Plane = memo(({ user }) => {
           return { text: item, value: item };
         }),
         width: 200,
-        render: (text) => <Tooltip title={text}>{text}</Tooltip>
+        render: (text) => <Tooltip title={text}>{text}</Tooltip>,
+        sortOrder:
+          currentOrdering.field === 'article_1c' ? currentOrdering.order : null
       },
       {
         title: names.brand,
         dataIndex: 'brand',
-        key: 'brand',
         sorter: true,
         filterSearch: true,
         filteredValue: currentFilters.brand || null,
         filters: filters?.brands?.map((item) => {
           return { text: item, value: item };
         }),
-        width: 150
+        width: 150,
+        sortOrder:
+          currentOrdering.field === 'brand' ? currentOrdering.order : null
       },
       {
         title: names.barcode,
@@ -381,14 +386,14 @@ const Plane = memo(({ user }) => {
           return { text: item, value: item };
         }),
         dataIndex: 'barcode',
-        key: 'barcode',
-        width: 150
+        width: 150,
+        sortOrder:
+          currentOrdering.field === 'barcode' ? currentOrdering.order : null
       },
 
       {
         title: names.article_wb,
         dataIndex: 'article_wb',
-        key: 'article_wb',
         filterSearch: true,
         sorter: true,
         filteredValue: currentFilters.article_wb || null,
@@ -404,12 +409,13 @@ const Plane = memo(({ user }) => {
           >
             {text}
           </a>
-        )
+        ),
+        sortOrder:
+          currentOrdering.field === 'article_wb' ? currentOrdering.order : null
       },
       {
         title: names.stock_fbo,
         dataIndex: 'stock_fbo',
-        key: 'stock_fbo',
         filteredValue: currentFilters.stock_fbo || null,
         filterDropdown: (props) => (
           <FilterRange
@@ -419,12 +425,13 @@ const Plane = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 85
+        width: 85,
+        sortOrder:
+          currentOrdering.field === 'stock_fbo' ? currentOrdering.order : null
       },
       {
         title: names.stock_fbs,
         dataIndex: 'stock_fbs',
-        key: 'stock_fbs',
         filteredValue: currentFilters.stock_fbs || null,
         filterDropdown: (props) => (
           <FilterRange
@@ -434,29 +441,33 @@ const Plane = memo(({ user }) => {
           />
         ),
         sorter: true,
-        width: 85
+        width: 85,
+        sortOrder:
+          currentOrdering.field === 'stock_fbs' ? currentOrdering.order : null
       },
       {
         title: 'Свой остаток',
         dataIndex: 'self_stock',
-        key: 'self_stock',
         sorter: true,
-        width: 100
+        width: 100,
+        sortOrder:
+          currentOrdering.field === 'self_stock' ? currentOrdering.order : null
       },
       {
         title: names.orders,
         dataIndex: 'orders',
-        key: 'orders',
         sorter: true,
         width: 85,
-        sortDirections: ['ascend', 'descend']
+        sortOrder:
+          currentOrdering.field === 'orders' ? currentOrdering.order : null
       },
       {
         title: 'Выкупы',
         dataIndex: 'sales',
-        key: 'sales',
         sorter: true,
-        width: 85
+        width: 85,
+        sortOrder:
+          currentOrdering.field === 'sales' ? currentOrdering.order : null
       }
     ]);
   }, [filters, currentFilters]);
@@ -467,14 +478,12 @@ const Plane = memo(({ user }) => {
         return {
           title: item.name,
           dataIndex: `warehouse_${item.name}`,
-          key: `warehouse_${item.name}`,
           children: [
             {
               title: 'Штук',
               dataIndex: `count_${item.name}`,
-              key: `count_${item.name}`,
               width: 60,
-              onCell: (record) => ({
+              onCell: () => ({
                 style: {
                   borderLeft: '2px solid #48566A'
                 }
@@ -483,7 +492,6 @@ const Plane = memo(({ user }) => {
             {
               title: 'В днях',
               dataIndex: `days_${item.name}`,
-              key: `days_${item.name}`,
               width: 60,
               onCell: (record) => ({
                 style: {
@@ -494,33 +502,28 @@ const Plane = memo(({ user }) => {
             // {
             //   title: 'Д/О',
             //   dataIndex: `days_with_stock_${item.name}`,
-            //   key: `days_with_stock_${item.name}`,
             //   width: 50
             // },
             {
               title: 'OOS',
               dataIndex: `percent_days_with_stocks_${item.name}`,
-              key: `percent_days_with_stocks_${item.name}`,
               width: 50
             },
 
             {
               title: 'Зак',
               dataIndex: `orders_${item.name}`,
-              key: `orders_${item.name}`,
               width: 50
             },
             // пока не надо
             // {
             //   title: 'Вык',
             //   dataIndex: `sales_${item.name}`,
-            //   key: `sales_${item.name}`,
             //   width: 50
             // },
             {
               title: 'План',
               dataIndex: `plane_${item.name}`,
-              key: `plane_${item.name}`,
               width: 50,
               onCell: () => ({
                 style: { background: '#DAE2D7' }
@@ -529,7 +532,6 @@ const Plane = memo(({ user }) => {
             {
               title: 'Факт',
               dataIndex: `fact_${item.name}`,
-              key: `fact_${item.name}`,
               width: 50,
               className: 'inputColumn',
               onCell: () => ({
@@ -551,7 +553,6 @@ const Plane = memo(({ user }) => {
             {
               title: 'Сборка',
               dataIndex: `on_build_goods_${item.name}`,
-              key: `on_build_goods_${item.name}`,
               width: 70,
               onCell: () => ({
                 style: {
@@ -564,7 +565,6 @@ const Plane = memo(({ user }) => {
             {
               title: 'В пути',
               dataIndex: `on_road_goods_${item.name}`,
-              key: `on_road_goods_${item.name}`,
               width: 60,
               onCell: () => ({
                 style: {
@@ -637,7 +637,11 @@ const Plane = memo(({ user }) => {
         date_to: dayjs(date[1]).format(dateFormat),
 
         //sort
-        ordering: currentOrdering,
+        ordering: currentOrdering.order
+          ? `${currentOrdering.order === 'ascend' ? '' : '-'}${
+              currentOrdering.field
+            }`
+          : null,
 
         // filters
         category__in: currentFilters?.category,

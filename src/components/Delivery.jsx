@@ -40,7 +40,10 @@ const Delivery = memo(() => {
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
-  const [currentOrdering, setCurrentOrdering] = useState(null);
+  const [currentOrdering, setCurrentOrdering] = useState({
+    field: null,
+    order: null
+  });
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
@@ -115,13 +118,7 @@ const Delivery = memo(() => {
   };
 
   const setCurrentData = async (pagination, filters, sorter) => {
-    let ordering;
-    if (!!sorter) {
-      ordering = sorter.order
-        ? `${sorter.order === 'ascend' ? '' : '-'}${sorter.field}`
-        : null;
-    }
-    setCurrentOrdering(ordering);
+    setCurrentOrdering(sorter);
     setCurrentFilters(filters);
     setPagination(pagination);
     localStorage.setItem(filtersSave, JSON.stringify(filters));
@@ -134,7 +131,11 @@ const Delivery = memo(() => {
       const res = await fetchGoodsIncomes({
         limit: pagination?.pageSize,
         //sort
-        ordering: currentOrdering,
+        ordering: currentOrdering.order
+          ? `${currentOrdering.order === 'ascend' ? '' : '-'}${
+              currentOrdering.field
+            }`
+          : null,
 
         //filters
         warehouse_name__in: currentFilters?.warehouse_name,
@@ -212,14 +213,12 @@ const Delivery = memo(() => {
       {
         title: names.wb_key_name,
         width: 100,
-        dataIndex: 'wb_key_name',
-        key: 'wb_key_name'
+        dataIndex: 'wb_key_name'
       },
       {
         title: names.date,
         width: 100,
         dataIndex: 'date',
-        key: 'date',
         filteredValue: currentFilters.date || null,
         filterDropdown: (props) => (
           <FilterRangeDate
@@ -235,7 +234,6 @@ const Delivery = memo(() => {
       {
         title: names.warehouse_name,
         dataIndex: 'warehouse_name',
-        key: 'warehouse_name',
         width: 90,
         filterSearch: true,
         filteredValue: currentFilters.warehouse_name || null,
@@ -246,14 +244,12 @@ const Delivery = memo(() => {
       {
         title: names.quantity,
         width: 70,
-        dataIndex: 'quantity',
-        key: 'quantity'
+        dataIndex: 'quantity'
       },
       {
         title: names.date_close,
         width: 100,
         dataIndex: 'date_close',
-        key: 'date_close',
         filteredValue: currentFilters.date_close || null,
         render: (date) => (
           <p>{date ? dayjs(date).format(dateFormatReverse) : null}</p>
@@ -270,7 +266,6 @@ const Delivery = memo(() => {
         title: names.income_id,
         width: 150,
         dataIndex: 'income_id',
-        key: 'income_id',
         render: (_, record) => (
           <InputNumber
             key={record.id}
@@ -293,7 +288,6 @@ const Delivery = memo(() => {
       {
         title: names.plan_date,
         dataIndex: 'plan_date',
-        key: 'plan_date',
         width: 150,
         render: (_, record) => (
           <DatePicker
@@ -319,7 +313,6 @@ const Delivery = memo(() => {
       {
         title: names.status,
         dataIndex: 'status',
-        key: 'status',
         width: 220,
         filterSearch: true,
         filteredValue: currentFilters.status || null,
@@ -351,7 +344,6 @@ const Delivery = memo(() => {
         title: names.actions,
         width: 50,
         dataIndex: 'actions',
-        key: 'actions',
         render: (_, record) => (
           <Popconfirm
             title="Удалить поставку?"
