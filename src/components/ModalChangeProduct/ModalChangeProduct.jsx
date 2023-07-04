@@ -86,7 +86,6 @@ const ModalChangeProduct = ({
                   {item.type === 'select' && (
                     <Select
                       placeholder="Выберите статус"
-                      //size="small"
                       style={{
                         width: '100%',
                         border: '1px solid #d9d9d9',
