@@ -90,7 +90,7 @@ const ModalChangeProduct = ({
                       style={{
                         width: '100%',
                         border: '1px solid #d9d9d9',
-                        'border-radius': '8px'
+                        borderRadius: '8px'
                       }}
                       options={[
                         {
