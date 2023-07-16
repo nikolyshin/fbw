@@ -10,8 +10,10 @@ import { ReactComponent as LogoutIcon } from './img/logout.svg';
 import style from './AppHeader.module.scss';
 import ButtonHeader from '../ButtonHeader/ButtonHeader';
 import ModalLogout from '../ModalLogout';
+import { useSelector } from 'react-redux';
 
-const AppHeader = ({ user }) => {
+const AppHeader = () => {
+  const { user } = useSelector((store) => store.user);
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const menuItems = [

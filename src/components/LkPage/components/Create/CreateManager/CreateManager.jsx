@@ -4,14 +4,11 @@ import { useForm } from 'antd/lib/form/Form';
 import { useState } from 'react';
 import { fetchCreateCompaniesUsers } from '../../../../../api';
 import CustomLoading from '../../../../CustomLoading';
+import { addToUsersList } from '../../../../../app/slices/usersListReducer';
+import { useDispatch } from 'react-redux';
 
-const CreateManager = ({
-  open,
-  onCancel,
-  companiesWbKeys,
-  setUsersList,
-  user
-}) => {
+const CreateManager = ({ open, onCancel, companiesWbKeys, user }) => {
+  const dispatch = useDispatch();
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [form] = useForm();
@@ -24,7 +21,7 @@ const CreateManager = ({
         data
       });
       if (res.status === 201) {
-        setUsersList((prev) => [...prev, res.data]);
+        dispatch(addToUsersList(res.data));
         form.resetFields();
         onCancel();
       } else {

@@ -21,7 +21,7 @@ import CustomLoading from './CustomLoading/CustomLoading';
 const paginationSave = 'goodsPagination';
 const filtersSave = 'goodsFilters';
 
-const GoodList = memo(({ user }) => {
+const GoodList = memo(() => {
   const [loading, setLoading] = useState(false);
   const [loadingFilters, setLoadingFilters] = useState(false);
   const [loadingEdit, setLoadingEdit] = useState(false);
@@ -441,7 +441,6 @@ const GoodList = memo(({ user }) => {
         columnsAll={columns}
         columnsSelect={columnsSelect}
         setColumnsSelect={setColumnsSelect}
-        user={user}
         clearFilters={() => {
           setCurrentFilters([]);
           localStorage.removeItem(filtersSave);

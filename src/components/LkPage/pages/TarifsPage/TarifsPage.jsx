@@ -10,6 +10,7 @@ import LKLayout from '../LKLayout/LKLayout';
 import dayjs from 'dayjs';
 import { useNavigate } from 'react-router-dom';
 import CustomButton from '../../../CustomButton/CustomButton';
+import { useSelector } from 'react-redux';
 
 const buttons = [
   {
@@ -34,7 +35,8 @@ const buttons = [
   }
 ];
 
-const TarifsPage = ({ user }) => {
+const TarifsPage = () => {
+  const { user } = useSelector((store) => store.user);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();

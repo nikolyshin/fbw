@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { Button, DatePicker, InputNumber, Popover, Upload } from 'antd';
+import { Button, DatePicker, Popover, Upload } from 'antd';
 import { useState } from 'react';
 import { dateFormatReverse } from '../helpers';
 import style from './PageHeader.module.scss';
@@ -13,11 +13,11 @@ import {
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import ModalSuccess from '../ModalSuccess/ModalSuccess';
+import { useSelector } from 'react-redux';
 
 const { RangePicker } = DatePicker;
 
 const PageHeader = ({
-  user,
   date,
   setDate,
   loadingColumns,
@@ -33,6 +33,7 @@ const PageHeader = ({
   setPlanIncomes,
   clearFilters
 }) => {
+  const { user } = useSelector((store) => store.user);
   let router = useLocation();
   const [openDate, setOpenDate] = useState(false);
   const [loadingIncomes, setLoadingIncomes] = useState(false);
@@ -224,7 +225,7 @@ const PageHeader = ({
             </div>
           )}
 
-          {router.pathname === '/stats' && surcharge !== null && (
+          {/* {router.pathname === '/stats' && surcharge !== null && (
             <div className={style.wrapper}>
               <span className={style.title}>
                 Надбавка:{' '}
@@ -252,8 +253,8 @@ const PageHeader = ({
                 %
               </div>
             </div>
-          )}
-          {router.pathname === '/stats' && (
+          )} */}
+          {/* {router.pathname === '/stats' && (
             <div className={style.wrapper}>
               <span className={style.title}>
                 Планируем поставку на{' '}
@@ -289,7 +290,7 @@ const PageHeader = ({
                 дней
               </div>
             </div>
-          )}
+          )} */}
         </div>
 
         <div className={style.right}>
@@ -302,19 +303,6 @@ const PageHeader = ({
               columnsSelect={columnsSelect}
               setColumnsSelect={setColumnsSelect}
             />
-          </div>
-          <div className={style.wrapperRow}>
-            {columnsAll2 && (
-              <>
-                <span className={style.title}>Склады:</span>
-                <SelectColumns
-                  loading={loadingColumns}
-                  columnsAll={columnsAll2}
-                  columnsSelect={columnsSelect2}
-                  setColumnsSelect={setColumnsSelect2}
-                />
-              </>
-            )}
           </div>
         </div>
       </div>

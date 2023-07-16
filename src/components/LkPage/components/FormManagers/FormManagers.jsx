@@ -12,15 +12,12 @@ import {
 import { useEffect } from 'react';
 import CreateManager from '../Create/CreateManager/CreateManager';
 import CustomButton from '../../../CustomButton/CustomButton';
+import { useDispatch, useSelector } from 'react-redux';
+import { deleteFromUsersList } from '../../../../app/slices/usersListReducer';
 
-const FormManagers = ({
-  usersList,
-  user,
-  setError,
-  setLoading,
-  setUsersList,
-  companiesWbKeys
-}) => {
+const FormManagers = ({ user, setError, setLoading, companiesWbKeys }) => {
+  const dispatch = useDispatch();
+  const { usersList } = useSelector((store) => store.usersList);
   const [form] = useForm();
   const currentManagerRef = useRef(null);
   const [openModal, setOpenModal] = useState(false);
@@ -40,7 +37,7 @@ const FormManagers = ({
         id: currentManagerRef.current
       });
       if (res.status === 204) {
-        setUsersList((prev) => prev.filter((item) => item.id !== id));
+        dispatch(deleteFromUsersList({ id }));
         setOpenModalDelete(false);
       } else {
         setError(res.data?.detail);
@@ -227,7 +224,6 @@ const FormManagers = ({
           open={openCreate}
           user={user}
           companiesWbKeys={companiesWbKeys}
-          setUsersList={setUsersList}
           onCancel={() => {
             setOpenCreate(false);
           }}

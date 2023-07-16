@@ -6,10 +6,12 @@ import FormUser from '../../components/FormUser/FormUser';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './PersonalDataPage.module.scss';
 import LKLayout from '../LKLayout/LKLayout';
+import { useSelector } from 'react-redux';
 
-const PersonalDataPage = ({ user, setUser }) => {
+const PersonalDataPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const { user } = useSelector((store) => store.user);
 
   return (
     <LKLayout user={user}>
@@ -18,12 +20,7 @@ const PersonalDataPage = ({ user, setUser }) => {
       <Spin indicator={<CustomLoading />} spinning={loading}>
         <div className={style.wrapper}>
           {!!user && (
-            <FormUser
-              user={user}
-              setLoading={setLoading}
-              setError={setError}
-              setUser={setUser}
-            />
+            <FormUser user={user} setLoading={setLoading} setError={setError} />
           )}
         </div>
       </Spin>

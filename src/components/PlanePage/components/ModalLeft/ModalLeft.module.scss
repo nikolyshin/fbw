@@ -1,0 +1,86 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  gap: 24px;
+}
+
+.columnsSelectWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filtersWrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.title,
+.inputWrapper {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 14px;
+  color: #272b32;
+}
+
+.footerWrapper {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  .title {
+    margin-bottom: 7px;
+  }
+}
+
+.wrapperRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+  background: #48566a;
+  opacity: 0.4;
+  color: #f2f2f2;
+  border-radius: 50%;
+  font-size: 9px;
+  transition: all 0.2s;
+  &:hover {
+    background: #d4d19d;
+    color: #272b32;
+    opacity: 1;
+  }
+}

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import {
   fetchGetCompaniesWbKeys,
   fetchGetCompaniesWbKeysStatus,
-  fetchUsersList
 } from '../../../../api';
 import CustomLoading from '../../../CustomLoading';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
@@ -13,14 +12,17 @@ import { titleStyle } from '../../../helpers';
 import FormManagers from '../../components/FormManagers/FormManagers';
 import LKLayout from '../LKLayout/LKLayout';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { getUsersList } from '../../../../app/slices/usersListReducer';
 
-const ManagersPage = ({ user }) => {
+const ManagersPage = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
+  const { user } = useSelector((store) => store.user);
   const [companiesWbKeys, setCompaniesWbKeys] = useState([]);
-  const [usersList, setUsersList] = useState([]);
+
 
   const getStatus = async (data) => {
     try {
@@ -62,29 +64,13 @@ const ManagersPage = ({ user }) => {
     }
   };
 
-  const getUsersList = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchUsersList({ company_id: user.company?.id });
-      if (res.status === 200) {
-        setUsersList(res.data);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
     if (user?.role !== 'Администратор') {
       navigate('/personal');
     }
     if (user?.company?.id) {
       getCabinets();
-      getUsersList();
+      dispatch(getUsersList({ company_id: user.company?.id }));
     }
   }, [user]);
 
@@ -95,12 +81,10 @@ const ManagersPage = ({ user }) => {
         <div className={style.wrapper}>
           {user?.role === 'Администратор' && (
             <FormManagers
-              usersList={usersList}
               user={user}
               setError={setError}
               companiesWbKeys={companiesWbKeys}
               setLoading={setLoading}
-              setUsersList={setUsersList}
             />
           )}
         </div>

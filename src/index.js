@@ -16,6 +16,8 @@ import {
 import { CookiesProvider } from 'react-cookie';
 import { ConfigProvider } from 'antd';
 import locale from 'antd/locale/ru_RU';
+import { Provider } from 'react-redux';
+import { store } from './app/store';
 
 // Sentry.init({
 //   dsn: 'https://ef05dde594414733ab9b152f19bfc8ab@o4505362899009536.ingest.sentry.io/4505363166855168',
@@ -52,6 +54,7 @@ import locale from 'antd/locale/ru_RU';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <Provider store={store}>
     <CookiesProvider>
       <BrowserRouter>
         <ConfigProvider
@@ -78,5 +81,7 @@ root.render(
         </ConfigProvider>
       </BrowserRouter>
     </CookiesProvider>
+    </Provider>
+   
   </React.StrictMode>
 );

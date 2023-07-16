@@ -2,16 +2,13 @@ import * as Sentry from '@sentry/react';
 import { Route, Routes, useSearchParams } from 'react-router-dom';
 import './App.scss';
 import AppHeader from './components/AppHeader/AppHeader';
-import { fetchUsers } from './api';
 import { useState, useEffect } from 'react';
 import { useCookies } from 'react-cookie';
-
 import PageNotFound from './components/PageNotFound/PageNotFound';
 import Delivery from './components/Delivery';
 import GoodList from './components/GoodList';
 import Plane from './components/PlanePage/Plane';
 import Statistic from './components/Statistic';
-
 import Footer from './components/Footer/Footer';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
@@ -26,6 +23,8 @@ import Login from './components/auth/LoginPage/Login';
 import Registration from './components/auth/RegistrationPage/Registration';
 import PaymentSuccess from './components/PaymentSuccess';
 import PaymentError from './components/PaymentError';
+import { useDispatch } from 'react-redux';
+import { getUser } from './app/slices/userReducer';
 
 dayjs.locale('ru');
 
@@ -33,28 +32,8 @@ const SentryRoutes = Sentry.withSentryReactRouterV6Routing(Routes);
 
 const App = () => {
   let [searchParams] = useSearchParams();
-
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const [user, setUser] = useState(null);
+  const dispatch = useDispatch();
   const [cookie, setCookie] = useCookies();
-
-  const getUsers = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchUsers({});
-      if (res.status === 200) {
-        setUser(res.data);
-      } else {
-        setError(res.data.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
     const promo = searchParams.get('promo');
@@ -66,7 +45,7 @@ const App = () => {
 
   useEffect(() => {
     if (cookie.token) {
-      getUsers();
+      dispatch(getUser({}));
     }
   }, [cookie]);
 
@@ -74,7 +53,7 @@ const App = () => {
     <section className="layout">
       <header className="header">
         {cookie.token ? (
-          <AppHeader user={user} />
+          <AppHeader />
         ) : (
           <img src="/logo.svg" alt="main logo" width={200} />
         )}
@@ -85,20 +64,14 @@ const App = () => {
           <Route path="login" element={<Login />} />
           <Route path="registration" element={<Registration />} />
           <Route element={<ProtectedRoute user={cookie.token} />}>
-            <Route path="goodlist" element={<GoodList user={user} />} />
-            <Route path="stats" element={<Plane user={user} />} />
+            <Route path="goodlist" element={<GoodList />} />
+            <Route path="stats" element={<Plane />} />
             <Route path="delivery" element={<Delivery />} />
             <Route path="/" element={<Statistic />} />
-            <Route
-              path="personal"
-              element={<PersonalDataPage user={user} setUser={setUser} />}
-            />
-            <Route path="subscription" element={<TarifsPage user={user} />} />
-            <Route path="cabinets" element={<CabinetsPage user={user} />} />
-            <Route
-              path="managers"
-              element={<ManagersPage user={user} setUser={setUser} />}
-            />
+            <Route path="personal" element={<PersonalDataPage />} />
+            <Route path="subscription" element={<TarifsPage />} />
+            <Route path="cabinets" element={<CabinetsPage />} />
+            <Route path="managers" element={<ManagersPage />} />
           </Route>
 
           <Route path="payment-result" element={<Payment />} />

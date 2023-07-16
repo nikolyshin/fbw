@@ -1,13 +1,15 @@
 import { Form, Input, Popover } from 'antd';
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { fetchUsersPatch } from '../../../../api';
+import { updateUser } from '../../../../app/slices/userReducer';
 import CustomButton from '../../../CustomButton/CustomButton';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
 import style from './FormUser.module.scss';
 
-const FormUser = ({ user, setLoading, setError, setUser }) => {
+const FormUser = ({ user, setLoading, setError }) => {
   const [openModal, setOpenModal] = useState(false);
-
+  const dispatch = useDispatch();
   const onFinishFailed = (errorInfo) => {
     console.log('Failed:', errorInfo);
   };
@@ -39,9 +41,7 @@ const FormUser = ({ user, setLoading, setError, setUser }) => {
       });
       if (res.status === 200) {
         setOpenModal(true);
-        setUser((prev) => {
-          return { ...prev, ...res.data };
-        });
+        dispatch(updateUser(res.data));
       } else {
         setError(...Object.values(res.data));
       }

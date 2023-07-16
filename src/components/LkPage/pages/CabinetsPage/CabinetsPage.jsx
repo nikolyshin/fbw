@@ -12,8 +12,10 @@ import {
 import LKLayout from '../LKLayout/LKLayout';
 import { titleStyle } from '../../../helpers';
 import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
-const CabinetsPage = ({ user }) => {
+const CabinetsPage = () => {
+  const { user } = useSelector((store) => store.user);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
