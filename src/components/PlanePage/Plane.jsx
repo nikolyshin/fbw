@@ -1,10 +1,5 @@
-import {
-  fetchGetCompaniesLimits,
-  fetchOrdersFilters,
-  fetchWarehouses,
-  fetchWarehousesOrders
-} from '../../api';
-import { useEffect, useState, memo } from 'react';
+import { fetchWarehouses, fetchWarehousesOrders } from '../../api';
+import { useEffect, useState, memo, useMemo } from 'react';
 import { Table, InputNumber, Tooltip, Image } from 'antd';
 import dayjs from 'dayjs';
 import style from './Plane.module.scss';
@@ -20,227 +15,36 @@ import CustomLoading from '../CustomLoading/CustomLoading';
 import { useRef } from 'react';
 import PlaneHeader from './components/PlaneHeader/PlaneHeader';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateOrdering } from '../../app/slices/planeReducer';
+import {
+  setColumnsSelectOrders,
+  setColumnsSelectWh,
+  updateOrdering
+} from '../../app/slices/planeReducer';
 
 const paginationSave = 'statsPagination';
 const filtersSave = 'statsFilters';
 
 const Plane = memo(() => {
   const dispatch = useDispatch();
-  const { planeIncomes, ordering } = useSelector((store) => store.plane);
-  const [date, setDate] = useState([
-    dayjs().subtract(30, 'days'),
-    dayjs().subtract(1, 'days')
-  ]);
-
-  const [surcharge, setSurcharge] = useState(null);
+  const { date, planeIncomes, ordering, columnsSelectOrders, columnsSelectWh } =
+    useSelector((store) => store.plane);
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
   const [pagination, setPagination] = useState(
     JSON.parse(localStorage.getItem(paginationSave)) || defaultPagination
   );
-  const [companies, setCompanies] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadingWh, setLoadingWh] = useState(false);
-  const [loadingFilters, setLoadingFilters] = useState(false);
   const [error, setError] = useState('');
-  const [columnsWh, setColumnsWh] = useState([]);
   const [inputsValues, setInputsValues] = useState(
     JSON.parse(localStorage.getItem('incomes')) || []
   );
   const [dataSource, setDataSource] = useState([]);
   const [warehouses, setWarehouses] = useState([]);
-  const [columnsSelectOrders, setColumnsSelectOrders] = useState([]);
-  const [columnsSelectWh, setColumnsSelectWh] = useState([]);
   const [goods, setGoods] = useState([]);
-  const [filters, setFilters] = useState(null);
   const firstRenderColumnsOrders = useRef(true);
   const firstRenderColumnsWh = useRef(true);
-
-  const handlerCreateIncomes = async ({ value, record, item }) => {
-    let items = JSON.parse(localStorage.getItem('incomes')) || [];
-
-    let index = items.findIndex(
-      (element) =>
-        element.item_id === record.id &&
-        element.warehouse_name === item.name &&
-        element.warehouse_id === item.id
-    );
-    if (index !== -1) {
-      value ? (items[index].quantity = value) : items.splice(index, 1);
-    } else {
-      items.push({
-        item_id: record.id,
-        quantity: value,
-        warehouse_id: item.id,
-        warehouse_name: item.name
-      });
-    }
-
-    localStorage.setItem('incomes', JSON.stringify(items));
-    setInputsValues(items);
-  };
-
-  const setCurrentData = async (pagination, sorter) => {
-    dispatch(updateOrdering(sorter));
-    setPagination(pagination);
-    // localStorage.setItem(filtersSave, JSON.stringify(filters));
-    localStorage.setItem(paginationSave, JSON.stringify(pagination));
-  };
-
-  const getOrders = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchWarehousesOrders({
-        offset: (pagination?.current - 1) * pagination?.pageSize || null,
-        plan_period: planeIncomes,
-        limit: pagination?.pageSize,
-        date_from: dayjs(date[0]).format(dateFormat),
-        date_to: dayjs(date[1]).format(dateFormat),
-
-        //sort
-        ordering: ordering.order
-          ? `${ordering.order === 'ascend' ? '' : '-'}${ordering.field}`
-          : null,
-
-        // filters
-        category__in: currentFilters?.category,
-        wb_key__in: currentFilters?.wb_key,
-        brand__in: currentFilters?.brand,
-        subject__in: currentFilters?.subject,
-        article_1c__in: currentFilters?.article_1c,
-        article_wb__in: currentFilters?.article_wb,
-        barcode__in: currentFilters?.barcode,
-        stock_fbo__range: currentFilters?.stock_fbo,
-        stock_fbs__range: currentFilters?.stock_fbs
-      });
-      if (res.status === 200) {
-        setGoods(res.data?.results);
-        setPagination((prev) => {
-          return {
-            ...prev,
-            pageSize: pagination?.pageSize,
-            current: pagination?.current,
-            total: Math.ceil(res.data?.count)
-          };
-        });
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getFilters = async () => {
-    try {
-      setLoadingFilters(true);
-      const res = await fetchOrdersFilters({
-        date_from: dayjs(date[0]).format(dateFormat),
-        date_to: dayjs(date[1]).format(dateFormat)
-      });
-      if (res.status === 200) {
-        setFilters(res.data);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoadingFilters(false);
-    }
-  };
-
-  const getWarehouses = async () => {
-    try {
-      setLoadingWh(true);
-      const res = await fetchWarehouses({
-        date_from: dayjs(date[0]).format(dateFormat),
-        date_to: dayjs(date[1]).format(dateFormat)
-      });
-      if (res.status === 200) {
-        setWarehouses(res.data);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoadingWh(false);
-    }
-  };
-
-  const getCompanies = async () => {
-    try {
-      setLoading(true);
-      const res = await fetchGetCompaniesLimits();
-      if (res.status === 200) {
-        setCompanies(res.data);
-      } else {
-        setError(res.data?.detail);
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    getCompanies();
-  }, []);
-
-  useEffect(() => {
-    getOrders();
-  }, [
-    // date,
-    // companies,
-    // planIncomes,
-    // surcharge,
-    ordering,
-    pagination.current,
-    pagination.pageSize
-  ]);
-
-  useEffect(() => {
-    getFilters();
-  }, []);
-
-  useEffect(() => {
-    getWarehouses();
-  }, []);
-
-  useEffect(() => {
-    const arr = [];
-    goods?.forEach((item) => {
-      const obj = { ...item };
-      const findedItem = inputsValues.filter(
-        (inputValue) => inputValue.item_id === item.id
-      );
-      item.stocks.forEach((el) => {
-        obj[`orders_${el.warehouse_name}`] = el.orders;
-        obj[`sales_${el.warehouse_name}`] = el.sales;
-        obj[`count_${el.warehouse_name}`] = el.quantity;
-        obj[`days_${el.warehouse_name}`] = el.days;
-        obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
-        obj[`percent_days_with_stocks_${el.warehouse_name}`] =
-          Math.round(100 - el.percent_days_with_stocks) + '%';
-        obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
-        obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
-        obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
-        obj[`on_road_goods_${el.warehouse_name}`] = el.on_road_goods;
-      });
-      findedItem.forEach((element) => {
-        obj[`fact_${element.warehouse_name}`] = element.quantity || '';
-      });
-
-      arr.push(obj);
-    });
-    setDataSource(arr);
-  }, [goods, inputsValues]);
 
   const columnsOrders = [
     {
@@ -359,124 +163,251 @@ const Plane = memo(() => {
     }
   ];
 
-  useEffect(() => {
-    setColumnsWh(
-      warehouses.map((item) => {
-        return {
-          title: item.name,
-          dataIndex: `warehouse_${item.name}`,
-          children: [
-            {
-              title: 'Штук',
-              dataIndex: `count_${item.name}`,
-              width: 60,
-              onCell: () => ({
-                style: {
-                  borderLeft: '2px solid #48566A'
-                }
-              })
-            },
-            {
-              title: 'В днях',
-              dataIndex: `days_${item.name}`,
-              width: 60,
-              onCell: (record) => ({
-                style: {
-                  background: record[`stock_color_${item.name}`]
-                }
-              })
-            },
-            // {
-            //   title: 'Д/О',
-            //   dataIndex: `days_with_stock_${item.name}`,
-            //   width: 50
-            // },
-            {
-              title: 'OOS',
-              dataIndex: `percent_days_with_stocks_${item.name}`,
-              width: 50
-            },
+  const handlerCreateIncomes = async ({ value, record, item }) => {
+    let items = JSON.parse(localStorage.getItem('incomes')) || [];
 
-            {
-              title: 'Зак',
-              dataIndex: `orders_${item.name}`,
-              width: 50
-            },
-            // пока не надо
-            // {
-            //   title: 'Вык',
-            //   dataIndex: `sales_${item.name}`,
-            //   width: 50
-            // },
-            {
-              title: 'План',
-              dataIndex: `plane_${item.name}`,
-              width: 50,
-              onCell: () => ({
-                style: { background: '#DAE2D7' }
-              })
-            },
-            {
-              title: 'Факт',
-              dataIndex: `fact_${item.name}`,
-              width: 50,
-              className: 'inputColumn',
-              onCell: () => ({
-                style: { background: 'rgba(231, 237, 165, 0.37)' }
-              }),
-              render: (data, record) => (
-                <InputNumber
-                  key={record.id}
-                  className={style.inputFact}
-                  controls={false}
-                  min={0}
-                  defaultValue={data}
-                  onChange={(value) => {
-                    handlerCreateIncomes({ value, record, item });
-                  }}
-                />
-              )
-            },
-            {
-              title: 'Сборка',
-              dataIndex: `on_build_goods_${item.name}`,
-              width: 70,
-              onCell: () => ({
-                style: {
-                  fontWeight: 'bold',
-                  background: 'white'
-                  // Дмитрий Воропаев, не знаю какой цвет поставить
-                }
-              })
-            },
-            {
-              title: 'В пути',
-              dataIndex: `on_road_goods_${item.name}`,
-              width: 60,
-              onCell: () => ({
-                style: {
-                  fontWeight: 'bold',
-                  background: 'white'
-                  // Дмитрий Воропаев, не знаю какой цвет поставить
-                }
-              })
-            }
-          ]
-        };
-      })
+    let index = items.findIndex(
+      (element) =>
+        element.item_id === record.id &&
+        element.warehouse_name === item.name &&
+        element.warehouse_id === item.id
     );
+    if (index !== -1) {
+      value ? (items[index].quantity = value) : items.splice(index, 1);
+    } else {
+      items.push({
+        item_id: record.id,
+        quantity: value,
+        warehouse_id: item.id,
+        warehouse_name: item.name
+      });
+    }
+
+    localStorage.setItem('incomes', JSON.stringify(items));
+    setInputsValues(items);
+  };
+
+  const getOrders = async () => {
+    console.log(currentFilters);
+    try {
+      setLoading(true);
+      const res = await fetchWarehousesOrders({
+        offset: (pagination?.current - 1) * pagination?.pageSize || null,
+        plan_period: planeIncomes,
+        limit: pagination?.pageSize,
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat),
+
+        //sort
+        ordering: ordering.order
+          ? `${ordering.order === 'ascend' ? '' : '-'}${ordering.field}`
+          : null,
+
+        // filters
+        category__in: currentFilters?.category,
+        wb_key__in: currentFilters?.wb_key,
+        brand__in: currentFilters?.brand,
+        subject__in: currentFilters?.subject,
+        article_1c__in: currentFilters?.article_1c,
+        article_wb__in: currentFilters?.article_wb,
+        barcode__in: currentFilters?.barcode,
+        stock_fbo__range: currentFilters?.stock_fbo,
+        stock_fbs__range: currentFilters?.stock_fbs
+      });
+      if (res.status === 200) {
+        setGoods(res.data?.results);
+        setPagination((prev) => {
+          return {
+            ...prev,
+            pageSize: pagination?.pageSize,
+            current: pagination?.current,
+            total: Math.ceil(res.data?.count)
+          };
+        });
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getWarehouses = async () => {
+    try {
+      setLoadingWh(true);
+      const res = await fetchWarehouses({
+        date_from: dayjs(date[0]).format(dateFormat),
+        date_to: dayjs(date[1]).format(dateFormat)
+      });
+      if (res.status === 200) {
+        setWarehouses(res.data);
+      } else {
+        setError(res.data?.detail);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingWh(false);
+    }
+  };
+
+  useEffect(() => {
+    getOrders();
+  }, [ordering, pagination.current, pagination.pageSize]);
+
+  useEffect(() => {
+    getWarehouses();
+  }, []);
+
+  useEffect(() => {
+    const arr = [];
+    goods?.forEach((item) => {
+      const obj = { ...item };
+      const findedItem = inputsValues.filter(
+        (inputValue) => inputValue.item_id === item.id
+      );
+      item.stocks.forEach((el) => {
+        obj[`orders_${el.warehouse_name}`] = el.orders;
+        obj[`sales_${el.warehouse_name}`] = el.sales;
+        obj[`count_${el.warehouse_name}`] = el.quantity;
+        obj[`days_${el.warehouse_name}`] = el.days;
+        obj[`days_with_stock_${el.warehouse_name}`] = el.days_with_stock;
+        obj[`percent_days_with_stocks_${el.warehouse_name}`] =
+          Math.round(100 - el.percent_days_with_stocks) + '%';
+        obj[`stock_color_${el.warehouse_name}`] = el.stock_color;
+        obj[`plane_${el.warehouse_name}`] = el.incomes_plan;
+        obj[`on_build_goods_${el.warehouse_name}`] = el.on_build_goods;
+        obj[`on_road_goods_${el.warehouse_name}`] = el.on_road_goods;
+      });
+      findedItem.forEach((element) => {
+        obj[`fact_${element.warehouse_name}`] = element.quantity || '';
+      });
+
+      arr.push(obj);
+    });
+    setDataSource(arr);
+  }, [goods, inputsValues]);
+
+  const columnsWh = useMemo(() => {
+    return warehouses.map((item) => {
+      return {
+        title: item.name,
+        dataIndex: `warehouse_${item.name}`,
+        children: [
+          {
+            title: 'Штук',
+            dataIndex: `count_${item.name}`,
+            width: 60,
+            onCell: () => ({
+              style: {
+                borderLeft: '2px solid #48566A'
+              }
+            })
+          },
+          {
+            title: 'В днях',
+            dataIndex: `days_${item.name}`,
+            width: 60,
+            onCell: (record) => ({
+              style: {
+                background: record[`stock_color_${item.name}`]
+              }
+            })
+          },
+          // {
+          //   title: 'Д/О',
+          //   dataIndex: `days_with_stock_${item.name}`,
+          //   width: 50
+          // },
+          {
+            title: 'OOS',
+            dataIndex: `percent_days_with_stocks_${item.name}`,
+            width: 50
+          },
+
+          {
+            title: 'Зак',
+            dataIndex: `orders_${item.name}`,
+            width: 50
+          },
+          // пока не надо
+          // {
+          //   title: 'Вык',
+          //   dataIndex: `sales_${item.name}`,
+          //   width: 50
+          // },
+          {
+            title: 'План',
+            dataIndex: `plane_${item.name}`,
+            width: 50,
+            onCell: () => ({
+              style: { background: '#DAE2D7' }
+            })
+          },
+          {
+            title: 'Факт',
+            dataIndex: `fact_${item.name}`,
+            width: 50,
+            className: 'inputColumn',
+            onCell: () => ({
+              style: { background: 'rgba(231, 237, 165, 0.37)' }
+            }),
+            render: (data, record) => (
+              <InputNumber
+                key={record.id}
+                className={style.inputFact}
+                controls={false}
+                min={0}
+                defaultValue={data}
+                onChange={(value) => {
+                  handlerCreateIncomes({ value, record, item });
+                }}
+              />
+            )
+          },
+          {
+            title: 'Сборка',
+            dataIndex: `on_build_goods_${item.name}`,
+            width: 70,
+            onCell: () => ({
+              style: {
+                fontWeight: 'bold',
+                background: 'white'
+                // Дмитрий Воропаев, не знаю какой цвет поставить
+              }
+            })
+          },
+          {
+            title: 'В пути',
+            dataIndex: `on_road_goods_${item.name}`,
+            width: 60,
+            onCell: () => ({
+              style: {
+                fontWeight: 'bold',
+                background: 'white'
+                // Дмитрий Воропаев, не знаю какой цвет поставить
+              }
+            })
+          }
+        ]
+      };
+    });
   }, [warehouses]);
 
   useEffect(() => {
     if (columnsOrders.length && firstRenderColumnsOrders.current) {
-      setColumnsSelectOrders(columnsOrders.map((item) => item.dataIndex));
+      dispatch(
+        setColumnsSelectOrders(columnsOrders.map((item) => item.dataIndex))
+      );
       firstRenderColumnsOrders.current = false;
     }
   }, [columnsOrders]);
 
   useEffect(() => {
     if (columnsWh.length && firstRenderColumnsWh.current) {
-      setColumnsSelectWh(columnsWh.map((item) => item.dataIndex));
+      dispatch(setColumnsSelectWh(columnsWh.map((item) => item.dataIndex)));
       firstRenderColumnsWh.current = false;
     }
   }, [columnsWh]);
@@ -484,34 +415,16 @@ const Plane = memo(() => {
   return (
     <>
       <PlaneHeader
-        filters={filters}
-        date={date}
-        setDate={setDate}
-        loadingColumns={loading || loadingFilters || loadingWh}
-        columnsAll={columnsOrders}
-        columnsSelect={columnsSelectOrders}
-        setColumnsSelect={setColumnsSelectOrders}
-        columnsAll2={columnsWh}
-        columnsSelect2={columnsSelectWh}
-        setColumnsSelect2={setColumnsSelectWh}
-        surcharge={surcharge}
+        loadingColumns={loading || loadingWh}
         setCurrentFilters={setCurrentFilters}
         currentFilters={currentFilters}
-        setSurcharge={setSurcharge}
         onClick={getOrders}
-        companies={companies}
-        setCompanies={setCompanies}
         columnsWh={columnsWh}
-        columnsSelectWh={columnsSelectWh}
-        clearFilters={() => {
-          setCurrentFilters([]);
-          localStorage.removeItem(filtersSave);
-        }}
       />
 
       <Table
         loading={{
-          spinning: loading || loadingFilters || loadingWh,
+          spinning: loading || loadingWh,
           indicator: <CustomLoading />
         }}
         sortDirections={sortDirections}
@@ -519,7 +432,12 @@ const Plane = memo(() => {
         scroll={{ x: 0, y: tableHeight }}
         sticky={{ offsetHeader: 0 }}
         pagination={pagination}
-        onChange={setCurrentData}
+        onChange={(pagination, sorter) => {
+          dispatch(updateOrdering(sorter));
+          setPagination(pagination);
+          // localStorage.setItem(filtersSave, JSON.stringify(filters));
+          localStorage.setItem(paginationSave, JSON.stringify(pagination));
+        }}
         columns={[
           ...columnsOrders.filter((item) =>
             columnsSelectOrders.includes(item.dataIndex)

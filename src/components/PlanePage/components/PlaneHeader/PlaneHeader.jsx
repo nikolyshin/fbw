@@ -4,28 +4,28 @@ import { useState } from 'react';
 import style from './PlaneHeader.module.scss';
 import { useEffect } from 'react';
 import {
-  fetchPatchCompaniesSurcharge,
-  fetchGetCompaniesSurcharge,
   fetchWarehousesCreateIncomes,
-  fetchGoodsWarehousesExport
+  fetchGoodsWarehousesExport,
+  fetchGetFiltersPresets
 } from '../../../../api';
-import { dateFormat, dateFormatReverse, names } from '../../../helpers';
+import { dateFormat, dateFormatReverse } from '../../../helpers';
 import ModalSuccess from '../../../ModalSuccess/ModalSuccess';
-import { useMemo } from 'react';
 import CustomButton from '../../../CustomButton/CustomButton';
 import ModalLeft from '../ModalLeft/ModalLeft';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePlaneIncomes } from '../../../../app/slices/planeReducer';
+import {
+  setColumnsSelectOrders,
+  setColumnsSelectWh,
+  setPlaneDate,
+  updatePlaneIncomes
+} from '../../../../app/slices/planeReducer';
+import SelectFilters from '../SelectFilters/SelectFilters';
+import Surcharge from '../Surcharge/Surcharge';
 
 const { RangePicker } = DatePicker;
 const { Search } = Input;
 
 const PlaneHeader = ({
-  filters,
-  date,
-  setDate,
-  surcharge,
-  setSurcharge,
   clearFilters,
   setInputsValues,
   setDataSource,
@@ -33,26 +33,24 @@ const PlaneHeader = ({
   pagination,
   dataSource,
   columnsWh,
-  columnsSelectWh,
-  columnsSelectOrders,
   setCurrentFilters,
   onClick,
-  companies,
-  setCompanies,
   columnsAll,
-  columnsAll2,
-  columnsSelect,
-  columnsSelect2,
-  setColumnsSelect,
-  setColumnsSelect2,
-  loadingColumns
+  columnsAll2
 }) => {
   const dispatch = useDispatch();
-  const { planeIncomes, ordering } = useSelector((store) => store.plane);
+  const {
+    date,
+    planeIncomes,
+    ordering,
+    columnsSelectWh,
+    columnsSelectOrders
+  } = useSelector((store) => store.plane);
   const { user } = useSelector((store) => store.user);
   const [openDate, setOpenDate] = useState(false);
   const [loadingIncomes, setLoadingIncomes] = useState(false);
-  const [loadingSurcharge, setLoadingSurcharge] = useState(false);
+  const [loadingFiltersPresets, setLoadingFiltersPresets] = useState(false);
+  const [filtersPresets, setFiltersPresets] = useState([]);
   const [error, setError] = useState('');
   const [loadingExport, setLoadingExport] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -60,44 +58,33 @@ const PlaneHeader = ({
   const [openDrawer, setOpenDrawer] = useState(false);
 
   const handlerSetDate = async (date) => {
-    setDate([dayjs().subtract(date, 'days'), dayjs().subtract(1, 'days')]);
+    dispatch(
+      setPlaneDate([
+        dayjs().subtract(date, 'days'),
+        dayjs().subtract(1, 'days')
+      ])
+    );
     setOpenDate(false);
   };
 
-  const sendSurcharge = async (data) => {
+  const getFiltersPresets = async () => {
     try {
-      setLoadingSurcharge(true);
-      const res = await fetchPatchCompaniesSurcharge(data);
+      setLoadingFiltersPresets(true);
+      const res = await fetchGetFiltersPresets();
       if (res.status === 200) {
-        setSurcharge(res.data.value);
+        setFiltersPresets(res.data.results);
       } else {
         setError(...Object.values(res.data));
       }
     } catch (error) {
       console.log(error);
     } finally {
-      setLoadingSurcharge(false);
-    }
-  };
-
-  const getSurcharge = async () => {
-    try {
-      setLoadingIncomes(true);
-      const res = await fetchGetCompaniesSurcharge();
-      if (res.status === 200) {
-        setSurcharge(res.data.value);
-      } else {
-        setError(...Object.values(res.data));
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoadingIncomes(false);
+      setLoadingFiltersPresets(false);
     }
   };
 
   useEffect(() => {
-    getSurcharge();
+    getFiltersPresets();
   }, []);
 
   const clearFact = () => {
@@ -105,43 +92,6 @@ const PlaneHeader = ({
     setInputsValues([]);
     setDataSource([]);
   };
-
-  const filtersList = useMemo(() => {
-    return [
-      {
-        title: names.wb_key,
-        value: 'wb_key',
-        filters:
-          filters?.wb_key_names?.map((item) => {
-            return { text: item, value: item };
-          }) || []
-      },
-      {
-        title: names.category,
-        dataIndex: 'category',
-        filters:
-          filters?.categories?.map((item) => {
-            return { text: item, value: item };
-          }) || []
-      },
-      {
-        title: names.subject,
-        dataIndex: 'subject',
-        filters:
-          filters?.subjects?.map((item) => {
-            return { text: item, value: item };
-          }) || []
-      },
-      {
-        title: names.brand,
-        dataIndex: 'brand',
-        filters:
-          filters?.brands?.map((item) => {
-            return { text: item, value: item };
-          }) || []
-      }
-    ];
-  }, [filters]);
 
   const planeToFact = async () => {
     const arr = [];
@@ -278,7 +228,7 @@ const PlaneHeader = ({
                 separator="-"
                 style={{ width: 240 }}
                 format={dateFormatReverse}
-                onChange={setDate}
+                onChange={(data) => dispatch(setPlaneDate(data))}
                 placeholder={['Дата старта', 'Дата конца']}
                 renderExtraFooter={() => (
                   <div className={style.footerWrapper}>
@@ -319,35 +269,7 @@ const PlaneHeader = ({
               />
             </div>
 
-            {surcharge !== null && (
-              <div className={style.wrapper}>
-                <span className={style.title}>
-                  Надбавка:{' '}
-                  <Popover
-                    content="Процент прогронизуемого роста продаж на товар, мы советуем ставить 20%"
-                    title="Надбавка"
-                  >
-                    <div className={style.question}>?</div>
-                  </Popover>
-                </span>
-                <div className={style.inputWrapper}>
-                  <InputNumber
-                    disabled={loadingSurcharge}
-                    controls={false}
-                    style={{ width: '80px' }}
-                    min={0}
-                    defaultValue={surcharge}
-                    onBlur={(e) => {
-                      sendSurcharge({ value: e.target.value });
-                    }}
-                    onPressEnter={(e) => {
-                      sendSurcharge({ value: e.target.value });
-                    }}
-                  />
-                  %
-                </div>
-              </div>
-            )}
+            <Surcharge />
 
             <div className={style.wrapper}>
               <span className={style.title}>
@@ -387,61 +309,17 @@ const PlaneHeader = ({
           </div>
 
           <div className={style.right}>
-            <Button onClick={clearFilters}>Сбросить фильтры</Button>
-            <div className={style.filtersWrapper}>
-              {filtersList.map((item) => (
-                <>
-                  {/* {console.log(currentFilters)} */}
-                  <Select
-                    mode="multiple"
-                    maxTagCount={0}
-                    maxTagPlaceholder={(data) =>
-                      `${item.title}: ${data.length}`
-                    }
-                    // loading={loading}
-                    allowClear
-                    showArrow
-                    showSearch={false}
-                    value={currentFilters[item.dataIndex]}
-                    placeholder={item.title}
-                    style={{
-                      width: 180
-                    }}
-                    onChange={(value) => {
-                      if (value.includes('all')) {
-                        setCurrentFilters((prev) => {
-                          return {
-                            ...prev,
-                            [item.dataIndex]: item?.filters?.map(
-                              (el) => el.value
-                            )
-                          };
-                        });
-                      } else if (value.includes('none')) {
-                        setCurrentFilters([]);
-                      } else {
-                        setCurrentFilters((prev) => {
-                          return { ...prev, [item.dataIndex]: value };
-                        });
-                      }
-                    }}
-                    options={[
-                      { value: 'all', label: 'Выбрать все' },
-                      { value: 'none', label: 'Снять все' },
-                      ...item?.filters
-                    ]}
-                  />
-                </>
-              ))}
-            </div>
+            <SelectFilters
+              currentFilters={currentFilters}
+              setCurrentFilters={setCurrentFilters}
+            />
           </div>
         </div>
         <div className={style.bottom}>
           <div className={style.left}>
             <Select
               maxTagCount={0}
-              // maxTagPlaceholder={(data) => `${item.title}: ${data.length}`}
-              // loading={loading}
+              loading={loadingFiltersPresets}
               allowClear
               showArrow
               showSearch={false}
@@ -450,12 +328,24 @@ const PlaneHeader = ({
               style={{
                 width: 180
               }}
-              onChange={(value) => {}}
-              options={[
-                { value: 'all', label: 'Выбрать все' },
-                { value: 'none', label: 'Снять все' }
-                // ...item?.filters
-              ]}
+              onChange={(value) => {
+                const saved = filtersPresets.find((item) => item.id === value);
+                console.log(saved);
+                dispatch(
+                  setColumnsSelectOrders(
+                    Object.values(saved.raw_jsonb.columnsOrders)
+                  )
+                );
+                dispatch(
+                  setColumnsSelectWh(Object.values(saved.raw_jsonb.columnsWh))
+                );
+              }}
+              options={filtersPresets.map((item) => {
+                return {
+                  value: item.id,
+                  label: item.name
+                };
+              })}
             />
             <Button
               onClick={() => {
@@ -511,14 +401,8 @@ const PlaneHeader = ({
         }}
         clearFilters={clearFilters}
         onClick={onClick}
-        companies={companies}
-        setCompanies={setCompanies}
         columnsAll={columnsAll}
         columnsAll2={columnsAll2}
-        columnsSelect={columnsSelect}
-        columnsSelect2={columnsSelect2}
-        setColumnsSelect={setColumnsSelect}
-        setColumnsSelect2={setColumnsSelect2}
         loadingColumns
       />
     </>

@@ -1,33 +1,14 @@
 import { Alert, Form, InputNumber, Modal } from 'antd';
-import { useState } from 'react';
 import { useForm } from 'antd/lib/form/Form';
-import { fetchSetCompaniesLimits } from '../../../../api';
 import style from './ModalLimits.module.scss';
 import { limits } from '../../../helpers';
+import { useDispatch, useSelector } from 'react-redux';
+import { setCompanies } from '../../../../app/slices/planeReducer';
 
-const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
+const ModalLimits = ({ open, setOpen, companies }) => {
   const [form] = useForm();
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const sendCompanies = async (data) => {
-    try {
-      setLoading(true);
-      const res = await fetchSetCompaniesLimits(data);
-      if (res.status === 200) {
-        setCompanies((prev) => {
-          return { ...prev, ...res.data };
-        });
-        setOpen(false);
-      } else {
-        setError(res?.detail);
-      }
-    } catch (error) {
-      setError(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { error, loading } = useSelector((store) => store.plane);
+  const dispatch = useDispatch();
 
   return (
     <Modal
@@ -41,7 +22,7 @@ const ModalLimits = ({ open, setOpen, setCompanies, companies }) => {
         form
           .validateFields()
           .then((values) => {
-            sendCompanies(values);
+            dispatch(setCompanies(values));
           })
           .catch((info) => {
             console.log('Validate Failed:', info);

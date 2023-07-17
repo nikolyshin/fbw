@@ -1,11 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ReactComponent as SettingsIcon } from './img/settings.svg';
 import style from './Rest.module.scss';
 import { limits } from '../../../helpers';
 import ModalLimits from '../ModalLimits/ModalLimits';
+import { useDispatch, useSelector } from 'react-redux';
+import { getCompanies } from '../../../../app/slices/planeReducer';
 
-const Rest = ({ companies, setCompanies }) => {
+const Rest = () => {
+  const dispatch = useDispatch();
+  const { companies } = useSelector((store) => store.plane);
   const [openModal, setOpenModal] = useState(false);
+
+  useEffect(() => {
+    if (!companies) {
+      dispatch(getCompanies());
+    }
+  }, []);
 
   return (
     <>
@@ -31,7 +41,6 @@ const Rest = ({ companies, setCompanies }) => {
           open={openModal}
           setOpen={setOpenModal}
           companies={companies}
-          setCompanies={setCompanies}
         />
       )}
     </>

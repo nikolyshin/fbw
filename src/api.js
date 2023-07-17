@@ -5,7 +5,8 @@ import qs from 'qs';
 //'https://api.mp-log.ru/api/v1'
 //'https://fbw.webashim.site/api/v1',
 const client = axios.create({
-  baseURL: process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
+  // baseURL: process.env.REACT_APP_BACKEND_HOST || 'https://api.mp-log.ru/api/v1',
+  baseURL: 'https://fbw.webashim.site/api/v1',
   paramsSerializer: (params) => {
     return qs.stringify(params, { arrayFormat: 'comma', skipNulls: true });
   }
@@ -377,6 +378,18 @@ export const fetchPaymentSuccess = (data) => {
 
 export const fetchPaymentError = (data) => {
   return client.get(`/payments/error${data}`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+export const fetchGetFiltersPresets = () => {
+  return client.get(`/users/filter_presets/`).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};
+
+export const fetchSetFiltersPresets = (data) => {
+  return client.post(`/users/filter_presets/`, data).then((response) => {
     return { data: response.data, status: response.status };
   });
 };
