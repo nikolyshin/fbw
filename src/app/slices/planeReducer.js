@@ -40,6 +40,7 @@ export const setColumnsSelectOrders = createAction('setColumnsSelectOrders');
 export const setColumnsSelectWh = createAction('setColumnsSelectWh');
 export const setPlaneDate = createAction('setPlaneDate');
 export const setSearch = createAction('setSearch');
+export const setSelectedPresets = createAction('setSelectedPresets');
 
 const initialState = {
   loading: false,
@@ -55,6 +56,7 @@ const initialState = {
     field: 'orders',
     order: 'descend'
   },
+  selectedPresets: null,
   error: null
 };
 
@@ -63,6 +65,9 @@ const planeReducer = createSlice({
   initialState,
   extraReducers: (builder) => {
     builder
+      .addCase(setSelectedPresets, (state, { payload }) => {
+        state.selectedPresets = payload;
+      })
       .addCase(setSearch, (state, { payload }) => {
         state.search = payload;
       })

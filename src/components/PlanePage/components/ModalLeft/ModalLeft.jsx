@@ -3,7 +3,7 @@ import style from './ModalLeft.module.scss';
 import CustomButton from '../../../CustomButton/CustomButton';
 import Rest from '../Rest/Rest';
 import SelectColumns from '../../../SelectColumns';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Input from 'rc-input';
 import { fetchSetFiltersPresets } from '../../../../api';
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,17 +21,25 @@ const ModalLeft = ({
   onClick,
   columnsAll,
   columnsAll2,
-  loadingColumns
+  loadingColumns,
+  filtersPresets
 }) => {
-  const { columnsSelectWh, columnsSelectOrders } = useSelector(
+  const { selectedPresets, columnsSelectWh, columnsSelectOrders } = useSelector(
     (store) => store.plane
   );
   const dispatch = useDispatch();
   const { user } = useSelector((store) => store.user);
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [templateColumnsOrders, setTemplateColumnsOrders] =
+    useState(columnsAll);
+  const [templateColumnsWh, setTemplateColumnsWh] = useState(columnsAll2);
   const [error, setError] = useState(false);
   const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    setTemplateColumnsWh(columnsAll2);
+  }, [columnsAll2]);
 
   const setFiltersPresets = async () => {
     try {
@@ -68,6 +76,7 @@ const ModalLeft = ({
         placement={placement}
         onClose={onClose}
         open={open}
+        size="large"
         key="drawerLeft"
       >
         <Select
@@ -77,27 +86,35 @@ const ModalLeft = ({
           allowClear
           showArrow
           showSearch={false}
-          // value={item}
+          value={selectedPresets}
           placeholder="Сохранённые фильтры"
           style={{
             width: 180
           }}
-          onChange={(value) => {}}
-          options={[
-            { value: 'all', label: 'Выбрать все' },
-            { value: 'none', label: 'Снять все' }
-            // ...item?.filters
-          ]}
+          onChange={(value) => {
+            const saved = filtersPresets.find((item) => item.id === value);
+            // dispatch(setSelectedPresets(saved));
+            setTemplateColumnsOrders(
+              Object.values(saved.raw_jsonb.columnsOrders)
+            );
+            setTemplateColumnsWh(Object.values(saved.raw_jsonb.columnsWh));
+          }}
+          options={filtersPresets.map((item) => {
+            return {
+              value: item.id,
+              label: item.name
+            };
+          })}
         />
         <div className={style.columnsSelectWrapper}>
           <div className={style.wrapper}>
             <span className={style.title}>Столбцы:</span>
             <SelectColumns
-              loading={loadingColumns}
+              // loading={loadingColumns}
               columnsAll={columnsAll}
-              columnsSelect={columnsSelectOrders}
+              columnsSelect={templateColumnsOrders}
               setColumnsSelect={(data) => {
-                dispatch(setColumnsSelectOrders(data));
+                setTemplateColumnsOrders(data);
               }}
             />
           </div>
@@ -106,11 +123,11 @@ const ModalLeft = ({
               <>
                 <span className={style.title}>Склады:</span>
                 <SelectColumns
-                  loading={loadingColumns}
+                  // loading={loadingColumns}
                   columnsAll={columnsAll2}
-                  columnsSelect={columnsSelectWh}
+                  columnsSelect={templateColumnsWh}
                   setColumnsSelect={(data) => {
-                    dispatch(setColumnsSelectWh(data));
+                    setTemplateColumnsWh(data);
                   }}
                 />
               </>
@@ -123,7 +140,11 @@ const ModalLeft = ({
             type="primary"
             color="green"
             text="Применить"
-            onClick={onClick}
+            onClick={() => {
+              dispatch(setColumnsSelectOrders(templateColumnsOrders));
+              dispatch(setColumnsSelectWh(templateColumnsWh));
+              onClose();
+            }}
           />
           <Button
             onClick={() => {

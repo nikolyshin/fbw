@@ -18,6 +18,7 @@ import {
   setColumnsSelectWh,
   setPlaneDate,
   setSearch,
+  setSelectedPresets,
   updatePlaneIncomes
 } from '../../../../app/slices/planeReducer';
 import SelectFilters from '../SelectFilters/SelectFilters';
@@ -332,7 +333,7 @@ const PlaneHeader = ({
               }}
               onChange={(value) => {
                 const saved = filtersPresets.find((item) => item.id === value);
-                console.log(saved);
+                dispatch(setSelectedPresets(saved));
                 dispatch(
                   setColumnsSelectOrders(
                     Object.values(saved.raw_jsonb.columnsOrders)
@@ -407,6 +408,7 @@ const PlaneHeader = ({
         onClose={() => {
           setOpenDrawer(false);
         }}
+        filtersPresets={filtersPresets}
         clearFilters={clearFilters}
         onClick={onClick}
         columnsAll={columnsAll}

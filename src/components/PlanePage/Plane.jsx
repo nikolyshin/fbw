@@ -425,6 +425,8 @@ const Plane = memo(() => {
         currentFilters={currentFilters}
         onClick={getOrders}
         columnsWh={columnsWh}
+        columnsAll={columnsOrders}
+        columnsAll2={columnsWh}
       />
 
       <Table
