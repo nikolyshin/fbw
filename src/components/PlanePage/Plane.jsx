@@ -26,8 +26,14 @@ const filtersSave = 'statsFilters';
 
 const Plane = memo(() => {
   const dispatch = useDispatch();
-  const { date, planeIncomes, ordering, columnsSelectOrders, columnsSelectWh } =
-    useSelector((store) => store.plane);
+  const {
+    search,
+    date,
+    planeIncomes,
+    ordering,
+    columnsSelectOrders,
+    columnsSelectWh
+  } = useSelector((store) => store.plane);
   const [currentFilters, setCurrentFilters] = useState(
     JSON.parse(localStorage.getItem(filtersSave)) || []
   );
@@ -188,7 +194,6 @@ const Plane = memo(() => {
   };
 
   const getOrders = async () => {
-    console.log(currentFilters);
     try {
       setLoading(true);
       const res = await fetchWarehousesOrders({
@@ -197,7 +202,7 @@ const Plane = memo(() => {
         limit: pagination?.pageSize,
         date_from: dayjs(date[0]).format(dateFormat),
         date_to: dayjs(date[1]).format(dateFormat),
-
+        combined_filter: search,
         //sort
         ordering: ordering.order
           ? `${ordering.order === 'ascend' ? '' : '-'}${ordering.field}`

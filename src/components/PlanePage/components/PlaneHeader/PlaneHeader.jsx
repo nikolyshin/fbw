@@ -17,6 +17,7 @@ import {
   setColumnsSelectOrders,
   setColumnsSelectWh,
   setPlaneDate,
+  setSearch,
   updatePlaneIncomes
 } from '../../../../app/slices/planeReducer';
 import SelectFilters from '../SelectFilters/SelectFilters';
@@ -40,6 +41,7 @@ const PlaneHeader = ({
 }) => {
   const dispatch = useDispatch();
   const {
+    search,
     date,
     planeIncomes,
     ordering,
@@ -362,7 +364,13 @@ const PlaneHeader = ({
             />
           </div>
           <div div className={style.centre}>
-            <Search placeholder="Артикул/Баркод/WB ID" loading enterButton />
+            <Search
+              placeholder="Артикул/Баркод/WB ID"
+              enterButton
+              value={search}
+              onChange={(e) => dispatch(setSearch(e.target.value))}
+              onSearch={onClick}
+            />
           </div>
           <div div className={style.right}>
             <Button

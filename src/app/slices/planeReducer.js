@@ -39,9 +39,11 @@ export const clearSelectedFilters = createAction('clearSelectedFilters');
 export const setColumnsSelectOrders = createAction('setColumnsSelectOrders');
 export const setColumnsSelectWh = createAction('setColumnsSelectWh');
 export const setPlaneDate = createAction('setPlaneDate');
+export const setSearch = createAction('setSearch');
 
 const initialState = {
   loading: false,
+  search: '',
   columnsSelectOrders: [],
   columnsSelectWh: [],
   planeIncomes: JSON.parse(localStorage.getItem('planIncomes')) || 14,
@@ -61,6 +63,9 @@ const planeReducer = createSlice({
   initialState,
   extraReducers: (builder) => {
     builder
+      .addCase(setSearch, (state, { payload }) => {
+        state.search = payload;
+      })
       .addCase(setPlaneDate, (state, { payload }) => {
         state.date = payload;
       })
