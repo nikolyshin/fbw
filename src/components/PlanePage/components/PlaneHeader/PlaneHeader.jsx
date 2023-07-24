@@ -42,6 +42,7 @@ const PlaneHeader = ({
 }) => {
   const dispatch = useDispatch();
   const {
+    selectedPresets,
     search,
     date,
     planeIncomes,
@@ -326,7 +327,7 @@ const PlaneHeader = ({
               allowClear
               showArrow
               showSearch={false}
-              // value={item}
+              value={selectedPresets?.id}
               placeholder="По умолчанию"
               style={{
                 width: 180

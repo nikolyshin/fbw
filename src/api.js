@@ -393,3 +393,9 @@ export const fetchSetFiltersPresets = (data) => {
     return { data: response.data, status: response.status };
   });
 };
+
+export const fetchUpdateFiltersPresets = ({ id, data }) => {
+  return client.put(`/users/filter_presets/${id}/`, data).then((response) => {
+    return { data: response.data, status: response.status };
+  });
+};

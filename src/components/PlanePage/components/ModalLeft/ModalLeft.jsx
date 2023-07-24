@@ -3,13 +3,17 @@ import style from './ModalLeft.module.scss';
 import CustomButton from '../../../CustomButton/CustomButton';
 import Rest from '../Rest/Rest';
 import SelectColumns from '../../../SelectColumns';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Input from 'rc-input';
-import { fetchSetFiltersPresets } from '../../../../api';
+import {
+  fetchSetFiltersPresets,
+  fetchUpdateFiltersPresets
+} from '../../../../api';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   setColumnsSelectOrders,
-  setColumnsSelectWh
+  setColumnsSelectWh,
+  setSelectedPresets
 } from '../../../../app/slices/planeReducer';
 
 const ModalLeft = ({
@@ -27,10 +31,12 @@ const ModalLeft = ({
   const { selectedPresets, columnsSelectWh, columnsSelectOrders } = useSelector(
     (store) => store.plane
   );
+
   const dispatch = useDispatch();
   const { user } = useSelector((store) => store.user);
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const selected = useRef(selectedPresets);
   const [templateColumnsOrders, setTemplateColumnsOrders] =
     useState(columnsAll);
   const [templateColumnsWh, setTemplateColumnsWh] = useState(columnsAll2);
@@ -69,6 +75,37 @@ const ModalLeft = ({
     }
   };
 
+  const updateFiltersPresets = async () => {
+    try {
+      setLoading(true);
+      const res = await fetchUpdateFiltersPresets({
+        id: selected.current.id,
+        data: {
+          raw_jsonb: {
+            columnsOrders: {
+              ...columnsSelectOrders
+            },
+            columnsWh: {
+              ...columnsSelectWh
+            }
+          },
+          manual: true,
+          name: selectedPresets?.name,
+          user: user.id
+        }
+      });
+      if (res.status === 200) {
+        // setFiltersPresets(res.data.results);
+      } else {
+        setError(...Object.values(res.data));
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Drawer
@@ -86,14 +123,14 @@ const ModalLeft = ({
           allowClear
           showArrow
           showSearch={false}
-          value={selectedPresets}
+          value={selectedPresets?.id}
           placeholder="Сохранённые фильтры"
           style={{
             width: 180
           }}
           onChange={(value) => {
             const saved = filtersPresets.find((item) => item.id === value);
-            // dispatch(setSelectedPresets(saved));
+            selected.current = saved;
             setTemplateColumnsOrders(
               Object.values(saved.raw_jsonb.columnsOrders)
             );
@@ -141,8 +178,10 @@ const ModalLeft = ({
             color="green"
             text="Применить"
             onClick={() => {
+              dispatch(setSelectedPresets(selected.current));
               dispatch(setColumnsSelectOrders(templateColumnsOrders));
               dispatch(setColumnsSelectWh(templateColumnsWh));
+              updateFiltersPresets();
               onClose();
             }}
           />
